@@ -1,0 +1,1299 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Кровля Толбухина 3 · ПД-029/1-2026 — производство работ, ведомости, МТО</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@300;400;500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+--ink:#050A12;--ink2:#08111E;--s1:#0C1728;--s2:#112135;--s3:#17304B;--line:#22405F;--line2:#1A3049;
+--paper:#EDF2F8;--mut:#93A9C7;--mut2:#6A81A2;
+--blue:#2E7CF6;--blueHi:#84B4FF;--blueDp:#1447C8;
+--steel:#25D3EC;--timber:#F5A524;--signal:#FF7A2F;--lime:#A3E635;--violet:#B47CFF;--red:#FF3B5C;--mint:#4FE0B0;--brick:#E2603F;
+--grid:rgba(46,124,246,.085);--nav:60px;--dock:296px;
+--fd:'Oswald','Arial Narrow',system-ui,sans-serif;--fb:'Inter',system-ui,sans-serif;--fm:'JetBrains Mono',Consolas,monospace;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:calc(var(--nav) + 16px)}
+body{margin:0;background:var(--ink);color:var(--paper);font:14.5px/1.55 var(--fb);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+*{scrollbar-width:thin;scrollbar-color:var(--blueDp) var(--ink2)}
+::-webkit-scrollbar{width:11px;height:11px}
+::-webkit-scrollbar-track{background:var(--ink2);border-left:1px solid var(--line2)}
+::-webkit-scrollbar-thumb{background:linear-gradient(180deg,var(--blueDp),#0E3378);border:2px solid var(--ink2);border-radius:7px}
+::-webkit-scrollbar-thumb:hover{background:linear-gradient(180deg,var(--blue),var(--steel))}
+.bg{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden}
+.bg i{position:absolute;inset:-2px;display:block;background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:46px 46px;-webkit-mask-image:radial-gradient(ellipse 130% 85% at 50% 0,#000 18%,transparent 76%);mask-image:radial-gradient(ellipse 130% 85% at 50% 0,#000 18%,transparent 76%)}
+.bg i.f{background-size:11.5px 11.5px;opacity:.4}
+.bg b{position:absolute;border-radius:50%;filter:blur(95px);mix-blend-mode:screen;opacity:.3}
+.bg b.a{width:54vw;height:54vw;left:-13vw;top:-15vw;background:radial-gradient(circle,#1447C8,transparent 66%);animation:dr 36s ease-in-out infinite}
+.bg b.b{width:46vw;height:46vw;right:-11vw;top:24vh;background:radial-gradient(circle,#0B6E80,transparent 66%);animation:dr 44s ease-in-out infinite reverse}
+.bg b.c{width:40vw;height:40vw;left:24vw;bottom:-16vw;background:radial-gradient(circle,#6D28D9,transparent 68%);opacity:.2;animation:dr 52s ease-in-out infinite}
+@keyframes dr{0%,100%{transform:translate3d(0,0,0)}50%{transform:translate3d(6vw,7vh,0)}}
+.grain{position:fixed;inset:0;z-index:1;pointer-events:none;opacity:.04;mix-blend-mode:overlay;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='170' height='170'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3'/%3E%3C/filter%3E%3Crect width='170' height='170' filter='url(%23n)'/%3E%3C/svg%3E")}
+/* nav */
+.top{position:fixed;top:0;left:0;right:0;height:var(--nav);z-index:60;display:flex;align-items:center;gap:14px;padding:0 14px;background:rgba(6,12,22,.9);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.br{display:flex;align-items:center;gap:9px;text-decoration:none;color:inherit;flex:0 0 auto}
+.br svg{width:30px;height:30px}
+.br u{display:block;font:600 14px/1 var(--fd);letter-spacing:.06em;text-transform:uppercase;text-decoration:none}
+.br s{display:block;font:400 9px/1.3 var(--fm);color:var(--steel);letter-spacing:.1em;text-decoration:none}
+.nav{display:flex;gap:2px;overflow-x:auto;flex:1;scrollbar-width:none}.nav::-webkit-scrollbar{height:0}
+.nav a{font:400 12px/1 var(--fd);letter-spacing:.07em;text-transform:uppercase;color:var(--mut);text-decoration:none;padding:8px 9px;border-radius:6px;white-space:nowrap;border:1px solid transparent;transition:.16s}
+.nav a:hover{color:var(--paper);background:var(--s2);border-color:var(--line)}
+.nav a.on{color:#04101F;background:linear-gradient(135deg,var(--steel),var(--blueHi));font-weight:600}
+.ta{display:flex;gap:6px;flex:0 0 auto}
+.pr{position:absolute;left:0;bottom:-1px;height:2px;width:0;background:linear-gradient(90deg,var(--timber),var(--steel),var(--violet));box-shadow:0 0 10px var(--steel)}
+.btn{font:400 11.5px/1 var(--fd);letter-spacing:.08em;text-transform:uppercase;padding:8px 12px;border-radius:7px;border:1px solid var(--line);background:var(--s2);color:var(--paper);cursor:pointer;transition:.15s;display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
+.btn:hover{background:var(--s3);border-color:var(--blue);transform:translateY(-1px)}
+.btn.p{background:linear-gradient(135deg,var(--blueDp),var(--steel));border-color:transparent;color:#04101F;font-weight:600}
+.btn.w{border-color:#7A3E12;color:var(--timber)}
+.btn.s{padding:5px 9px;font-size:10.5px}
+.btn:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible,[tabindex]:focus-visible{outline:2px solid var(--steel);outline-offset:2px}
+/* dock */
+.dock{position:fixed;left:0;top:var(--nav);bottom:0;width:var(--dock);z-index:55;background:linear-gradient(180deg,rgba(9,17,30,.97),rgba(5,10,18,.99));border-right:1px solid var(--line);overflow-y:auto;padding:13px 13px 24px}
+.dh{font:400 11.5px/1 var(--fd);letter-spacing:.16em;text-transform:uppercase;color:var(--steel);display:flex;align-items:center;gap:8px;margin:0 0 11px}
+.dh::after{content:'';flex:1;height:1px;background:linear-gradient(90deg,var(--line),transparent)}
+.ct{margin-bottom:11px;padding-bottom:9px;border-bottom:1px dashed var(--line2)}
+.ctl{display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin-bottom:4px}
+.ctn{font-size:11px;color:var(--mut)}
+.ctv{font:700 12px/1 var(--fm);color:var(--timber)}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:19px;background:transparent;cursor:pointer;margin:0}
+input[type=range]::-webkit-slider-runnable-track{height:5px;border-radius:4px;background:linear-gradient(90deg,var(--blueDp),var(--s3))}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:15px;height:15px;margin-top:-5px;border-radius:50%;background:var(--steel);border:2px solid var(--ink);box-shadow:0 0 0 1px var(--steel),0 0 10px rgba(37,211,236,.6)}
+input[type=range]::-moz-range-track{height:5px;border-radius:4px;background:var(--blueDp)}
+input[type=range]::-moz-range-thumb{width:13px;height:13px;border-radius:50%;background:var(--steel);border:2px solid var(--ink)}
+select,input[type=number],input[type=text]{width:100%;font:400 12px/1.3 var(--fm);background:var(--s1);color:var(--paper);border:1px solid var(--line);border-radius:6px;padding:6px 7px}
+select:hover,input:hover{border-color:var(--blue)}
+.sw{display:flex;align-items:center;justify-content:space-between;gap:9px;cursor:pointer;padding:4px 0}
+.sw span{font-size:11px;color:var(--mut)}
+.sw i{width:34px;height:18px;border-radius:10px;background:var(--s3);border:1px solid var(--line);position:relative;transition:.2s;flex:0 0 auto}
+.sw i::after{content:'';position:absolute;top:2px;left:2px;width:12px;height:12px;border-radius:50%;background:var(--mut2);transition:.2s}
+.sw.on i{background:linear-gradient(90deg,var(--blueDp),var(--steel));border-color:transparent}
+.sw.on i::after{left:17px;background:#04101F}
+.sw.on span{color:var(--paper)}
+.db{background:linear-gradient(135deg,var(--s2),var(--s1));border:1px solid var(--line);border-radius:9px;padding:9px 10px;margin-bottom:11px}
+.dn{font:700 31px/1 var(--fd);color:var(--steel)}
+.dn small{font-size:12px;color:var(--mut);font-weight:400}
+.dp{font-size:11px;color:var(--timber);font-weight:600;margin-top:3px;min-height:30px}
+/* layout */
+main{position:relative;z-index:2;margin-left:var(--dock);padding-top:var(--nav)}
+section{padding:46px 26px;max-width:1500px;border-bottom:1px solid var(--line2)}
+.sh{display:flex;align-items:flex-end;gap:12px;flex-wrap:wrap;margin-bottom:5px}
+.sn{font:400 10.5px/1 var(--fm);color:var(--steel);letter-spacing:.2em;border:1px solid var(--line);padding:4px 7px;border-radius:5px;background:var(--s1)}
+h2{font:600 clamp(23px,3vw,34px)/1.05 var(--fd);letter-spacing:.02em;text-transform:uppercase;margin:0}
+.sd{color:var(--mut);font-size:13px;max-width:960px;margin:8px 0 20px}
+h3{font:500 16px/1.2 var(--fd);letter-spacing:.05em;text-transform:uppercase;margin:0 0 9px}
+.rv{opacity:0;transform:translateY(20px);transition:opacity .55s cubic-bezier(.2,.7,.3,1),transform .55s cubic-bezier(.2,.7,.3,1)}
+.rv.in{opacity:1;transform:none}
+/* hero */
+.hero{display:grid;grid-template-columns:1.3fr .95fr;gap:30px;align-items:start;padding-top:36px}
+.ey{font:400 10.5px/1 var(--fm);letter-spacing:.24em;color:var(--timber);text-transform:uppercase;margin-bottom:11px}
+h1{font:700 clamp(34px,6vw,72px)/.94 var(--fd);text-transform:uppercase;margin:0;background:linear-gradient(158deg,#fff 8%,var(--blueHi) 46%,var(--steel) 92%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.ad{font:400 13.5px/1.5 var(--fm);margin:10px 0 0}.ad b{color:var(--timber)}
+.dim{display:flex;align-items:center;gap:8px;margin:14px 0 16px;color:var(--mut2);font:400 10px/1 var(--fm)}
+.dim .b{flex:1;height:1px;background:var(--line);position:relative}
+.dim .b::before,.dim .b::after{content:'';position:absolute;top:-4px;width:1px;height:9px;background:var(--steel)}
+.dim .b::before{left:0}.dim .b::after{right:0}
+.kp{display:grid;grid-template-columns:repeat(auto-fit,minmax(126px,1fr));gap:9px}
+.k{background:linear-gradient(150deg,var(--s2),var(--ink2));border:1px solid var(--line);border-radius:9px;padding:11px 12px;position:relative;overflow:hidden}
+.k::before{content:'';position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--c,var(--steel))}
+.kv{font:600 25px/1 var(--fd);color:var(--c,var(--steel))}
+.kv small{font-size:11.5px;color:var(--mut);font-weight:400;margin-left:2px}
+.kl{font-size:9.8px;color:var(--mut);text-transform:uppercase;letter-spacing:.08em;margin-top:5px}
+.stamp{border:1.5px solid var(--line);background:linear-gradient(160deg,var(--s1),var(--ink2));border-radius:4px;position:relative;box-shadow:0 16px 44px rgba(0,0,0,.5)}
+.stamp::after{content:'К ПРОИЗВОДСТВУ РАБОТ';position:absolute;right:-5px;top:-15px;font:400 10.5px/1 var(--fd);letter-spacing:.13em;color:var(--red);border:2px solid var(--red);border-radius:4px;padding:4px 8px;transform:rotate(-6deg);background:rgba(5,10,18,.92)}
+.sr{display:grid;grid-template-columns:repeat(5,1fr);border-bottom:1px solid var(--line);font:400 9.5px/1.3 var(--fm)}
+.sr:last-child{border-bottom:0}
+.sr div{padding:5px;border-right:1px solid var(--line);color:var(--mut);text-align:center}
+.sr div:last-child{border-right:0}
+.sr.h div{background:var(--s2);color:var(--steel)}
+.sb{padding:10px 12px;border-bottom:1px solid var(--line)}
+.sc{font:700 14.5px/1.2 var(--fm);letter-spacing:.03em}
+.so{font-size:11px;color:var(--mut);margin-top:3px}
+.sn2{padding:10px 12px;font-size:11.3px;color:var(--mut);background:rgba(46,124,246,.05)}
+.sn2 b{color:var(--paper)}
+.chips{display:flex;flex-wrap:wrap;gap:5px;margin-top:11px}
+.chip{font:400 10.2px/1 var(--fm);padding:5px 8px;border-radius:16px;border:1px solid var(--line);background:var(--s1);color:var(--mut)}
+.chip b{color:var(--paper)}
+.chip.c{border-color:#2A4E7C;color:var(--blueHi)}
+.chip.m{border-color:#6B4318;color:var(--timber)}
+.money{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:9px;margin-top:16px}
+.mo{border:1px solid var(--line);border-left:3px solid var(--lime);border-radius:8px;padding:10px 12px;background:linear-gradient(150deg,var(--s2),var(--ink2))}
+.mo b{display:block;font:700 17px/1.1 var(--fm);color:var(--lime)}
+.mo span{font-size:10px;color:var(--mut);text-transform:uppercase;letter-spacing:.07em;display:block;margin-top:4px}
+.mo.v{border-left-color:var(--violet)}.mo.v b{color:var(--violet)}
+.mo.t{border-left-color:var(--timber)}.mo.t b{color:var(--timber)}
+/* badges */
+.bg1{display:inline-block;font:700 9.2px/1.4 var(--fm);letter-spacing:.05em;padding:2px 5px;border-radius:4px;text-transform:uppercase;white-space:nowrap}
+.s-lsr{background:rgba(163,230,53,.15);color:var(--lime);border:1px solid rgba(163,230,53,.4)}
+.s-pd{background:rgba(37,211,236,.14);color:var(--steel);border:1px solid rgba(37,211,236,.38)}
+.s-dv{background:rgba(180,124,255,.15);color:var(--violet);border:1px solid rgba(180,124,255,.4)}
+.s-cc{background:rgba(245,165,36,.14);color:var(--timber);border:1px solid rgba(245,165,36,.38)}
+.s-vf{background:rgba(255,59,92,.14);color:var(--red);border:1px solid rgba(255,59,92,.4)}
+.stg{font:600 10.5px/1.5 var(--fd);letter-spacing:.09em;padding:2px 7px;border-radius:4px}
+.g-I{background:rgba(46,124,246,.2);color:var(--blueHi);border:1px solid rgba(46,124,246,.45)}
+.g-II{background:rgba(245,165,36,.18);color:var(--timber);border:1px solid rgba(245,165,36,.45)}
+.g-III{background:rgba(37,211,236,.18);color:var(--steel);border:1px solid rgba(37,211,236,.45)}
+.code{font:400 9.6px/1.4 var(--fm);color:var(--mut2);border:1px solid var(--line2);padding:1px 4px;border-radius:3px;white-space:nowrap;background:rgba(46,124,246,.05)}
+.pill{font:400 10.2px/1.4 var(--fm);padding:3px 7px;border-radius:5px;border:1px solid var(--line);color:var(--mut);white-space:nowrap}
+.pill.b{border-color:var(--steel);color:var(--steel)}.pill.g{border-color:var(--lime);color:var(--lime)}.pill.o{border-color:var(--timber);color:var(--timber)}
+/* tables */
+.tw{overflow:auto;border:1px solid var(--line);border-radius:10px;background:var(--ink2);max-height:none}
+table{width:100%;border-collapse:collapse;font-size:12.3px;min-width:680px}
+thead th{background:var(--s2);color:var(--steel);font:500 11px/1.3 var(--fd);letter-spacing:.08em;text-transform:uppercase;padding:9px 10px;text-align:left;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:2;white-space:nowrap}
+thead th.s{cursor:pointer;user-select:none}thead th.s:hover{color:var(--paper);background:var(--s3)}
+thead th .a{opacity:.45;font-size:9px;margin-left:3px}
+tbody td{padding:8px 10px;border-bottom:1px solid var(--line2);vertical-align:middle}
+tbody tr:hover{background:rgba(46,124,246,.07)}
+tbody tr.ck{cursor:pointer}
+.num{font-family:var(--fm);text-align:right;white-space:nowrap}
+.num.h{color:var(--timber);font-weight:700}.num.t{color:var(--steel);font-weight:700}.num.g{color:var(--lime);font-weight:700}.num.r{color:var(--red)}
+.sub{font-size:10.2px;color:var(--mut2);display:block}
+tfoot td{padding:10px;background:var(--s2);font:700 12px/1.4 var(--fm);border-top:1px solid var(--line)}
+.grp td{background:linear-gradient(90deg,rgba(46,124,246,.14),transparent);font:500 12px/1.4 var(--fd);letter-spacing:.09em;text-transform:uppercase;color:var(--blueHi)}
+.dot{display:inline-block;width:8px;height:8px;border-radius:2px;margin-right:6px;vertical-align:middle}
+.ic{width:80px;padding:4px 6px;font-size:11.5px;text-align:right}
+.ms{width:106px;padding:4px 6px;font-size:11px}
+.filters{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px;align-items:center}
+.fc{font:400 11px/1 var(--fd);letter-spacing:.07em;text-transform:uppercase;padding:7px 10px;border-radius:18px;border:1px solid var(--line);background:var(--s1);color:var(--mut);cursor:pointer;transition:.15s}
+.fc:hover{border-color:var(--blue);color:var(--paper)}
+.fc.on{background:linear-gradient(135deg,var(--blueDp),var(--steel));color:#04101F;border-color:transparent;font-weight:600}
+/* roof */
+.rw{display:grid;grid-template-columns:1fr 300px;gap:18px;align-items:start}
+.rc{background:linear-gradient(165deg,#081221,#0B1A2D);border:1px solid var(--line);border-radius:11px;padding:7px;position:relative;overflow:hidden;box-shadow:0 16px 44px rgba(0,0,0,.5)}
+.rc::before{content:'';position:absolute;inset:0;background-image:linear-gradient(rgba(46,124,246,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(46,124,246,.05) 1px,transparent 1px);background-size:25px 25px;pointer-events:none}
+#roof{width:100%;height:auto;display:block;position:relative}
+.ly{transition:opacity .45s ease,filter .45s ease;cursor:pointer}
+.f{opacity:.1}.b{opacity:.85;filter:drop-shadow(0 0 7px rgba(37,211,236,.7))}.d{opacity:1}.x{opacity:0}
+.ly:hover{filter:drop-shadow(0 0 10px rgba(245,165,36,.95))}
+.rbar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:9px 11px;border-top:1px solid var(--line);background:rgba(5,10,18,.6);font-size:11.5px}
+.spec{border:1px solid var(--line);border-radius:10px;background:var(--s1);overflow:hidden}
+.spec h4{margin:0;padding:9px 11px;background:var(--s2);font:500 11.5px/1.3 var(--fd);letter-spacing:.11em;text-transform:uppercase;color:var(--steel);border-bottom:1px solid var(--line)}
+.spec .row{display:flex;gap:9px;padding:7px 11px;border-bottom:1px dashed var(--line2);font-size:11.8px;cursor:pointer;transition:.15s}
+.spec .row:hover{background:rgba(46,124,246,.09)}
+.spec .row:last-child{border-bottom:0}
+.spec .row .n{flex:1}
+.spec .row .v{font:400 10.5px/1.4 var(--fm);color:var(--timber);text-align:right;white-space:nowrap}
+.spec .row.act{background:rgba(37,211,236,.12)}
+.spec .row.off{opacity:.42}
+/* phases */
+.tl{display:flex;gap:3px;margin-bottom:16px;border-radius:8px;overflow:hidden;border:1px solid var(--line)}
+.tl div{padding:8px 5px;text-align:center;font:400 10px/1.3 var(--fm);cursor:pointer;transition:.18s;color:var(--mut);background:var(--s1);border-right:1px solid var(--line2)}
+.tl div:last-child{border-right:0}
+.tl div b{display:block;font:500 12.5px/1.2 var(--fd);letter-spacing:.05em;color:var(--paper)}
+.tl div:hover{background:var(--s3)}
+.tl div.on{background:linear-gradient(160deg,var(--blueDp),#0C3A6E);color:#CFE4FF}
+.tl div.on b{color:#fff}
+.ph{border:1px solid var(--line);border-radius:11px;margin-bottom:12px;overflow:hidden;background:linear-gradient(160deg,var(--s1),var(--ink2));transition:.25s}
+.ph.on{border-color:var(--steel);box-shadow:0 0 0 1px rgba(37,211,236,.25),0 12px 34px rgba(0,0,0,.4)}
+.phh{display:grid;grid-template-columns:66px 1fr auto;gap:12px;align-items:center;padding:12px 14px;cursor:pointer}
+.phn{font:700 27px/1 var(--fd);text-align:center;color:var(--pc,var(--steel));border-right:1px solid var(--line);padding-right:7px}
+.phn small{display:block;font:400 8.5px/1 var(--fm);color:var(--mut2);letter-spacing:.07em;margin-top:3px}
+.pht{font:500 17.5px/1.2 var(--fd);letter-spacing:.03em;text-transform:uppercase}
+.phm{display:flex;gap:8px;flex-wrap:wrap;margin-top:4px;font:400 10.2px/1.4 var(--fm);color:var(--mut)}
+.phm em{font-style:normal;color:var(--paper)}
+.phtg{width:26px;height:26px;border-radius:50%;border:1px solid var(--line);background:var(--s2);display:grid;place-items:center;color:var(--steel);transition:.24s;flex:0 0 auto}
+.ph.open .phtg{transform:rotate(180deg);background:var(--s3)}
+.phb{display:none;padding:0 14px 15px;border-top:1px solid var(--line2)}
+.ph.open .phb{display:block;animation:fi .3s ease}
+@keyframes fi{from{opacity:0;transform:translateY(-7px)}to{opacity:1;transform:none}}
+.cols{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;margin-top:12px}
+.bl{background:rgba(17,33,53,.5);border:1px solid var(--line2);border-radius:8px;padding:11px 12px}
+.blh{font:500 11.5px/1 var(--fd);letter-spacing:.11em;text-transform:uppercase;display:flex;align-items:center;gap:7px;margin-bottom:8px;color:var(--bc,var(--steel))}
+.bl ul{margin:0;padding-left:16px}.bl li{margin-bottom:4px;font-size:12.3px;color:#D7E2F1}
+.bl li::marker{color:var(--bc,var(--steel))}
+.oi{display:flex;gap:8px;align-items:flex-start;padding:3px 0;font-size:12.3px;cursor:pointer}
+.oi input{margin-top:3px;accent-color:var(--lime);width:13px;height:13px;flex:0 0 auto;cursor:pointer}
+.oi.dn span{color:var(--mut2);text-decoration:line-through}
+.dr{display:flex;gap:8px;align-items:flex-start;padding:5px 0;border-bottom:1px dashed var(--line2);font-size:12.2px}
+.dr:last-child{border-bottom:0}
+.dc{font:400 9.6px/1.5 var(--fm);color:var(--violet);border:1px solid rgba(180,124,255,.35);background:rgba(180,124,255,.1);padding:1px 5px;border-radius:4px;flex:0 0 auto;margin-top:2px}
+.ml{display:flex;justify-content:space-between;gap:9px;padding:4px 0;border-bottom:1px dashed var(--line2);font-size:12.2px}
+.ml:last-child{border-bottom:0}
+.ml .q{font:400 11.2px/1.4 var(--fm);color:var(--timber);white-space:nowrap}
+/* gantt */
+.gw{overflow-x:auto;border:1px solid var(--line);border-radius:10px;background:var(--ink2)}
+.g{display:grid;min-width:960px;position:relative}
+.gh{background:var(--s2);border-bottom:1px solid var(--line);font:400 8.8px/1 var(--fm);color:var(--mut2);text-align:center;padding:5px 0}
+.gh.l{text-align:left;padding-left:11px;color:var(--steel);font-size:9.6px;letter-spacing:.09em}
+.gl{font-size:11.2px;padding:6px 11px;border-bottom:1px solid var(--line2);border-right:1px solid var(--line);background:var(--s1);display:flex;align-items:center;gap:6px;position:sticky;left:0;z-index:2}
+.gc{border-bottom:1px solid var(--line2);border-right:1px solid rgba(34,64,95,.3);min-height:30px}
+.gc.w{background:rgba(46,124,246,.04)}
+.gb{margin:4px 2px;border-radius:5px;height:21px;display:flex;align-items:center;padding:0 7px;font:700 9.2px/1 var(--fm);color:#04101F;overflow:hidden;white-space:nowrap;box-shadow:0 2px 7px rgba(0,0,0,.4);cursor:pointer;transition:.15s}
+.gb:hover{filter:brightness(1.15);transform:translateY(-1px)}
+.gb.buy{background-image:repeating-linear-gradient(45deg,rgba(0,0,0,.17) 0 5px,transparent 5px 10px)}
+.gm{grid-row:1/-1;border-left:2px solid var(--red);pointer-events:none;z-index:5;position:relative}
+.gm::before{content:'';position:absolute;top:0;left:-5px;border:5px solid transparent;border-top-color:var(--red)}
+.gl2{display:flex;gap:13px;flex-wrap:wrap;margin-top:11px;font-size:11.2px;color:var(--mut)}
+.gl2 i{display:inline-block;width:15px;height:9px;border-radius:3px;margin-right:5px;vertical-align:middle}
+/* cards */
+.pan{background:linear-gradient(165deg,var(--s1),var(--ink2));border:1px solid var(--line);border-radius:11px;padding:14px 15px;position:relative;overflow:hidden}
+.pan::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:var(--pc,var(--timber))}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:18px;align-items:start}
+.grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:13px}
+.fm{font:400 11.2px/1.7 var(--fm);background:rgba(46,124,246,.07);border:1px dashed var(--line);border-left:3px solid var(--blue);border-radius:7px;padding:8px 10px;color:#CFE0F5;margin:9px 0}
+.fm b{color:var(--timber)}
+.rg{display:grid;grid-template-columns:repeat(auto-fit,minmax(108px,1fr));gap:8px;margin-top:11px}
+.rs{background:var(--s2);border:1px solid var(--line2);border-radius:7px;padding:8px 10px}
+.rv2{font:600 21px/1 var(--fd);color:var(--rc,var(--steel))}
+.rv2 small{font-size:10.5px;color:var(--mut);margin-left:2px;font-weight:400}
+.rl{font-size:9.6px;color:var(--mut);text-transform:uppercase;letter-spacing:.06em;margin-top:4px}
+.note{border-left:3px solid var(--blue);background:rgba(46,124,246,.07);padding:10px 13px;border-radius:0 8px 8px 0;font-size:12.4px;color:#CFE0F5;margin:12px 0}
+.note.w{border-color:var(--timber);background:rgba(245,165,36,.08)}
+.note.d{border-color:var(--red);background:rgba(255,59,92,.08)}
+.note.g{border-color:var(--lime);background:rgba(163,230,53,.07)}
+.note b{color:var(--paper)}
+.iss{border:1px solid var(--line);border-left:4px solid var(--ic,var(--timber));border-radius:9px;padding:12px 14px;background:linear-gradient(160deg,var(--s1),var(--ink2))}
+.iss h4{font:500 14px/1.25 var(--fd);letter-spacing:.04em;text-transform:uppercase;margin:7px 0 6px}
+.iss p{font-size:12.2px;color:var(--mut);margin:0 0 7px}
+.iss .fx{font-size:12.2px;color:#D7E2F1;border-top:1px dashed var(--line2);padding-top:7px}
+.iss .fx b{color:var(--lime)}
+.rule{border:1px solid var(--line);border-radius:9px;padding:12px 14px;background:linear-gradient(160deg,var(--s1),var(--ink2));border-top:3px solid var(--rc,var(--steel))}
+.rule h4{font:500 13.5px/1.25 var(--fd);letter-spacing:.04em;text-transform:uppercase;margin:0 0 7px;color:var(--rc,var(--steel))}
+.rule p{font-size:12.3px;color:#D7E2F1;margin:0 0 6px}
+.rule .src{font:400 9.8px/1.4 var(--fm);color:var(--mut2)}
+.ban{border:1px solid rgba(255,59,92,.45);background:linear-gradient(135deg,rgba(255,59,92,.14),rgba(255,59,92,.04));border-radius:10px;padding:14px 16px;display:flex;gap:14px;align-items:flex-start;margin-bottom:16px}
+.ban svg{width:38px;height:38px;flex:0 0 auto}
+.ban h4{margin:0 0 5px;font:600 15px/1.2 var(--fd);letter-spacing:.05em;text-transform:uppercase;color:var(--red)}
+.ban p{margin:0;font-size:12.6px;color:#E7D3D8}
+/* matrix */
+.mx{min-width:920px}
+.mx th.pc2{text-align:center;font-size:10px;padding:7px 3px;line-height:1.25}
+.mx th.pc2 small{display:block;font:400 8.6px/1.2 var(--fm);color:var(--mut2)}
+.mx td.cl{text-align:center;padding:4px 3px;border-right:1px solid var(--line2)}
+.mc{border-radius:5px;height:31px;display:grid;place-items:center;font:700 10px/1 var(--fm);transition:.15s;border:1px solid transparent}
+.mc:hover{transform:scale(1.08);border-color:var(--paper);position:relative;z-index:2}
+.mn{position:sticky;left:0;background:var(--s1);z-index:1;min-width:236px;max-width:236px}
+.mx tr:hover .mn{background:var(--s2)}
+/* drawer */
+.scr{position:fixed;inset:0;background:rgba(2,6,12,.74);backdrop-filter:blur(3px);z-index:70;opacity:0;pointer-events:none;transition:.24s}
+.scr.on{opacity:1;pointer-events:auto}
+.dw{position:fixed;top:0;right:0;bottom:0;width:min(470px,95vw);z-index:71;background:linear-gradient(180deg,var(--s1),var(--ink));border-left:1px solid var(--line);transform:translateX(103%);transition:transform .3s cubic-bezier(.2,.8,.25,1);overflow-y:auto;box-shadow:0 20px 60px rgba(0,0,0,.6)}
+.dw.on{transform:none}
+.dwh{position:sticky;top:0;background:rgba(12,23,40,.96);backdrop-filter:blur(10px);padding:14px 16px;border-bottom:1px solid var(--line);display:flex;gap:11px;align-items:flex-start;z-index:2}
+.dwt{font:500 18px/1.15 var(--fd);text-transform:uppercase;letter-spacing:.03em}
+.dwx{width:29px;height:29px;border-radius:7px;border:1px solid var(--line);background:var(--s2);color:var(--paper);cursor:pointer;flex:0 0 auto;font-size:15px}
+.dwx:hover{background:var(--red);border-color:var(--red);color:#fff}
+.dwb{padding:14px 16px 40px}
+.ds{margin-bottom:16px}
+.ds h5{font:500 11.5px/1 var(--fd);letter-spacing:.12em;text-transform:uppercase;color:var(--steel);margin:0 0 8px;padding-bottom:5px;border-bottom:1px solid var(--line2)}
+.kvr{display:flex;justify-content:space-between;gap:11px;padding:5px 0;border-bottom:1px dashed var(--line2);font-size:12.2px}
+.kvr span:first-child{color:var(--mut)}
+.kvr span:last-child{font-family:var(--fm);text-align:right}
+.dbar{display:grid;grid-template-columns:56px 1fr 82px;gap:8px;align-items:center;margin-bottom:5px;font-size:11.2px}
+.dbar .tk{height:14px;background:var(--s2);border-radius:4px;overflow:hidden}
+.dbar .fl{height:100%;border-radius:4px;transition:width .45s cubic-bezier(.2,.8,.25,1)}
+.dbar .vv{font:400 10.2px/1.3 var(--fm);text-align:right;color:var(--timber)}
+.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,24px);z-index:90;background:linear-gradient(135deg,var(--s3),var(--s2));border:1px solid var(--steel);padding:10px 17px;border-radius:9px;font-size:12.8px;box-shadow:0 16px 44px rgba(0,0,0,.55);opacity:0;pointer-events:none;transition:.26s;display:flex;gap:8px;align-items:center}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+footer{padding:30px 26px 56px;max-width:1500px;font-size:11.8px;color:var(--mut2)}
+footer b{color:var(--mut)}
+.fg{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px;margin-bottom:16px}
+@media(max-width:1280px){
+:root{--dock:0px}
+main{margin-left:0;padding-bottom:180px}
+.dock{top:auto;left:0;right:0;bottom:0;width:auto;height:166px;border-right:0;border-top:1px solid var(--line);padding:8px 11px;display:flex;flex-direction:column;gap:7px;overflow:hidden;background:rgba(5,10,18,.97);backdrop-filter:blur(14px)}
+.dh{display:none}
+.db{margin:0;display:flex;align-items:center;gap:11px;padding:6px 10px;flex:0 0 auto}
+.dn{font-size:22px}.dp{min-height:0;margin:0;font-size:10.5px;flex:1}
+.db .rr{flex:1.5;min-width:130px}
+.dsc{display:flex;gap:10px;overflow-x:auto;padding-bottom:6px;flex:1}
+.ct{margin:0;padding:7px 10px;border:1px solid var(--line2);border-radius:8px;min-width:164px;background:var(--s1);flex:0 0 auto}
+.hero,.rw,.grid2,.cols{grid-template-columns:1fr}
+}
+@media(max-width:900px){section{padding:34px 14px}.phh{grid-template-columns:52px 1fr auto;gap:9px;padding:11px}.phn{font-size:22px}.pht{font-size:15px}.br u{display:none}footer{padding:24px 14px 46px}}
+@media(max-width:560px){.ta .lb{display:none}.btn{padding:8px 9px}h1{font-size:32px}.kp{grid-template-columns:repeat(2,1fr)}.tl{flex-wrap:wrap}.tl div{flex:1 1 22%}}
+@media(prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;transition-duration:.01ms!important}html{scroll-behavior:auto}}
+@media print{
+.top,.dock,.bg,.grain,.scr,.dw,.toast,.filters,.ta,.phtg{display:none!important}
+body{background:#fff;color:#111;font-size:10px}main{margin:0;padding:0}
+section{padding:12px 0;max-width:none;border-bottom:1px solid #ccc}
+h1,h2,h3,.pht,.kv,.rv2,.dn,.dwt{color:#111!important;-webkit-text-fill-color:#111}
+.pan,.ph,.k,.iss,.bl,.tw,.gw,.stamp,.rule,.mo,.spec{background:#fff!important;border-color:#bbb!important;box-shadow:none!important}
+.phb{display:block!important}.rv{opacity:1!important;transform:none!important}
+thead th{background:#eee!important;color:#111!important}tbody td,tfoot td{color:#111!important;background:#fff!important}
+.note,.fm{background:#f6f6f6!important;color:#222!important}.ph{break-inside:avoid}
+}
+</style>
+</head>
+<body>
+<div class="bg"><i></i><i class="f"></i><b class="a"></b><b class="b"></b><b class="c"></b></div><div class="grain"></div>
+
+<header class="top">
+<a class="br" href="#pass"><svg viewBox="0 0 40 40" fill="none"><path d="M4 23 L20 8 L36 23" stroke="#25D3EC" stroke-width="2.6" stroke-linecap="round"/><path d="M8 23 L20 12 L32 23" stroke="#F5A524" stroke-width="1.5" opacity=".85"/><rect x="9" y="25" width="22" height="9" stroke="#2E7CF6" stroke-width="1.5"/><path d="M14 34V25M20 34V25M26 34V25" stroke="#2E7CF6" stroke-width="1" opacity=".6"/></svg><span><u>Толбухина 3 · Кровля</u><s>ПД-029/1-2026</s></span></a>
+<nav class="nav" id="nav">
+<a href="#pass">Паспорт</a><a href="#pirog">Пирог</a><a href="#vor">ВОР л.24</a><a href="#smeta">Смета и ДВ</a><a href="#spec">Спецификации</a><a href="#shtuki">Объём→Штуки</a><a href="#fazy">Фазы</a><a href="#gantt">График</a><a href="#matrica">Матрица</a><a href="#zakup">Закупки</a><a href="#dok">Документы</a><a href="#teh">Технология</a><a href="#vopros">Расхождения</a>
+</nav>
+<div class="ta"><button class="btn s" id="csvAll">CSV<span class="lb"> комплект</span></button><button class="btn s p" id="print">Печать</button></div>
+<div class="pr" id="prog"></div>
+</header>
+
+<aside class="dock" id="dock" aria-label="Пульт расчёта">
+<div class="dh">Пульт расчёта</div>
+<div class="db">
+<div><div class="dn" id="dayN">21<small id="dayT">/51</small></div><div class="dp" id="dayP">—</div></div>
+<div class="rr"><input type="range" id="rDay" min="1" max="51" value="21" aria-label="День производства работ">
+<div style="display:flex;gap:5px;margin-top:5px"><button class="btn s" id="play" style="flex:1">▶ Проиграть</button><button class="btn s" id="jump">Обмер</button></div></div>
+</div>
+<div class="dsc">
+<div class="ct"><div class="ctl"><span class="ctn">Запас на раскрой</span><span class="ctv" id="vRes">7 %</span></div><input type="range" id="rRes" min="0" max="20" value="7" aria-label="Запас"></div>
+<div class="ct"><div class="ctl"><span class="ctn">Длина хлыста</span><span class="ctv" id="vHl">6,0 м</span></div><select id="sHl"><option value="3">3,0 м</option><option value="4">4,0 м</option><option value="6" selected>6,0 м</option><option value="6.5">6,5 м (макс по ФСБЦ)</option></select></div>
+<div class="ct"><div class="ctl"><span class="ctn">Сечение брусков обрешётки</span><span class="ctv" id="vBr">50×50</span></div><select id="sBr"><option value="50x50" selected>50×50 (брусок)</option><option value="50x100">50×100 (доска по ПД)</option><option value="40x60">40×60</option><option value="50x90">50×90 (макс сорт I)</option></select></div>
+<div class="ct"><div class="ctl"><span class="ctn">Длина профлиста НС35</span><span class="ctv" id="vPl">6,0 м</span></div><input type="range" id="rPl" min="1.5" max="8" step="0.1" value="6" aria-label="Длина профлиста"></div>
+<div class="ct"><div class="ctl"><span class="ctn">Площадь кровли</span><span class="ctv" id="vS">507,5 м²</span></div><input type="range" id="rS" min="200" max="700" step="2.5" value="507.5" aria-label="Площадь кровли"><div class="sub" style="margin-top:3px">ВОР п.1 — разборка шифера 507,5 м²</div></div>
+<div class="ct"><div class="ctl"><span class="ctn">Плотность древесины</span><span class="ctv" id="vRo">520 кг/м³</span></div><input type="range" id="rRo" min="450" max="650" step="10" value="520" aria-label="Плотность"></div>
+<div class="ct"><div class="ctl"><span class="ctn">Плита утеплителя</span><span class="ctv" id="vUt">1200×600×50</span></div><select id="sUt"><option value="1200x600x50" selected>1200×600×50</option><option value="1000x600x50">1000×600×50</option><option value="1200x600x100">1200×600×100</option></select></div>
+<div class="ct"><div class="ctl"><span class="ctn">Рулон стеклоизола</span><span class="ctv" id="vRu">15 м²</span></div><select id="sRu"><option value="15" selected>15 м² (1,0×15)</option><option value="10">10 м²</option><option value="9">9 м²</option></select></div>
+<div class="ct"><div class="ctl"><span class="ctn">Численность в смену</span><span class="ctv" id="vCr">16 чел</span></div><input type="range" id="rCr" min="12" max="19" value="16" aria-label="Численность"><div class="sub" style="margin-top:3px">ПЗ: состав 19, в формуле 16</div></div>
+<div class="ct">
+<div class="sw on" id="swSrc" role="switch" tabindex="0" aria-checked="true"><span>Шифры и источники</span><i></i></div>
+<div class="sw" id="swOnly" role="switch" tabindex="0" aria-checked="false"><span>Только ЛСР/ПД/ДВ</span><i></i></div>
+<div class="sw on" id="swQ" role="switch" tabindex="0" aria-checked="true"><span>Объёмы в матрице</span><i></i></div>
+</div>
+<div class="ct" style="display:flex;flex-direction:column;gap:5px;border:0">
+<button class="btn s w" id="reset">↺ Сброс</button><button class="btn s" id="preset">Сценарий «с запасом»</button><button class="btn s" id="csvAll2">⤓ CSV комплект</button>
+</div>
+</div>
+</aside>
+
+<main>
+<!-- ПАСПОРТ -->
+<section id="pass">
+<div class="hero">
+<div class="rv">
+<div class="ey">Капитальный ремонт · производство работ · ведомости · МТО</div>
+<h1>Кровля<br>Толбухина 3</h1>
+<p class="ad">Пермский край, г. Чусовой, <b>ул. Толбухина, д. 3</b> · многоквартирный жилой дом<br>Состав: полная замена кровельного покрытия, стропильная система, вентшахты ВШ1, слуховые окна, демонтаж антенн</p>
+<div class="dim"><span>0</span><span class="b"></span><span>18 800 / 17 800 · шаг 800 · ПД л.9</span><span class="b"></span><span>+9,000</span></div>
+<div class="kp" id="kpi"></div>
+<div class="chips" id="crew"></div><div class="chips" id="mach"></div>
+<div class="money" id="money"></div>
+</div>
+<div class="rv">
+<div class="stamp">
+<div class="sb"><div class="sc">ПД-029/1-2026 · ПОКР.АР / КР / ПОС</div><div class="so">ООО «Проектные решения» · ГИП А. Н. ________ · Н. контр. Т. В. ________</div></div>
+<div class="sr h"><div>Изм</div><div>Лист</div><div>№ докум.</div><div>Подпись</div><div>Дата</div></div>
+<div class="sr"><div>—</div><div>24</div><div>ВОР</div><div>________</div><div>2026</div></div>
+<div class="sr h"><div>Стадия</div><div>Лист</div><div>Листов</div><div>Формат</div><div>Согл.</div></div>
+<div class="sr"><div>Р</div><div>9</div><div>24</div><div>А1–А4</div><div>+</div></div>
+<div class="sn2"><b>Состав рабочей документации:</b> л.3 схема демонтажа и монтажа кровли · л.4 план стропильной системы · л.5 план чердачного помещения · л.6 ригель, затяжка, накладка в коньке · л.7 подстропильная система, узел 1 · л.8 стропильная нога · л.9 шпренгельный узел · л.10–11 общие указания · л.12–14 ВШ1 · л.18 узел конька · л.19–20 ОС-1 · л.21 стремянка · л.22–23 сводная спецификация · <b style="color:var(--timber)">л.24 ведомость объёмов работ</b>.</div>
+</div>
+<div class="note w"><b>ПД, общие указания п.4 (л.9):</b> «Все объемы работ уточнить при производстве работ». Все цифры ниже взяты из ВОР л.24, ЛСР по Методике 2020 (РМ) и дефектной ведомости; расчётные величины помечены отдельно и редактируются в пульте.</div>
+<div class="note g" style="margin-bottom:0"><b>Ключевые связки, проверенные арифметически:</b> бруски 6,61 м³ ÷ 132 м² сплошной обрешётки = 50,1 мм сплошного слоя ✔ · рулонные 115 м²/100 м² × 2,9 = 333,5 м² на 290 м² пароизоляции (нахлёст 15 %) ✔ · мастика 0,201 т/100 м² × 2,9 = 0,5829 т ✔ · НДС 4 969 898,79 × 5 % = 248 494,94 ✔</div>
+</div>
+</div>
+</section>
+
+<!-- ПИРОГ -->
+<section id="pirog">
+<div class="sh"><span class="sn">01</span><h2>Конструктив кровли · сборка по дням</h2></div>
+<p class="sd">Разрез собран по фактическим обозначениям ПД: профнастил НС35-1000-0,7, разряженная обрешётка 50×100 шаг 300, сплошная в карнизной зоне 1050 мм и по 600 мм от конька, стропило сдвоенное 50×200 шаг 800, мауэрлат 100×100, кобылки 50×150, чердачное перекрытие со шлаком 200 мм, стеклоизолом ЭПП и базальтом в 4 слоя по 50 мм. Двигайте день — конструкция собирается в производственной последовательности. Нажмите слой → карточка с объёмом, шифром и датой закупки.</p>
+<div class="rw">
+<div class="rc rv"><svg id="roof" viewBox="0 0 1000 500" role="img" aria-label="Разрез кровли по ПД"></svg>
+<div class="rbar"><span class="pill b" id="rfP">—</span><span id="rfD" style="flex:1;min-width:170px;color:var(--mut)">—</span><span class="pill o" id="rfB">—</span><span class="pill g" id="rfN">—</span></div></div>
+<div class="spec rv"><h4>Слои и элементы по ПД</h4><div id="specList"></div></div>
+</div>
+</section>
+
+<!-- ВОР -->
+<section id="vor">
+<div class="sh"><span class="sn">02</span><h2>Ведомость объёмов работ · л.24</h2><span class="pill b" id="vorCnt" style="margin-left:auto">—</span></div>
+<p class="sd">Фактические позиции и объёмы из ведомости объёмов работ проекта. Колонка «Фаза» — привязка к производственной последовательности; двойные объёмы м³/м² приведены как в документе.</p>
+<div class="filters">
+<input type="text" id="vorQ" placeholder="Поиск по ВОР…" style="max-width:250px" aria-label="Поиск по ВОР">
+<select id="vorPh" style="max-width:250px" aria-label="Фильтр по фазе"></select>
+<button class="fc on" data-vf="all">Все</button><button class="fc" data-vf="dem">Демонтаж</button><button class="fc" data-vf="mont">Монтаж</button>
+<button class="btn s" id="csvVor" style="margin-left:auto">⤓ CSV ВОР</button>
+</div>
+<div class="tw rv"><table id="vorT"></table></div>
+</section>
+
+<!-- СМЕТА -->
+<section id="smeta">
+<div class="sh"><span class="sn">03</span><h2>ЛСР (РМ) и дефектная ведомость</h2><span class="pill g" id="lsrCnt" style="margin-left:auto">—</span></div>
+<p class="sd">Сквозная прослеживаемость: работа по ГЭСН → ресурс по ФСБЦ/шифру → норма расхода → фактический расход → цена → сумма. Норма × объём работы = расход — все строки проверены.</p>
+<div class="filters">
+<button class="fc on" data-lf="all">Всё</button><button class="fc" data-lf="wood">Пиломатериал</button><button class="fc" data-lf="roll">Рулонные и изоляция</button><button class="fc" data-lf="work">Работы ГЭСН</button><button class="fc" data-lf="other">Прочее</button>
+<button class="btn s" id="csvLsr" style="margin-left:auto">⤓ CSV сметы</button>
+</div>
+<div class="tw rv"><table id="lsrT"></table></div>
+<div class="grid3" style="margin-top:16px" id="lsrNotes"></div>
+</section>
+
+<!-- СПЕЦИФИКАЦИИ -->
+<section id="spec">
+<div class="sh"><span class="sn">04</span><h2>Спецификации узлов · готовые штуки</h2></div>
+<p class="sd">Здесь проект уже даёт штуки и массы — пересчёт не требуется. Это эталон для приёмки и для проверки калькулятора: сечения, длины и крепёж по узлам.</p>
+<div class="grid3" id="specCards"></div>
+</section>
+
+<!-- ШТУКИ -->
+<section id="shtuki">
+<div class="sh"><span class="sn">05</span><h2>Объём → штуки</h2></div>
+<p class="sd">Смета считает пиломатериал в м³, кровлю в м², кладку в м³. Для заказа, строповки и приёмки нужны хлысты, листы, плиты, рулоны и кирпичи. Все объёмы редактируемые — подставляйте уточнённые по ВОР значения.</p>
+<div class="grid2">
+<div class="pan rv" style="--pc:var(--timber)"><h3 style="color:var(--timber)">Пиломатериал · м³ → хлысты</h3>
+<div class="fm">V<sub>1</sub> = <b>a</b>·<b>b</b>·<b>L</b> &nbsp;|&nbsp; N = ⌈V<sub>сметы</sub>·(1+запас)/V<sub>1</sub>⌉ &nbsp;|&nbsp; п.м. = V/(a·b) &nbsp;|&nbsp; m = V·ρ</div>
+<div class="tw"><table id="woodT"></table></div><div class="rg" id="woodR"></div>
+<div class="note" style="margin-bottom:0"><b>Сдвоенное стропило.</b> ПД: стропильная нога сдвоенная 50×200 шаг 800. В смете это брус ≥100×100 (ФСБЦ-11.1.03.01-0065, 12 м³) — то есть 100×200 в сумме. Калькулятор показывает и число брусьев 100×200, и число досок 50×200 (вдвое больше).</div>
+</div>
+<div class="pan rv" style="--pc:var(--steel)"><h3 style="color:var(--steel)">Профнастил НС35-1000-0,7 · м² → листы</h3>
+<div class="fm">Полезная ширина <b>1,000 м</b>, полная <b>1,050 м</b> (НС35-1000). N = ⌈S/(W<sub>пол</sub>·L)⌉ по раскладке; масса по развёртке = S<sub>зак</sub>·t·7850</div>
+<div class="rg" id="steelR"></div>
+<div class="note d"><b>Запрет из ПД:</b> резать профлисты абразивным кругом («болгаркой») категорически запрещено — выжигается цинк, начинается коррозия и подтёки ржавчины. Обычные ножницы по металлу — только для продольного разреза.</div>
+<h3 style="color:var(--steel);margin-top:16px;font-size:14px">Оцинковка, утеплитель, кладка, рулоны</h3>
+<div class="tw"><table id="otherT"></table></div>
+</div>
+</div>
+</section>
+
+<!-- ФАЗЫ -->
+<section id="fazy">
+<div class="sh"><span class="sn">06</span><h2>Фазы в хронологии</h2>
+<div style="margin-left:auto;display:flex;align-items:center;gap:9px">
+<svg width="40" height="40" viewBox="0 0 42 42"><circle cx="21" cy="21" r="17" fill="none" stroke="#17304B" stroke-width="5"/><circle id="ring" cx="21" cy="21" r="17" fill="none" stroke="#A3E635" stroke-width="5" stroke-linecap="round" stroke-dasharray="106.8" stroke-dashoffset="106.8" transform="rotate(-90 21 21)"/></svg>
+<div style="font-size:10.5px;color:var(--mut)">Оргмероприятия<br><b id="orgCnt" style="color:var(--lime);font-family:var(--fm)">0/0</b></div></div></div>
+<p class="sd">Восемь фаз в строгой последовательности, сгруппированных в три проектных этапа. Для каждой — реальные объёмы из ВОР, организационные мероприятия (отмечаются и сохраняются), исполнительная документация и материалы с количествами.</p>
+<div class="tl" id="tl"></div>
+<div class="filters"><button class="fc on" data-sf="all">Все фазы</button><button class="fc" data-sf="I">Этап I</button><button class="fc" data-sf="II">Этап II</button><button class="fc" data-sf="III">Этап III</button><button class="btn s" id="expand" style="margin-left:auto">Развернуть все</button></div>
+<div id="phases"></div>
+</section>
+
+<!-- ГАНТ -->
+<section id="gantt">
+<div class="sh"><span class="sn">07</span><h2>Линейный график работ и поставок</h2></div>
+<p class="sd">Верхние полосы — фазы. Штриховые — цикл закупки от заказа до поставки. Красная вертикаль — текущий день. Численность в смену пересчитывает всю сетку по формуле ПЗ.</p>
+<div class="gw rv"><div class="g" id="gg"></div></div>
+<div class="gl2"><span><i style="background:linear-gradient(90deg,#2E7CF6,#84B4FF)"></i>Этап I</span><span><i style="background:linear-gradient(90deg,#F5A524,#FFD08A)"></i>Этап II</span><span><i style="background:linear-gradient(90deg,#25D3EC,#9BF0FA)"></i>Этап III</span><span><i style="background:#B47CFF;background-image:repeating-linear-gradient(45deg,rgba(0,0,0,.25) 0 4px,transparent 4px 8px)"></i>Заказ → поставка</span><span><i style="background:var(--red)"></i>Текущий день</span></div>
+</section>
+
+<!-- МАТРИЦА -->
+<section id="matrica">
+<div class="sh"><span class="sn">08</span><h2>Матрица востребованности</h2></div>
+<p class="sd">Каждая позиция разложена по восьми фазам: насыщенность — интенсивность, число — количество, расходуемое на фазе. Для аренды, техники и ресурсов количество не делится.</p>
+<div class="filters" id="mxLg"></div>
+<div class="tw rv"><table class="mx" id="mxT"></table></div>
+</section>
+
+<!-- ЗАКУПКИ -->
+<section id="zakup">
+<div class="sh"><span class="sn">09</span><h2>График закупок</h2><span class="pill o" id="buyCnt" style="margin-left:auto">—</span></div>
+<p class="sd">Дата заказа = дата потребности − срок поставки − 2 дня приёмочного резерва. Отрицательный день — закупка до мобилизации. Профнастил и фасонные детали заказываются только после обмера смонтированной стропильной системы.</p>
+<div class="filters"><button class="fc on" data-bf="all">Все</button><button class="fc" data-bf="pre">До мобилизации</button><button class="fc" data-bf="crit">После обмера</button><button class="btn s" id="csvBuy" style="margin-left:auto">⤓ CSV закупок</button></div>
+<div class="tw rv"><table id="buyT"></table></div>
+</section>
+
+<!-- ДОКУМЕНТЫ -->
+<section id="dok">
+<div class="sh"><span class="sn">10</span><h2>Документация по дням</h2></div>
+<p class="sd">ПД прямо запрещает выполнение последующих работ без актов освидетельствования предшествующих скрытых работ. Акт составляется на завершённый процесс, выполненный самостоятельным подразделением исполнителей; при перерыве — непосредственно перед возобновлением.</p>
+<div class="filters"><button class="fc on" data-df="all">Все</button><button class="fc" data-df="ppr">ППР и допуски</button><button class="fc" data-df="aosr">АОСР</button><button class="fc" data-df="jrn">Журналы</button><button class="fc" data-df="acc">Приёмка и КС</button></div>
+<div class="tw rv"><table id="dokT"></table></div>
+</section>
+
+<!-- ТЕХНОЛОГИЯ -->
+<section id="teh">
+<div class="sh"><span class="sn">11</span><h2>Технологические требования и запреты</h2></div>
+<p class="sd">Дословные требования общих указаний ПД и нормативные ссылки — то, что проверяется при входном, операционном и приёмочном контроле.</p>
+<div class="ban rv"><svg viewBox="0 0 40 40" fill="none"><circle cx="20" cy="20" r="17" stroke="#FF3B5C" stroke-width="3"/><path d="M9 31 L31 9" stroke="#FF3B5C" stroke-width="3"/></svg>
+<div><h4>Болгарка по профлисту — запрещена</h4><p>«Категорически запрещается резать профлисты абразивным кругом ("болгаркой"), так как в этом случае под действием высокой температуры выжигается цинк, в результате начинается бурный процесс коррозии, образуются подтеки ржавчины. Применение обычных ножниц по металлу возможно только для продольного разреза листа.» — общие указания ПД. Инструмент на участок: высечные/электроножницы, ножницы по металлу, циркулярная пила с твердосплавным зубом по стали.</p></div></div>
+<div class="grid3" id="rules"></div>
+</section>
+
+<!-- ВОПРОСЫ -->
+<section id="vopros">
+<div class="sh"><span class="sn">12</span><h2>Расхождения между документами</h2></div>
+<p class="sd">Найдено арифметической сверкой ВОР л.24, ЛСР (РМ), дефектной ведомости и графики ПД. Закрывать до размещения заказов.</p>
+<div class="grid3" id="iss"></div>
+</section>
+
+<footer>
+<div class="fg">
+<div><b>Проект</b><br>ПД-029/1-2026 ПОКР.АР / КР / ПОС<br>ООО «Проектные решения», ГИП А. Н. ________<br>ВОР л.24 · сводные спецификации л.22–23</div>
+<div><b>Смета</b><br>ЛСР по Методике 2020 (РМ)<br>Итог 4 969 898,79 ₽ · НДС 5 % 248 494,94 ₽<br>Дефектная ведомость по смете (ГЭСН/ФСБЦ)</div>
+<div><b>Подтверждено расчётом</b><br>Бруски 6,61/132 = 50,1 мм ✔<br>Рулонные 115×2,9 = 333,5 м² ✔<br>Мастика 0,201×2,9 = 0,5829 т ✔<br>Вода Σ 0,746 м³ × 23,93 = 17,86 ₽ ✔</div>
+<div><b>Оговорка</b><br>Позиции ВОР 13–31 и часть сводной спецификации в переданных фрагментах отсутствуют. Величины, помеченные «Расчёт», выведены из геометрии и норм и подлежат замене по факту.</div>
+</div>
+<div style="border-top:1px solid var(--line2);padding-top:12px;font:400 10.2px/1.5 var(--fm)">РАБОЧИЙ ИНСТРУМЕНТ ПЛАНИРОВАНИЯ · НЕ ЗАМЕНЯЕТ УТВЕРЖДЁННЫЙ ППР И ВОР Л.24 · ПД П.12: «ДО НАЧАЛА РАБОТ ВЫПОЛНИТЬ РАЗРАБОТКУ ПРОЕКТА ПРОИЗВОДСТВА РАБОТ»</div>
+</footer>
+</main>
+
+<div class="scr" id="scr"></div>
+<aside class="dw" id="dw" role="dialog" aria-modal="true" aria-label="Карточка позиции">
+<div class="dwh"><div style="flex:1"><div class="dwt" id="dwT">—</div><div id="dwS" style="font-size:11.2px;color:var(--mut);margin-top:4px"></div></div><button class="dwx" id="dwX" aria-label="Закрыть">✕</button></div>
+<div class="dwb" id="dwB"></div></aside>
+<div class="toast" id="toast"></div>
+
+<script>
+"use strict";
+/* ================= РЕАЛЬНЫЕ ДАННЫЕ ДОКУМЕНТОВ ================= */
+const GRP={wood:{n:'Пиломатериал',c:'#F5A524'},steel:{n:'Сталь и профнастил',c:'#25D3EC'},roll:{n:'Рулонные и изоляция',c:'#B47CFF'},
+ins:{n:'Утеплитель и засыпка',c:'#4FE0B0'},chem:{n:'Составы и ЛКМ',c:'#FF7A2F'},mas:{n:'Кладка и штукатурка',c:'#E2603F'},
+fast:{n:'Крепёж и метизы',c:'#A3E635'},tmp:{n:'Временные сооружения',c:'#2E7CF6'},res:{n:'Ресурсы и логистика',c:'#FF3B5C'},eqp:{n:'Изделия и оснастка',c:'#84B4FF'}};
+const SRC={lsr:'ЛСР',pd:'ПД',dv:'ДВ',cc:'Расчёт',vf:'Уточнить'};
+
+/* ВОР л.24 — фактические позиции */
+const VOR=[
+{n:1,g:'Крыша. Элементы стропильной системы. Кровля',t:'Разборка покрытий кровель: из шифера',u:'м²',q:507.5,p:2,k:'dem'},
+{n:2,t:'Разборка карнизных свесов из листовой стали',u:'м',q:76,p:2,k:'dem'},
+{n:3,t:'Демонтаж обрешётки',u:'м³/м²',q:9.5,q2:189.8,p:2,k:'dem'},
+{n:4,t:'Демонтаж стропильных ног',u:'м³/м²',q:6.31,q2:128.5,p:2,k:'dem'},
+{n:5,t:'Демонтаж кобылки',u:'м³/м²',q:0.96,q2:19.2,p:2,k:'dem'},
+{n:6,t:'Демонтаж шпренгельного узла',u:'м³/м²',q:0.20,q2:22.84,p:2,k:'dem'},
+{n:7,t:'Демонтаж мауэрлата',u:'м³/м²',q:0.66,q2:6.6,p:2,k:'dem'},
+{n:8,t:'Демонтаж ригеля',u:'м³/м²',q:0.36,q2:7.2,p:2,k:'dem'},
+{n:9,t:'Демонтаж затяжки',u:'м³/м²',q:0.14,q2:0.165,p:2,k:'dem'},
+{n:10,t:'Демонтаж подстропильной системы',u:'м³/м²',q:4.28,q2:10.96,p:2,k:'dem'},
+{n:11,t:'Монтаж подстропильной системы',u:'м³/м²',q:4.28,q2:10.96,p:3,k:'mont'},
+{n:12,t:'Монтаж затяжки',u:'м³/м²',q:0.14,q2:0.165,p:3,k:'mont'},
+{n:32,t:'Разборка слуховых окон: прямоугольных односкатных',u:'шт',q:13,p:2,k:'dem'},
+{n:33,t:'Устройство обрешётки с прозорами из досок и брусков под кровлю из листовой стали',u:'м²',q:5.04,p:6,k:'mont'},
+{n:34,t:'Обшивка каркасных стен: досками обшивки',u:'м²',q:3.5,p:8,k:'mont'},
+{n:35,t:'Монтаж кровли из профилированного оцинкованного листа НС35-1000-0,7',u:'м²',q:4.85,p:7,k:'mont'},
+{n:36,t:'Устройство слуховых окон (металлопластик, однокамерный)',u:'шт',q:1,p:8,k:'mont'},
+{n:37,t:'Устройство фартуков к слуховым окнам из листовой оцинкованной стали',u:'шт',q:1,p:8,k:'mont'},
+{n:38,g:'Ограждение кровли (76 м.п.)',t:'Монтаж нового ограждения и снегозадержателя',u:'м',q:76,p:8,k:'mont'},
+{n:40,g:'Стремянка СТ1, 1 шт',t:'Устройство деревянной лестницы с поручнем выхода на кровлю',u:'м²',q:1.091,p:8,k:'mont'},
+{n:41,t:'Покрытие лаком лестницы за 2 раза',u:'м²',q:6.6,p:8,k:'mont'},
+{n:42,g:'Дымовентиляционные шахты ВШ1 (0,8×0,4 — 2 шт)',t:'Разборка кирпичных стен вентшахт',u:'м³',q:5.68,p:8,k:'dem'},
+{n:43,t:'Кладка отдельных участков из кирпича: наружных простых стен',u:'м³',q:5.68,p:8,k:'mont'},
+{n:44,t:'Сборка с помощью лебёдок ручных каркаса из трубы',u:'т',q:0.96,p:8,k:'mont'},
+{n:45,t:'Огрунтовка каркаса за один раз: грунтовкой ГФ-021',u:'м²',q:3.7,p:8,k:'mont'},
+{n:46,t:'Окраска каркаса эмалью ПФ-115 за 2 раза',u:'м²',q:3.7,p:8,k:'mont'},
+{n:47,t:'Монтаж каркаса из трубы',u:'т',q:0.009,p:8,k:'mont'},
+{n:48,t:'Устройство мелких покрытий из листовой оцинкованной стали',u:'м²',q:1.68,p:8,k:'mont'},
+{n:49,t:'Устройство каркаса из стали полосовой',u:'т',q:0.01,p:8,k:'mont'},
+{n:50,t:'Оштукатуривание поверхности дымовых труб',u:'м²',q:33.76,p:8,k:'mont'},
+{n:51,t:'Огрунтовка поверхности составом КРЕПС Концентрат',u:'м²',q:33.76,p:8,k:'mont'},
+{n:52,t:'Окраска дымовых труб',u:'м²',q:33.76,p:8,k:'mont'},
+{n:53,g:'Примыкания',t:'Устройство обделок из листовой оцинкованной стали толщиной 0,55 мм',u:'м²',q:7,p:7,k:'mont'},
+{n:54,t:'Уплотнение стыков уплотнителем НС-35Х1000-А,В',u:'м',q:7.76,p:7,k:'mont'}];
+
+/* ЛСР + ДВ: работы и ресурсы, всё с шифрами */
+const LSR=[
+{g:'wood',k:'res',n:'Брус обрезной хвойных (ель, сосна), естеств. влажности, L 2–6,5 м, ширина ≥100, толщина ≥100, сорт I',code:'ФСБЦ-11.1.03.01-0065',u:'м³',norm:12,vol:1,q:12,price:17987.40,sum:215848.80,src:'lsr',link:'ДВ п.25 · Монтаж стропильных ног, накладок, стоек и укосин',p:4},
+{g:'wood',k:'res',n:'Бруски обрезные хвойных, L 2–6,5 м, 20–90 мм, сорт I',code:'ФСБЦ-11.1.03.01-0061',u:'м³',norm:6.61,vol:1,q:6.61,price:17815.71,sum:117761.84,src:'lsr',link:'ДВ п.27 · под сплошную обрешётку 132 м²',p:6},
+{g:'wood',k:'res',n:'Бруски обрезные хвойные, L 2–6,5 м, 20–90 мм, сорт I',code:'ФСБЦ-11.1.03.01-0061',u:'м³',norm:5.48,vol:1,q:5.48,price:17815.71,sum:97630.09,src:'lsr',link:'ДВ п.29 · под обрешётку с прозорами 110 м²',p:6},
+{g:'wood',k:'res',n:'Брус обрезной хвойных, ≥100×≥100, сорт II',code:'11.1.03.01-0066',u:'м³',norm:0.06,vol:12,q:0.72,price:17987.40,sum:12950.93,src:'lsr',link:'норма 0,06 м³ на 1 м³ бруса × 12',p:4},
+{g:'wood',k:'res',n:'Бруски обрезные хвойные, 20–90 мм, сорт III',code:'11.1.03.01-0063',u:'м³',norm:0.009,vol:2.484,q:0.022356,price:17815.71,sum:398.29,src:'lsr',link:'добавочный расход',p:6},
+{g:'wood',k:'res',n:'Бруски обрезные хвойные, 20–90 мм, сорт IV',code:'11.1.03.01-0064',u:'м³',norm:0.0005,vol:1,q:0.0005,price:12766.72,sum:6.38,src:'lsr',link:'вспомогательный расход',p:6},
+{g:'wood',k:'res',n:'Бруски обрезные 20–90 мм (норма к обрешётке с прозорами)',code:'11.1.03.01',u:'м³',norm:0.4,vol:1.1,q:0.44,src:'lsr',link:'0,4 × 1,1 (ГЭСН12-01-034-02)',p:6},
+{g:'wood',k:'res',n:'Бруски обрезные 20–90 мм (норма к монтажу стропил)',code:'11.1.03.01',u:'м³',norm:0.16,vol:12,q:1.92,src:'lsr',link:'0,16 × 12',p:4},
+{g:'roll',k:'res',n:'Материалы рулонные кровельные (подкладочный слой / стеклоизол ЭПП)',code:'12.1.02.10',u:'м²',norm:115,vol:2.9,q:333.5,src:'lsr',link:'ГЭСНр58-01-013-01, 290 м² укладки → нахлёст 15 %',p:5},
+{g:'roll',k:'res',n:'Материалы рулонные кровельные (второй участок)',code:'12.1.02.10',u:'м²',norm:115,vol:1,q:115,src:'lsr',link:'ГЭСНр58-01-013-01, 100 м²',p:5},
+{g:'roll',k:'res',n:'Материалы рулонные (настил горизонтальных защитных ограждений)',code:'12.1.02.15',u:'м²',norm:230,vol:0.6,q:138,src:'lsr',link:'ГЭСН46-05-001-01, 60 м² × 230/100',p:1},
+{g:'roll',k:'res',n:'Материалы рулонные (обшивка вертикальных ограждений)',code:'12.1.02.15',u:'м²',norm:115,vol:0.12,q:13.8,src:'lsr',link:'ГЭСН46-05-001-03, 12 м² × 115/100',p:1},
+{g:'roll',k:'res',n:'Рубероид кровельный РКП-350 — позиция обнулена',code:'12.1.02.06-0022',u:'м²',norm:110,vol:0,q:0,price:61.22,sum:0,src:'lsr',link:'заменён на стеклоизол ЭПП по ПД — проверить',p:5},
+{g:'roll',k:'res',n:'Мастики битумосодержащие',code:'01.2.03.03',u:'т',norm:0.201,vol:2.9,q:0.5829,src:'lsr',link:'0,201 т/100 м² × 2,9',p:5},
+{g:'ins',k:'res',n:'Базальтовый утеплитель НГ, плотность 160 кг/м³, λ 0,039/0,041 Вт/(м·К), Rсж ≥0,065 МПа',code:'позиция ЛСР',u:'м³',norm:null,vol:null,q:58,src:'vf',sum:1246228.97,link:'ПД: НГ 100 кг/м³, 4 слоя по 50 мм. Расхождение плотности! Объём 58 м³ — расчёт 290 м² × 0,2 м',p:5},
+{g:'chem',k:'res',n:'Картон асбестовый общего назначения КАОН-1, толщина 4 и 6 мм',code:'01.1.02.04-0012',u:'т',norm:0.32,vol:0.011,q:0.00352,price:70353.58,sum:247.64,src:'lsr',link:'прокладки под фасонные элементы',p:7},
+{g:'chem',k:'res',n:'Краска акриловая',code:'14.3.02.01',u:'т',norm:0.046,vol:0.084,q:0.003864,src:'lsr',link:'0,046 × 0,084 (ГЭСНр61-04-003-05)',p:8},
+{g:'chem',k:'res',n:'Грунтовка',code:'14.4.01.02',u:'т',norm:0.018,vol:0.084,q:0.001512,src:'lsr',link:'0,018 × 0,084',p:8},
+{g:'fast',k:'res',n:'Кольца резиновые',code:'01.7.19.02',u:'кг',norm:4,vol:0.16,q:0.64,src:'lsr',link:'уплотнение узлов',p:7},
+{g:'steel',k:'res',n:'Сетка стальная плетёная одинарная, проволока 1,2 мм, ячейка 10×10 мм',code:'ФСБЦ-08.1.02.17-0031',u:'м²',norm:null,vol:null,q:9.072,src:'dv',link:'ДВ п.70 · основание под штукатурку 8,4 м²',p:8},
+{g:'res',k:'res',n:'Вода производственная',code:'01.7.03.01-0001',u:'м³',norm:null,vol:null,q:0.746,price:23.93,sum:17.86,src:'lsr',link:'Σ по строкам: 0,01512+0,01+0,0007056+0,44+0,2512+0,0294',p:0},
+{g:'wood',k:'work',n:'Разборка деревянных элементов конструкций крыш: обрешётки из брусков с прозорами',code:'ГЭСНр58-01-001-01',u:'100 м²',norm:null,vol:null,q:4,src:'dv',link:'ДВ п.3 → 400 м²',p:2},
+{g:'roll',k:'work',n:'Устройство пароизоляции: прокладочной в один слой',code:'ГЭСН12-01-015-03',u:'100 м²',norm:null,vol:null,q:2.9,src:'dv',link:'ДВ п.4 → 290 м². Примечание ДВ: «Вес 0,78 т × 2,9 = 2,26 т»',p:5},
+{g:'ins',k:'work',n:'Разборка засыпной изоляции перекрытий: чердачных, толщина засыпки 20 см',code:'ГЭСНр54-01-018-01',u:'100 м²',norm:null,vol:null,q:0.029,src:'dv',link:'ДВ п.5 → 2,9 м² (шлак по ПД)',p:2},
+{g:'eqp',k:'work',n:'Демонтаж оконных коробок: в рубленых стенах',code:'ГЭСНр56-01-001-03',u:'100 шт',norm:null,vol:null,q:0.01,src:'dv',link:'ДВ п.6 → 1 шт (слуховое окно)',p:2},
+{g:'eqp',k:'work',n:'Демонтаж дверных коробок: в каменных стенах с отбивкой штукатурки в откосах',code:'ГЭСНр56-01-009-01',u:'100 шт',norm:null,vol:null,q:0.01,src:'dv',link:'ДВ п.9 → 1 шт, примечание «демонтаж люка»',p:2},
+{g:'mas',k:'work',n:'Разборка кирпичных стен',code:'ГЭСН46-04-001-04',u:'м³',norm:null,vol:null,q:1,src:'dv',link:'ДВ п.10',p:2},
+{g:'wood',k:'work',n:'Устройство обрешётки: сплошной из досок',code:'ГЭСН12-01-034-01',u:'100 м²',norm:null,vol:null,q:1.32,src:'dv',link:'ДВ п.26 → 132 м². ПД: карниз 1050 мм, конёк по 600 мм',p:6},
+{g:'wood',k:'work',n:'Устройство обрешётки с прозорами из брусков',code:'ГЭСН12-01-034-02',u:'100 м²',norm:null,vol:null,q:1.1,src:'dv',link:'ДВ п.28 → 110 м². ПД: доска 50×100 шаг 300',p:6},
+{g:'wood',k:'work',n:'Укладка ходовых досок',code:'ГЭСН10-01-023-01',u:'100 м',norm:null,vol:null,q:0.67,src:'dv',link:'ДВ п.30 → 67 м; ПД: ходовые мостики 46,3 п.м.',p:5},
+{g:'roll',k:'work',n:'Устройство покрытия из рулонных материалов: насухо без промазки кромок',code:'ГЭСНр58-01-013-01',u:'100 м²',norm:null,vol:null,q:2.9,src:'lsr',link:'поз.20 → 290 м²',p:5},
+{g:'roll',k:'work',n:'Устройство покрытия из рулонных материалов: насухо без промазки кромок',code:'ГЭСНр58-01-013-01',u:'100 м²',norm:null,vol:null,q:1,src:'lsr',link:'поз.32 → 100 м²',p:5},
+{g:'steel',k:'work',n:'Устройство кровель из оцинкованной стали: без настенных желобов',code:'ГЭСН12-01-007-08',u:'100 м²',norm:null,vol:null,q:0.016,src:'lsr',link:'поз.67 → 1,6 м²',p:7},
+{g:'mas',k:'work',n:'Устройство основания под штукатурку из металлической сетки по каркасу с обмазкой раствором',code:'ГЭСНр61-04-003-05',u:'100 м²',norm:null,vol:null,q:0.084,src:'dv',link:'ДВ п.69 → 8,4 м²',p:8},
+{g:'tmp',k:'work',n:'Устройство временных защитных ограждений: вертикальных с обшивкой по каркасу из досок',code:'ГЭСН46-05-001-03',u:'100 м²',norm:null,vol:null,q:0.12,src:'dv',link:'ДВ п.87 → 12 м²',p:1},
+{g:'tmp',k:'work',n:'Устройство временных защитных ограждений: горизонтальных с настилом по нижним поясам ферм',code:'ГЭСН46-05-001-01',u:'100 м²',norm:null,vol:null,q:0.6,src:'dv',link:'ДВ п.88 → 60 м²',p:1}];
+
+const LSR_NOTES=[
+{t:'Утеплитель — четверть сметы',v:'1 246 228,97 ₽',d:'25,1 % от итога 4 969 898,79 ₽. Самая дорогая позиция. Объём и плотность закрыть до заказа: ПД — 100 кг/м³, ЛСР — 160 кг/м³.',c:'#FF3B5C'},
+{t:'Пиломатериал по прайсу ЛСР',v:'444 596 ₽',d:'Брус сорт I 215 848,80 + бруски 117 761,84 + 97 630,09 + брус сорт II 12 950,93 + 398,29 + 6,38. Цены: брус 17 987,40 ₽/м³, бруски 17 815,71 ₽/м³.',c:'#F5A524'},
+{t:'Перевозка и ФОТ',v:'29 201,54 ₽',d:'Перевозка проходит через разделы; ФОТ справочно 395 885,29 / 109 165,28 / 64 795,50 ₽. Полигон ТБО — плечо 2,59 км, КАМАЗ-5511.',c:'#4FE0B0'}];
+
+/* Спецификации узлов — готовые штуки из ПД */
+const SPECS=[
+{t:'Затяжка и ригель в коньке · л.6',src:'ПД, спецификация элементов',rows:[
+['1','ГОСТ 8486-86','Доска-2-сосна-50×150, L=850 мм','2 шт','0,0128 м³'],
+['4','ГОСТ 4028-63','Гвоздь К6×200','36 шт','1,57 кг'],
+['5','ГОСТ 7798-70','Болт М14, L=300','2 шт','0,733 кг'],
+['6','ГОСТ 11371-78','Шайба М14','4 шт','0,0344 кг'],
+['7','ГОСТ 5915-70','Гайка М14','2 шт','0,0324 кг']],
+note:'Проверка: 2 × 0,05 × 0,15 × 0,85 = 0,01275 м³ ≈ 0,0128 м³ по спецификации ✔'},
+{t:'Слуховое окно ОС-1 · л.19–20',src:'ПД, спецификация на слуховое окно',rows:[
+['2','ГОСТ Р 52246-2016','Кровельная оцинкованная сталь, ширина 0,73 м, t=0,55 мм','2,86 м²','—'],
+['3','ГОСТ 8486-86 / 2445-80','Доска 50×200','5,04 м²','0,2 м³'],
+['4','ГОСТ 8486-86 / 2445-80','Доска 50×150','4,2 п.м.','0,032 м³'],
+['5','ГОСТ 8486-86 / 2445-80','Доска 25×100','3,5 м²','0,09 м³'],
+['6','ГОСТ 8486-86 / 2445-80','Доска 50×100','10 п.м.','0,035 м³'],
+['7','ГОСТ 8486-86 / 2445-80','Доска 25×125','2 п.м.','0,006 м³'],
+['8','ГОСТ 8486-86 / 2445-80','Брусок 50×50, L=1200','1 шт','0,003 м³'],
+['9','—','Блок слухового окна','1 шт','—'],
+['10','—','Жалюзи','1 шт','—']],
+note:'По ВОР п.32 демонтируется 13 старых слуховых окон, п.36 устраивается 1 новое (металлопластик, однокамерный) — сверить количество.'},
+{t:'Стремянка СТ1 и ходовые мостики · л.21',src:'ПД, спецификация',rows:[
+['1','ГОСТ 8486-86 / 2445-80','Доска 50×200, L=2375 мм','2 шт','0,048 м³'],
+['2','ГОСТ 8486-86 / 2445-80','Доска 50×150, L=250 мм','14 шт','0,027 м³'],
+['3','ГОСТ 8486-86 / 2445-80','Доска 50×200, L=620 мм','6 шт','0,0372 м³'],
+['4','ГОСТ 8486-86 / 2445-80','Поручень: доска 25×150, L=2400 мм','1 шт','—'],
+['5','ГОСТ 8486-86 / 2445-80','Брусок 50×50, L=1000 мм','3 шт','0,0075 м³'],
+['1','ГОСТ 24454-80*','Ходовые мостики 46,3 п.м.: доска обрезная 50×150','1,38 м³','—'],
+['2','ГОСТ 24454-80*','Доска обрезная 50×200','0,89 м³','—']],
+note:'Ходовые мостики: 1,38 м³ / 0,0075 = 184 п.м. доски 50×150 и 0,89 / 0,01 = 148 п.м. 50×200 на 46,3 п.м. настила — многослойная раскладка. Укладка ходовых досок по ДВ п.30 — 67 м.'},
+{t:'Вентшахта ВШ1 · л.12–14',src:'ПД, разрез 2-2, узел 1',rows:[
+['—','ВОР п.42–43','Кирпичная кладка / разборка, 0,8×0,4 — 2 шт','5,68 м³','—'],
+['—','ВОР п.44','Каркас из трубы, сборка лебёдками','0,96 т','—'],
+['—','ВОР п.47','Монтаж каркаса из трубы','0,009 т','—'],
+['—','ВОР п.49','Каркас из стали полосовой','0,01 т','—'],
+['—','ВОР п.50–52','Штукатурка ц/п t=10 мм, грунтовка, окраска','33,76 м²','—'],
+['—','ПД узел 1','Зонт З-1, анкерный дюбель','по узлу','—']],
+note:'ПД: все металлические детали каркаса зонтов окрасить двумя слоями эмали ПФ-115 по слою грунтовки ГФ-021. Отметка верха кровли — привязка фартука.'}];
+
+/* Реестр материалов для матрицы / закупок */
+const MAT=[
+{id:'brus',n:'Брус 100×200 (стропила сдвоенные, накладки, стойки, укосины)',g:'wood',u:'м³',q:12,src:'lsr',code:'ФСБЦ-11.1.03.01-0065',sec:[100,200],calc:'wood',price:17987.40,
+ d:[0,0,2,3,0,0,0,0],sp:[0,0,.25,.75,0,0,0,0],lead:12,need:15,store:'Штабель на подкладках с прокладками под навесом; влажность ≤22 % (ГОСТ 8486-86), качество не ниже II категории',note:'ВОР/ДВ: «Монтаж стропильных ног, накладок, стоек и укосин». ПД л.8 — стропильная нога сдвоенная 50×200 шаг 800 мм.',ly:'strop'},
+{id:'podstrop',n:'Подстропильная система, брус 100×200',g:'wood',u:'м³',q:4.28,src:'pd',code:'ВОР п.11',sec:[100,200],calc:'wood',price:17987.40,
+ d:[0,0,3,1,0,0,0,0],sp:[0,0,.85,.15,0,0,0,0],lead:12,need:15,store:'Штабель под навесом, огнебиозащита до подъёма',note:'ВОР п.11 монтаж 4,28 м³ / 10,96 м² — равно объёму демонтажа п.10. ПД л.7 подстропильная система, узел 1.',ly:'podstrop'},
+{id:'mauer',n:'Мауэрлат, брус 100×100',g:'wood',u:'м³',q:0.66,src:'pd',code:'ВОР п.7 / ПД разрез',sec:[100,100],calc:'wood',price:17987.40,
+ d:[0,0,3,0,0,0,0,0],sp:[0,0,1,0,0,0,0,0],lead:10,need:15,store:'Подкладки, укрытие; антисептирование на земле',note:'ПД разрез: мауэрлат брус 100×100 мм. Демонтаж п.7 — 0,66 м³ / 6,6 м²; новый принят равным демонтированному.',ly:'mauer'},
+{id:'kobil',n:'Кобылка, доска 50×150 (L=1500 и 2000)',g:'wood',u:'м³',q:0.96,src:'pd',code:'ВОР п.5 / ПД разрез',sec:[50,150],calc:'wood',len:1.5,price:17815.71,
+ d:[0,0,0,3,0,0,0,0],sp:[0,0,0,1,0,0,0,0],lead:10,need:21,store:'Пакетирование по длинам 1500 и 2000 мм отдельно',note:'ПД: кобылка доска 50×150×1500 мм и 50×150×2000 мм. Демонтаж 0,96 м³ / 19,2 м².',ly:'kobil'},
+{id:'br661',n:'Бруски обрешётки сплошной (сорт I)',g:'wood',u:'м³',q:6.61,src:'lsr',code:'ФСБЦ-11.1.03.01-0061',sec:[50,50],calc:'wood',brk:true,price:17815.71,
+ d:[0,0,0,0,0,3,0,0],sp:[0,0,0,0,0,1,0,0],lead:10,need:35,store:'Сухой штабель под навесом; сплошная зона карниза 1050 мм и конька по 600 мм',note:'6,61 м³ ÷ 132 м² = 50,1 мм сплошного слоя — сходится с толщиной 50 мм. Сечение в диапазоне ФСБЦ 20–90 мм.',ly:'obr'},
+{id:'br548',n:'Бруски обрешётки с прозорами (сорт I)',g:'wood',u:'м³',q:5.48,src:'lsr',code:'ФСБЦ-11.1.03.01-0061',sec:[50,50],calc:'wood',brk:true,price:17815.71,
+ d:[0,0,0,0,0,3,1,0],sp:[0,0,0,0,0,.9,.1,0],lead:10,need:35,store:'Сухой штабель; шаг 300 мм по ПД',note:'ПД: разряженная обрешётка из доски 50×100 шаг 300 мм. ЛСР: бруски 20–90 мм. Расхождение сечения — см. раздел «Расхождения».',ly:'obr'},
+{id:'most150',n:'Ходовые мостики — доска обрезная 50×150',g:'wood',u:'м³',q:1.38,src:'pd',code:'ГОСТ 24454-80*, л.21',sec:[50,150],calc:'wood',price:17815.71,
+ d:[0,0,0,0,3,0,0,0],sp:[0,0,0,0,1,0,0,0],lead:8,need:29,store:'Настил по утеплителю, крепление к стропилам',note:'46,3 п.м. мостиков; укладка ходовых досок по ДВ п.30 — 67 м.',ly:'most'},
+{id:'most200',n:'Ходовые мостики — доска обрезная 50×200',g:'wood',u:'м³',q:0.89,src:'pd',code:'ГОСТ 24454-80*, л.21',sec:[50,200],calc:'wood',price:17815.71,
+ d:[0,0,0,0,3,0,0,0],sp:[0,0,0,0,1,0,0,0],lead:8,need:29,store:'Настил по утеплителю',note:'Несущие лаги мостиков.',ly:'most'},
+{id:'brusII',n:'Брус сорт II (добавочный расход к стропилам)',g:'wood',u:'м³',q:0.72,src:'lsr',code:'11.1.03.01-0066',sec:[100,100],calc:'wood',price:17987.40,
+ d:[0,0,1,3,0,0,0,0],sp:[0,0,.3,.7,0,0,0,0],lead:10,need:15,store:'Совместно с основным брусом',note:'Норма 0,06 м³ на 1 м³ бруса × 12 м³ = 0,72 м³.',ly:'strop'},
+{id:'zat',n:'Затяжка / ригель — доска 50×150 L=850',g:'wood',u:'шт',q:2,src:'pd',code:'ПД л.6, поз.1',calc:'pcs',fixed:true,
+ d:[0,0,3,0,0,0,0,0],sp:[0,0,1,0,0,0,0,0],lead:6,need:15,store:'Готовые детали по спецификации, маркировать',note:'ВОР п.12 монтаж затяжки 0,14 м³ / 0,165 м²; спецификация л.6 — 2 шт по 0,0128 м³ на узел.',ly:'zat'},
+{id:'prof',n:'Профнастил НС35-1000-0,7',g:'steel',u:'м²',q:507.5,src:'pd',code:'ПД разрез / ВОР п.35',calc:'prof',
+ d:[0,0,0,0,0,0,3,0],sp:[0,0,0,0,0,0,1,0],lead:14,need:40,earliest:29,crit:true,store:'Заводская упаковка; подъём краном КС-3571 в день монтажа; на земле — под навесом',note:'Полезная ширина 1000 мм, полная 1050 мм, t=0,7 мм. Площадь 507,5 м² принята по ВОР п.1 (разборка шифера); ВОР п.35 в переданном фрагменте содержит только 4,85 м² локального участка.',ly:'prof'},
+{id:'ocink',n:'Оцинковка 0,55 мм — обделки, фартуки, мелкие покрытия',g:'steel',u:'м²',q:11.54,src:'pd',code:'ВОР п.48, 53 / ОС-1 поз.2',calc:'sheet',sw:.73,sl:2,
+ d:[0,0,0,0,0,0,3,2],sp:[0,0,0,0,0,0,.6,.4],lead:8,need:40,earliest:29,store:'В упаковке, не деформировать кромки',note:'7 м² обделок (ВОР п.53) + 1,68 м² мелких покрытий (п.48) + 2,86 м² по спецификации ОС-1. ГОСТ Р 52246-2016, ширина 0,73 м.',ly:'ocink'},
+{id:'fason',n:'Фасонные детали, оцинковка t=0,7 мм',g:'steel',u:'м²',q:14,src:'pd',code:'ПД общие указания п.6',calc:'sheet',sw:.73,sl:2,
+ d:[0,0,0,0,0,0,3,2],sp:[0,0,0,0,0,0,.5,.5],lead:10,need:40,earliest:29,store:'В упаковке, по маркировке узлов',note:'ГОСТ 14918-80, толщина 0,7 мм. Фартуки к вентшахтам, примыкания, карнизные свесы (76 м по ВОР п.2). Объём — расчёт по длине узлов.',ly:'ocink'},
+{id:'ograj',n:'Ограждение кровли со снегозадержателем',g:'steel',u:'м',q:76,src:'pd',code:'ВОР п.38',calc:'lin',piece:3,
+ d:[0,0,0,0,0,0,0,3],sp:[0,0,0,0,0,0,0,1],lead:12,need:46,store:'Комплектность кронштейнов и труб проверять при приёмке',note:'ВОР п.38 — 76 м нового ограждения со снегозадержателем; ВОР п.2 — демонтаж 76 м карнизных свесов.',ly:'ograj'},
+{id:'uplot',n:'Уплотнитель НС-35Х1000-А,В',g:'steel',u:'м',q:7.76,src:'pd',code:'ВОР п.54',calc:'pcs',
+ d:[0,0,0,0,0,0,3,0],sp:[0,0,0,0,0,0,1,0],lead:6,need:40,store:'Сухое помещение, t ≥ +5 °C',note:'Уплотнение стыков профилированного листа под конёк и нахлёсты.',ly:'prof'},
+{id:'truba',n:'Каркас зонтов ВШ1 из трубы',g:'steel',u:'т',q:0.969,src:'pd',code:'ВОР п.44, 47',calc:'pcs',fixed:true,
+ d:[0,0,0,0,0,0,2,3],sp:[0,0,0,0,0,0,.3,.7],lead:14,need:46,store:'Сборка лебёдками на площадке, окраска до подъёма',note:'Сборка 0,96 т + монтаж 0,009 т. Плюс полосовая сталь 0,01 т (ВОР п.49).',ly:'vsh'},
+{id:'setka',n:'Сетка стальная плетёная 1,2 мм, ячейка 10×10',g:'steel',u:'м²',q:9.072,src:'dv',code:'ФСБЦ-08.1.02.17-0031',calc:'roll',roll:15,
+ d:[0,0,0,0,0,0,0,3],sp:[0,0,0,0,0,0,0,1],lead:5,need:46,store:'Рулоны горизонтально, сухое помещение',note:'ДВ п.70; основание под штукатурку 8,4 м² (ГЭСНр61-04-003-05).',ly:'vsh'},
+{id:'steklo',n:'Стеклоизол ЭПП — подкладочный слой / пароизоляция',g:'roll',u:'м²',q:333.5,src:'lsr',code:'12.1.02.10 / ГЭСН12-01-015-03',calc:'roll',roll:15,
+ d:[0,0,0,0,3,0,0,0],sp:[0,0,0,0,1,0,0,0],lead:7,need:29,store:'Рулоны вертикально в один ряд, сухое отапливаемое помещение',note:'Укладка 290 м² (ДВ п.4), материала 333,5 м² (115 м²/100 м²). Примечание ДВ: вес 0,78 т × 2,9 = 2,26 т — использовать для строповки.',ly:'steklo'},
+{id:'membr',n:'Гидро-ветрозащитная мембрана',g:'roll',u:'м²',q:583,src:'pd',code:'ПД л.6, п.5',calc:'roll',roll:75,
+ d:[0,0,0,0,0,3,0,0],sp:[0,0,0,0,0,1,0,0],lead:7,need:35,store:'Сухое закрытое помещение, рулоны горизонтально',note:'Обозначена на ПД л.6. Объём — расчёт 507,5 м² × 1,15 нахлёст; в переданных фрагментах ЛСР отдельной строкой не найдена.',ly:'membr'},
+{id:'rul138',n:'Материалы рулонные — настил горизонтальных ограждений',g:'roll',u:'м²',q:138,src:'lsr',code:'12.1.02.15',calc:'roll',roll:15,
+ d:[3,1,0,0,0,0,0,0],sp:[1,0,0,0,0,0,0,0],lead:5,need:1,store:'Склад временных сооружений',note:'230 м²/100 м² × 0,6 (60 м² настила по нижним поясам ферм).',ly:'scaf'},
+{id:'rul138b',n:'Материалы рулонные — обшивка вертикальных ограждений',g:'roll',u:'м²',q:13.8,src:'lsr',code:'12.1.02.15',calc:'roll',roll:15,
+ d:[3,0,0,0,0,0,0,0],sp:[1,0,0,0,0,0,0,0],lead:5,need:1,store:'Склад временных сооружений',note:'115 м²/100 м² × 0,12 (12 м² вертикальных ограждений).',ly:'scaf'},
+{id:'bazalt',n:'Базальтовый утеплитель НГ, 4 слоя по 50 мм',g:'ins',u:'м³',q:58,src:'vf',code:'ПД разрез / позиция ЛСР',calc:'plate',
+ d:[0,0,0,0,3,0,0,0],sp:[0,0,0,0,1,0,0,0],lead:14,need:29,store:'Под навесом на поддонах, защита от увлажнения; вскрытие упаковки по захваткам',note:'ПД: НГ 100 кг/м³, 4 слоя по 50 мм. ЛСР: плотность 160 кг/м³, λ 0,039/0,041, Rсж ≥0,065 МПа, сумма позиции 1 246 228,97 ₽. Объём 58 м³ = 290 м² × 0,2 м — расчёт.',ly:'bazalt'},
+{id:'shlak',n:'Шлаковая засыпка 200 мм — разборка (локально)',g:'ins',u:'м²',q:2.9,src:'dv',code:'ГЭСНр54-01-018-01',calc:'pcs',fixed:true,
+ d:[0,3,0,0,0,0,0,0],sp:[0,1,0,0,0,0,0,0],lead:0,need:5,store:'Спуск в контейнерах, вывоз на полигон',note:'ДВ п.5 — 2,9 м² засыпки толщиной 20 см. ПД разрез: шлак 200 мм по железобетонной плите.',ly:'shlak'},
+{id:'mastika',n:'Мастика битумосодержащая',g:'chem',u:'т',q:0.5829,src:'lsr',code:'01.2.03.03',calc:'pcs',
+ d:[0,0,0,0,3,0,1,0],sp:[0,0,0,0,.85,0,.15,0],lead:5,need:29,store:'Отапливаемое помещение, пожаробезопасно',note:'0,201 т/100 м² × 2,9 = 0,5829 т.',ly:'steklo'},
+{id:'karton',n:'Картон асбестовый КАОН-1, t=4 и 6 мм',g:'chem',u:'т',q:0.00352,src:'lsr',code:'01.1.02.04-0012',calc:'pcs',price:70353.58,
+ d:[0,0,0,0,0,0,3,0],sp:[0,0,0,0,0,0,1,0],lead:6,need:40,store:'Сухое помещение',note:'Прокладки под фасонные элементы и примыкания. Сумма по ЛСР 247,64 ₽.',ly:'ocink'},
+{id:'ogne',n:'Огнебиозащитный препарат для древесины',g:'chem',u:'кг',q:420,src:'pd',code:'ПД общие указания п.10',calc:'pack',pack:20,
+ d:[0,0,3,3,1,2,0,0],sp:[0,0,.3,.3,.05,.35,0,0],lead:6,need:15,store:'Отапливаемое помещение, t ≥ +5 °C, контроль срока годности',note:'ПД п.10: все деревянные конструкции обработать огнебиозащитным препаратом. Расход — расчёт по поверхности пиломатериала ≈ 25 м³.',ly:'strop'},
+{id:'germ',n:'Герметик кровельный (для двойного фальца и стыков)',g:'chem',u:'шт',q:26,src:'pd',code:'ПД п.5 / указания по монтажу',calc:'pcs',
+ d:[0,0,0,0,0,0,3,1],sp:[0,0,0,0,0,0,.8,.2],lead:5,need:40,store:'t ≥ +5 °C',note:'ПД п.5: соединение листов карнизного свеса — лежачий двойной фальц с промазкой кровельным герметиком. Из-за малого уклона в стыках — дополнительный слой универсального кровельного герметика.',ly:'prof'},
+{id:'gf021',n:'Грунтовка ГФ-021 (каркас зонтов)',g:'chem',u:'м²',q:3.7,src:'pd',code:'ВОР п.45',calc:'pcs',fixed:true,
+ d:[0,0,0,0,0,0,0,3],sp:[0,0,0,0,0,0,0,1],lead:4,need:46,store:'Пожаробезопасное хранение',note:'Огрунтовка за один раз, далее 2 слоя ПФ-115.',ly:'vsh'},
+{id:'pf115',n:'Эмаль ПФ-115, 2 слоя (каркас зонтов)',g:'chem',u:'м²',q:3.7,src:'pd',code:'ВОР п.46',calc:'pcs',fixed:true,
+ d:[0,0,0,0,0,0,0,3],sp:[0,0,0,0,0,0,0,1],lead:4,need:46,store:'Пожаробезопасное хранение',note:'ПД: все металлические детали каркаса зонтов окрасить двумя слоями ПФ-115 по ГФ-021.',ly:'vsh'},
+{id:'kreps',n:'КРЕПС Концентрат + штукатурка + окраска ВШ1',g:'mas',u:'м²',q:33.76,src:'pd',code:'ВОР п.50–52',calc:'pcs',fixed:true,
+ d:[0,0,0,0,0,0,0,3],sp:[0,0,0,0,0,0,0,1],lead:6,need:46,store:'Сухое помещение, растворные узлы на площадке',note:'Ц/п штукатурка t=10 мм по сетке, грунтовка КРЕПС Концентрат, атмосферостойкая краска.',ly:'vsh'},
+{id:'kirpich',n:'Кирпич одинарный — кладка ВШ1',g:'mas',u:'м³',q:5.68,src:'pd',code:'ВОР п.43',calc:'brick',
+ d:[0,0,0,0,0,0,0,3],sp:[0,0,0,0,0,0,0,1],lead:10,need:46,store:'Поддоны, укрытие от осадков',note:'Кладка отдельных участков наружных простых стен 5,68 м³ (2 шахты 0,8×0,4). Расход 394 шт/м³ с раствором.',ly:'vsh'},
+{id:'lak',n:'Лак для лестницы, 2 слоя',g:'chem',u:'м²',q:6.6,src:'pd',code:'ВОР п.41',calc:'pcs',fixed:true,
+ d:[0,0,0,0,0,0,0,3],sp:[0,0,0,0,0,0,0,1],lead:4,need:46,store:'Пожаробезопасное хранение',note:'Покрытие лаком лестницы за 2 раза, 6,6 м².',ly:'strem'},
+{id:'gvozd',n:'Гвоздь К6×200 (узлы по ГОСТ 4028-63)',g:'fast',u:'кг',q:34,src:'pd',code:'ПД л.6 поз.4 / п.9',calc:'pack',pack:5,
+ d:[0,0,3,3,1,2,0,0],sp:[0,0,.25,.35,.05,.35,0,0],lead:4,need:15,store:'Сухое помещение',note:'ПД п.9: соединения деревянных конструкций гвоздями по ГОСТ 4028-63. Спецификация затяжки: 36 шт = 1,57 кг на узел.',ly:'strop'},
+{id:'bolt14',n:'Болт М14 L=300 + шайба + гайка',g:'fast',u:'компл.',q:24,src:'pd',code:'ПД л.6 поз.5–7',calc:'pcs',
+ d:[0,0,3,2,0,0,0,0],sp:[0,0,.6,.4,0,0,0,0],lead:5,need:15,store:'Сухое помещение, комплектность',note:'На узел затяжки: болт 2 шт (0,733 кг), шайба 4 шт (0,0344 кг), гайка 2 шт (0,0324 кг).',ly:'zat'},
+{id:'screw19',n:'Самонарезающие болты 19 мм (стыковка профлиста)',g:'fast',u:'шт',q:1800,src:'pd',code:'ПД указания по монтажу',calc:'pack',pack:250,
+ d:[0,0,0,0,0,0,3,0],sp:[0,0,0,0,0,0,1,0],lead:5,need:40,store:'Сухое помещение, заводская упаковка',note:'ПД: профлисты соединять крайними полками самонарезающими болтами 19 мм; центры крепежа в стыкуемых волнах смещать на 5 мм.',ly:'prof'},
+{id:'kolca',n:'Кольца резиновые',g:'fast',u:'кг',q:0.64,src:'lsr',code:'01.7.19.02',calc:'pcs',
+ d:[0,0,0,0,0,0,2,1],sp:[0,0,0,0,0,0,.7,.3],lead:4,need:40,store:'Сухое помещение',note:'Норма 4 кг × 0,16 = 0,64 кг.',ly:'ocink'},
+{id:'os1',n:'Блок слухового окна ОС-1 + жалюзи',g:'eqp',u:'компл.',q:1,src:'pd',code:'ВОР п.36 / л.19–20',calc:'pcs',fixed:true,
+ d:[0,0,0,0,0,0,0,3],sp:[0,0,0,0,0,0,0,1],lead:21,need:46,earliest:29,store:'Вертикально в упаковке, защита стеклопакета',note:'Металлопластик, однокамерный. Демонтируется 13 старых окон (ВОР п.32), устраивается 1 — количество сверить.',ly:'os1'},
+{id:'strem',n:'Стремянка СТ1 (детали по спецификации)',g:'eqp',u:'компл.',q:1,src:'pd',code:'ПД л.21 / ВОР п.40',calc:'pcs',fixed:true,
+ d:[0,0,0,0,0,0,0,3],sp:[0,0,0,0,0,0,0,1],lead:8,need:46,store:'Сборка на площадке, детали по длинам',note:'Доска 50×200 L=2375 — 2 шт; 50×150 L=250 — 14 шт; 50×200 L=620 — 6 шт; поручень 25×150 L=2400 — 1 шт; брусок 50×50 L=1000 — 3 шт.',ly:'strem'},
+{id:'lesa',n:'Леса строительные (раздел 3 ЛСР)',g:'tmp',u:'м²',q:480,src:'lsr',code:'Раздел 3 ЛСР',calc:'pcs',fixed:true,
+ d:[3,2,2,2,2,2,2,3],sp:null,lead:8,need:1,store:'Штабелирование вне зоны демонтажа; комплектность при приёмке',note:'Раздел 3 ЛСР «Устройство лесов». Площадь 480 м² — расчёт по периметру и высоте.',ly:'scaf'},
+{id:'ograd',n:'Временные защитные ограждения: вертикальные 12 м² + горизонтальные 60 м²',g:'tmp',u:'м²',q:72,src:'dv',code:'ГЭСН46-05-001-03 / -01',calc:'pcs',fixed:true,
+ d:[3,2,2,2,2,2,2,2],sp:null,lead:5,need:1,store:'Монтаж по стройгенплану, ежедневный осмотр',note:'ДВ п.87–88. Горизонтальные — настил по нижним поясам ферм (защита чердака).',ly:'scaf'},
+{id:'naves',n:'Защитный навес с козырьком над входом',g:'tmp',u:'компл.',q:1,src:'pd',code:'ПОС, графика л.4',calc:'pcs',fixed:true,
+ d:[3,2,2,2,2,2,2,2],sp:null,lead:6,need:1,store:'Монтаж по схеме ПОС',note:'Схема установки защитного навеса с козырьком — графическая часть ПОС, лист 4.',ly:'scaf'},
+{id:'kont',n:'Мусорные контейнеры и лотки спуска',g:'tmp',u:'компл.',q:2,src:'pd',code:'ПЗ подготовительные мероприятия',calc:'pcs',fixed:true,
+ d:[2,3,1,1,1,1,1,2],sp:null,lead:3,need:1,store:'Контейнерная площадка по стройгенплану',note:'ПЗ: до начала работ установлены мусорные контейнеры. Полигон ТБО — 2,59 км.',ly:'scaf'},
+{id:'water',n:'Вода производственная',g:'res',u:'м³',q:0.746,src:'lsr',code:'01.7.03.01-0001',calc:'pcs',fixed:true,price:23.93,
+ d:[1,2,2,2,2,2,2,1],sp:[.05,.2,.18,.15,.12,.12,.1,.08],lead:4,need:1,store:'Точка подключения с прибором учёта',note:'От существующих сетей водопровода; пожарные нужды — от гидрантов. Сумма по ЛСР 17,86 ₽.',ly:null},
+{id:'elec',n:'Электроэнергия и временное освещение ≥30 лк',g:'res',u:'кВт·ч',q:1650,src:'pd',code:'ПЗ / ГОСТ 12.1.046',calc:'pcs',fixed:true,
+ d:[1,2,2,3,3,3,3,1],sp:[.05,.12,.14,.18,.14,.17,.15,.05],lead:4,need:1,store:'Щит с УЗО и заземлением, передвижные стойки освещения',note:'ПЗ: электроэнергия от существующих сетей дома; освещённость рабочих мест не менее 30 лк.',ly:null},
+{id:'gsm',n:'ГСМ для КС-3571, ПКС-3,5А, КАМАЗ-5511',g:'res',u:'л',q:610,src:'cc',code:'ПЗ п.11',calc:'pcs',fixed:true,
+ d:[2,3,2,2,1,2,1,3],sp:[.1,.25,.12,.12,.05,.13,.05,.18],lead:2,need:5,store:'Заправка на АЗС',note:'ПЗ п.11 — обоснование потребности в топливе и ГСМ.',ly:null},
+{id:'musor',n:'Вывоз мусора на полигон ТБО',g:'res',u:'рейс',q:14,src:'cc',code:'ПОС, 2,59 км',calc:'pcs',fixed:true,
+ d:[0,3,1,1,1,1,1,3],sp:[0,.45,.06,.06,.06,.06,.06,.25],lead:2,need:5,store:'Талоны полигона, ТТН',note:'Шифер 507,5 м², обрешётка 189,8 м², стропила 128,5 м², засыпка, 13 слуховых окон, кирпич 5,68 м³ — расчёт 14 рейсов КАМАЗ-5511.',ly:null},
+{id:'siz',n:'СИЗ: страховочные системы, каски, спецодежда',g:'eqp',u:'компл.',q:19,src:'cc',code:'ПЗ п.11.1',calc:'pcs',fixed:true,
+ d:[3,2,2,2,2,2,2,2],sp:null,lead:6,need:1,store:'Бытовка, проверка перед выдачей',note:'По численности бригады 19 чел. Наряд-допуск на работы на высоте.',ly:null}];
+
+const BASE=[
+{id:1,c:'Ф1',st:'I',s:1,e:4,n:'Подготовка, леса и защитные ограждения',col:'#2E7CF6',
+w:['Передача объекта в работу, площадок и помещений (ПЗ)','Входной контроль рабочей документации на комплектность','Устройство временных защитных ограждений: вертикальных 12 м² (ГЭСН46-05-001-03), горизонтальных с настилом по нижним поясам ферм 60 м² (ГЭСН46-05-001-01)','Монтаж строительных лесов (раздел 3 ЛСР)','Устройство защитного навеса с козырьком (ПОС л.4)','Установка мусорных контейнеров, организация склада и бытовки'],
+o:['Оповещение заинтересованных лиц и жильцов, предупредительные ограждения и надписи','Инструктаж бригадира и рабочих по ТБ, ознакомление с опасными местами (ПЗ)','Наряд-допуск на работы на высоте, схема строповки для КС-3571','Временное освещение на передвижных стойках, ≥30 лк по ГОСТ 12.1.046','Площадки складирования по ППР РФ № 1479 от 16.09.2020','Подключение воды и электроэнергии от существующих сетей с приборами учёта'],
+d:['Д-01','Д-02','Д-03','Д-04','Д-05','Д-06'],cr:'Мастер 1 · плотник 5 · кровельщик 5 · сварщик 2',mc:'КС-3571, КАМАЗ-5511'},
+{id:2,c:'Ф2',st:'I',s:5,e:14,n:'Демонтаж кровли, стропил и чердака',col:'#5B9BFF',
+w:['Разборка покрытий кровель из шифера — 507,5 м² (ВОР п.1)','Разборка карнизных свесов из листовой стали — 76 м (п.2)','Демонтаж обрешётки 9,5 м³ / 189,8 м² (п.3), стропильных ног 6,31 м³ / 128,5 м² (п.4)','Демонтаж кобылки 0,96 м³ (п.5), шпренгеля 0,20 м³ (п.6), мауэрлата 0,66 м³ (п.7), ригеля 0,36 м³ (п.8), затяжки 0,14 м³ (п.9)','Демонтаж подстропильной системы 4,28 м³ / 10,96 м² (п.10)','Разборка слуховых окон прямоугольных односкатных — 13 шт (п.32), демонтаж антенн','Разборка засыпной изоляции чердака 20 см — 2,9 м² (ДВ п.5), демонтаж люка 1 шт (ДВ п.9), оконной коробки 1 шт (ДВ п.6)','Разборка кирпичных стен — 1 м³ (ДВ п.10)'],
+o:['Закрытый спуск мусора, запрет сброса навалом; ежедневная уборка','Договор и талоны полигона ТБО, плечо 2,59 км','Временное укрытие вскрытого чердака от осадков, вскрытие захватками не более сменного объёма','Ограничение доступа жильцов в зону демонтажа','Контроль состояния остающихся несущих конструкций','Фотофиксация скрытых дефектов для уточнения объёмов по ПД п.4'],
+d:['Д-03','Д-07','Д-18'],cr:'Кровельщик 5 · плотник 3 · каменщик-штукатур 2 · мастер 1',mc:'КАМАЗ-5511, КС-3571'},
+{id:3,c:'Ф3',st:'II',s:15,e:20,n:'Мауэрлат, подстропильная система, ригель и затяжка',col:'#F5A524',
+w:['Огнебиозащитная обработка пиломатериала на земле (ПД п.10)','Устройство мауэрлата брус 100×100 (ПД разрез, л.9)','Монтаж подстропильной системы — 4,28 м³ / 10,96 м² (ВОР п.11)','Устройство шпренгельного узла (ПД л.9)','Устройство ригеля, затяжки и накладки в коньке — затяжка 0,14 м³ (ВОР п.12), доска 50×150 L=850 — 2 шт на узел','Крепление болтами М14 L=300 с шайбами и гайками по спецификации л.6'],
+o:['Входной контроль пиломатериала: влажность ≤22 % (ГОСТ 8486-86), пороки не ниже II категории (ГОСТ 24454-80Е)','Приёмка огнебиозащиты: сертификат, паспорт, срок годности','Геодезическая разбивка отметок опирания; за 0,000 — уровень чистого пола 1 этажа (ПД п.14)','Работа крана по утверждённой схеме строповки','Пооперационный контроль узлов опирания и врубок'],
+d:['Д-03','Д-08','Д-09','Д-16'],cr:'Плотник 5 · сварщик 2 · кровельщик 2 · мастер 1',mc:'КС-3571'},
+{id:4,c:'Ф4',st:'II',s:21,e:28,n:'Стропильная система: сдвоенные ноги, стойки, укосины, кобылки',col:'#FFB95C',
+w:['Монтаж стропильных ног, накладок, стоек и укосин — брус 12 м³ (ДВ п.25, ФСБЦ-11.1.03.01-0065)','Стропильная нога сдвоенная 50×200, шаг 800 мм (ПД л.8)','Устройство кобылок доска 50×150 L=1500 и 2000 мм (ПД разрез)','Соединения гвоздями К6×200 по ГОСТ 4028-63 (ПД п.9)','Огнебиозащита смонтированных элементов в узлах'],
+o:['Временные связи и расчалки до замыкания каркаса','Геодезический контроль отметок конька и свесов','КОНТРОЛЬНЫЙ ОБМЕР СКАТОВ для заказа профлиста — конец фазы','Компрессор ПКС-3,5А для пневмоинструмента','Промежуточная приёмка ответственных конструкций с представителем проектной организации (ПЗ)'],
+d:['Д-09','Д-10','Д-11','Д-16','Д-18'],cr:'Плотник 5 · сварщик 4 · кровельщик 4 · мастер 1',mc:'КС-3571, ПКС-3,5А'},
+{id:5,c:'Ф5',st:'II',s:29,e:34,n:'Чердачное перекрытие: стеклоизол, базальт, ходовые мостики',col:'#4FE0B0',
+w:['Устройство пароизоляции прокладочной в один слой — 290 м² (ДВ п.4, ГЭСН12-01-015-03)','Устройство покрытия из рулонных материалов насухо без промазки кромок — 290 + 100 м² (ГЭСНр58-01-013-01)','Стеклоизол ЭПП по существующему чердачному перекрытию (ПД разрез)','Базальтовый утеплитель НГ, 4 слоя по 50 мм (ПД разрез)','Укладка ходовых досок — 67 м (ДВ п.30); ходовые мостики 46,3 п.м.: доска 50×150 — 1,38 м³, 50×200 — 0,89 м³','Мастика битумосодержащая — 0,5829 т'],
+o:['Контроль нахлёстов и сплошности проклейки; вес рулонного слоя 2,26 т — учитывать при строповке','Недопущение увлажнения утеплителя, вскрытие упаковки по захваткам','Укладка в 4 слоя с перекрытием швов, контроль толщины 200 мм','Ходовые мостики до начала работ по утеплителю — запрет ходьбы по плитам','Ежедневное закрытие захватки'],
+d:['Д-12','Д-03','Д-18'],cr:'Кровельщик 5 · плотник 4 · мастер 1',mc:'КС-3571 (подача утеплителя), ПКС-3,5А'},
+{id:6,c:'Ф6',st:'II',s:35,e:39,n:'Мембрана, сплошная и разряженная обрешётка',col:'#A3E635',
+w:['Гидро-ветрозащитная мембрана по стропилам (ПД л.6)','Устройство обрешётки сплошной из досок — 132 м² (ДВ п.26, ГЭСН12-01-034-01): карнизная зона 1050 мм, конёк по 600 мм в каждую сторону, у слуховых окон, фановых стояков и труб вентиляции (ПД п.11/13)','Устройство обрешётки с прозорами из брусков — 110 м² (ДВ п.28, ГЭСН12-01-034-02)','Разряженная обрешётка из доски 50×100 шаг 300 мм (ПД разрез)','Обрешётка с прозорами под кровлю из листовой стали — 5,04 м² (ВОР п.33)','Бруски: 6,61 м³ под сплошную, 5,48 м³ под с прозорами'],
+o:['Контроль шага 300 мм и сечения — сверить расхождение ПД/ЛСР до монтажа','Контроль величины нахлёстов мембраны и проклейки стыков','Запрет монтажа по мокрому и обледенелому основанию','Входной контроль брусков: сорт I, влажность ≤22 %','Уточнение сплошных зон по месту (ПД п.11: «уточнить по месту»)'],
+d:['Д-13','Д-03'],cr:'Плотник 5 · кровельщик 4 · мастер 1',mc:'ПКС-3,5А'},
+{id:7,c:'Ф7',st:'III',s:40,e:45,n:'Профнастил НС35-1000-0,7, фальцы и примыкания',col:'#25D3EC',
+w:['Монтаж кровли из профилированного оцинкованного листа НС35-1000-0,7 (ВОР п.35, ПД л.6)','Устройство кровель из оцинкованной стали без настенных желобов — 1,6 м² (ГЭСН12-01-007-08)','Соединение листов карнизного свеса лежачим двойным фальцем с промазкой герметиком (ПД п.5)','Устройство обделок из оцинковки t=0,55 мм — 7 м² (ВОР п.53)','Уплотнение стыков уплотнителем НС-35Х1000-А,В — 7,76 м (ВОР п.54)','Фасонные детали из оцинковки t=0,7 мм ГОСТ 14918-80, фартуки к вентшахтам (ПД п.6)','Картон асбестовый КАОН-1 в прокладках — 0,00352 т'],
+o:['ЗАПРЕТ абразивного круга по профлисту; ножницы — только продольный рез','Стыковка крайних полок самонарезающими болтами 19 мм, смещение центров крепежа на 5 мм','Более узкие крайние полки — внахлёст на более широкие','Из-за малого уклона — дополнительный слой универсального кровельного герметика в стыках','Подъём листов краном, ходовые трапы, запрет ходьбы вне обрешётки','Контроль момента затяжки и попадания крепежа в волну'],
+d:['Д-14','Д-03','Д-18'],cr:'Кровельщик 5 · плотник 2 · сварщик 2 · мастер 1',mc:'КС-3571 (подъём листов)'},
+{id:8,c:'Ф8',st:'III',s:46,e:51,n:'ВШ1, слуховое окно, ограждение, стремянка, сдача',col:'#E2603F',
+w:['Разборка и кладка кирпичных стен вентшахт ВШ1 0,8×0,4 — 2 шт, по 5,68 м³ (ВОР п.42–43)','Сборка каркаса из трубы лебёдками — 0,96 т, монтаж 0,009 т, полосовая сталь 0,01 т (п.44, 47, 49)','Огрунтовка ГФ-021 3,7 м², окраска ПФ-115 в 2 слоя 3,7 м² (п.45–46)','Штукатурка дымовых труб 33,76 м², сетка 9,072 м², КРЕПС Концентрат, окраска (п.50–52)','Устройство слухового окна ОС-1 (металлопластик, однокамерный) — 1 шт, фартуки — 1 шт (п.36–37)','Обшивка каркасных стен досками — 3,5 м² (п.34)','Монтаж ограждения со снегозадержателем — 76 м (п.38)','Стремянка СТ1: лестница с поручнем 1,091 м², лак в 2 слоя 6,6 м² (п.40–41)','Демонтаж лесов и навеса, финальный вывоз мусора, уборка'],
+o:['Работы по ВШ1 идут параллельно Ф5–Ф7 силами каменщиков-штукатуров (4 чел.) и сварщиков (4 чел.)','Все металлические детали зонтов: 2 слоя ПФ-115 по слою ГФ-021','Ограждение зоны демонтажа лесов, оповещение жильцов','Комплектование и передача исполнительной документации','Приёмка работ заказчиком, подписание КС-2 / КС-3','Восстановление благоустройства'],
+d:['Д-15','Д-16','Д-17','Д-19','Д-20','Д-21','Д-22'],cr:'Каменщик-штукатур 4 · сварщик 4 · кровельщик 4 · плотник 5 · мастер 1',mc:'КС-3571, КАМАЗ-5511, ручные лебёдки'}];
+
+const DOCS=[
+{id:'Д-01',d:0,t:'ppr',n:'Проект производства работ (ППР), утверждённый',w:'Подрядчик → Заказчик',r:'ПД общие указания п.12: «До начала работ выполнить разработку проекта производства работ»'},
+{id:'Д-02',d:1,t:'ppr',n:'Акт-допуск, акт передачи объекта, площадок и помещений в работу',w:'Заказчик, Подрядчик',r:'ПЗ подготовительные мероприятия'},
+{id:'Д-03',d:1,t:'jrn',n:'Журнал входного контроля РД, материалов, конструкций и оборудования',w:'Мастер, строительная лаборатория',r:'ПЗ: проверка соответствия стандартам и рабочей документации внешним осмотром'},
+{id:'Д-04',d:1,t:'jrn',n:'Журналы инструктажей по ТБ; наряды-допуски на работы на высоте',w:'Мастер, специалист по ОТ',r:'ПЗ: бригадир и рабочие проинструктированы, ознакомлены с опасными местами'},
+{id:'Д-05',d:2,t:'ppr',n:'Схема строповки грузов, ППРк для КС-3571 (L стр. 25 м)',w:'Ответственный за безопасное производство работ кранами',r:'ПОС п.11: кран КС-3571 — 1 ед.'},
+{id:'Д-06',d:4,t:'aosr',n:'Акт освидетельствования лесов, защитных ограждений (12 + 60 м²) и навеса',w:'Подрядчик, Заказчик',r:'Раздел 3 ЛСР; ГЭСН46-05-001-03 / -01; ПОС л.4'},
+{id:'Д-07',d:14,t:'acc',n:'Акт демонтажных работ; талоны и ТТН полигона ТБО',w:'Подрядчик, полигон',r:'ВОР п.1–10, 32; транспортная схема ПОС 2,59 км'},
+{id:'Д-08',d:20,t:'aosr',n:'АОСР: мауэрлат 100×100, подстропильная система 4,28 м³, шпренгель',w:'Подрядчик, Заказчик, проектировщик',r:'ВОР п.11; ПД л.7, 9'},
+{id:'Д-09',d:21,t:'acc',n:'Акт огнебиозащитной обработки древесины + сертификаты и паспорта',w:'Подрядчик, Заказчик',r:'ПД общие указания п.10'},
+{id:'Д-10',d:28,t:'aosr',n:'АОСР: стропильная система (сдвоенные ноги 50×200 шаг 800, накладки, стойки, укосины, кобылки)',w:'Подрядчик, Заказчик, проектировщик',r:'ВОР п.4–5; ПД л.8; ДВ п.25 (брус 12 м³)'},
+{id:'Д-11',d:28,t:'acc',n:'Исполнительная геодезическая схема и ведомость обмера скатов',w:'Геодезист, мастер',r:'Основание для заказа профлиста в размер ската'},
+{id:'Д-12',d:34,t:'aosr',n:'АОСР: пароизоляция 290 м², стеклоизол ЭПП, базальтовый утеплитель 4×50 мм, ходовые мостики',w:'Подрядчик, Заказчик',r:'ДВ п.4, 30; ГЭСН12-01-015-03, ГЭСНр58-01-013-01; ПД разрез'},
+{id:'Д-13',d:39,t:'aosr',n:'АОСР: гидро-ветрозащитная мембрана, сплошная обрешётка 132 м², обрешётка с прозорами 110 м²',w:'Подрядчик, Заказчик',r:'ДВ п.26, 28; ПД л.6, п.11/13'},
+{id:'Д-14',d:45,t:'aosr',n:'АОСР: кровля из профнастила НС35-1000-0,7, двойной фальц, обделки и примыкания',w:'Подрядчик, Заказчик, проектировщик',r:'ВОР п.35, 53, 54; ПД п.5, 6'},
+{id:'Д-15',d:51,t:'aosr',n:'АОСР: ВШ1 (кладка 5,68 м³, каркас 0,969 т, штукатурка 33,76 м²), ОС-1, ограждение 76 м, СТ1',w:'Подрядчик, Заказчик',r:'ВОР п.36–52; ПД л.12–14, 19–21'},
+{id:'Д-16',d:28,t:'acc',n:'Акты промежуточной приёмки ответственных конструкций',w:'С участием представителя проектной организации',r:'ПЗ: «Ответственные конструкции, по мере их готовности, подлежат приемке в процессе строительства»'},
+{id:'Д-17',d:51,t:'acc',n:'Акт демонтажа лесов и навеса, акт уборки территории и благоустройства',w:'Подрядчик, Заказчик',r:'ПОС, стройгенплан'},
+{id:'Д-18',d:1,t:'jrn',n:'Общий журнал работ; журнал авторского надзора',w:'Мастер, авторский надзор',r:'ПЗ: операционный и приёмочный контроль качества'},
+{id:'Д-19',d:51,t:'acc',n:'КС-2 акт о приёмке выполненных работ, КС-3 справка о стоимости — по этапам I–III',w:'Подрядчик, Заказчик',r:'ЛСР по Методике 2020 (РМ)'},
+{id:'Д-20',d:51,t:'acc',n:'Акт приёмки законченных работ по капитальному ремонту кровли',w:'Заказчик, Подрядчик',r:'Форма по договору / требованиям заказчика'},
+{id:'Д-21',d:51,t:'acc',n:'Комплект исполнительной документации: АОСР, схемы, сертификаты, паспорта',w:'Подрядчик → Заказчик',r:'ПЗ: запрет последующих работ без актов предшествующих скрытых работ'},
+{id:'Д-22',d:51,t:'acc',n:'Гарантийные обязательства на кровельное покрытие и работы',w:'Подрядчик',r:'Условия договора'}];
+
+const RULES=[
+{t:'Древесина: влажность и сорт',p:'Влажность не более 22 % по ГОСТ 8486-86. Качество в готовых элементах по допустимым порокам — ГОСТ 8486-86 и ГОСТ 24454-80Е, не ниже II категории.',s:'ПД, общие указания п.4 и п.8',c:'#F5A524'},
+{t:'Соединения дерева',p:'Соединение деревянных конструкций производить гвоздями по ГОСТ 4028-63. В узле затяжки — гвоздь К6×200 36 шт (1,57 кг), болт М14 L=300 2 шт, шайба 4 шт, гайка 2 шт.',s:'ПД п.9; спецификация л.6',c:'#A3E635'},
+{t:'Огнебиозащита',p:'Все деревянные конструкции обработать огнебиозащитным препаратом. Обработку выполнять на земле до подъёма, с актом и паспортами на состав.',s:'ПД, общие указания п.10',c:'#FF7A2F'},
+{t:'Сплошная обрешётка — где именно',p:'В карнизной зоне 1050 мм, в коньке по 600 мм в каждую сторону, возле слуховых окон, фановых стояков и труб вентиляции — уточнить по месту. Всего по ДВ п.26 — 132 м².',s:'ПД п.11 и п.13; ДВ п.26',c:'#4FE0B0'},
+{t:'Карнизный свес — двойной фальц',p:'Соединение листов кровельной стали карнизного свеса производится лежачим двойным фальцем с промазкой кровельным герметиком для дополнительной гидроизоляции.',s:'ПД, общие указания п.5',c:'#25D3EC'},
+{t:'Примыкания и фасонные детали',p:'В местах примыкания кровельного покрытия к вентшахтам выполнить фартуки из оцинкованной стали. Фасонные детали — из оцинкованной стали толщиной 0,7 мм по ГОСТ 14918-80.',s:'ПД, общие указания п.6',c:'#84B4FF'},
+{t:'Стыковка профлиста при малом уклоне',p:'Профлисты соединять крайними полками самонарезающими болтами 19 мм. Более узкие крайние полки — внахлёст на более широкие. Центры крепежа в стыкуемых волнах смещать на 5 мм: верхний лист — в сторону нахлёста, нижний — от него. Из-за малого уклона в стыках прокладывать дополнительный слой универсального кровельного герметика.',s:'ПД, указания по монтажу профнастила',c:'#B47CFF'},
+{t:'Окраска зонтов ВШ1',p:'Все металлические детали каркаса зонтов окрасить двумя слоями эмали ПФ-115 по слою грунтовки ГФ-021. Площадь по ВОР п.45–46 — 3,7 м².',s:'ПД л.13, узел 1; ВОР п.45–46',c:'#E2603F'},
+{t:'Освещение и складирование',p:'Временное освещение на передвижных стойках по ГОСТ 12.1.046, освещённость рабочих мест не менее 30 лк. Площадки складирования — по Правилам противопожарного режима в РФ, ПП РФ № 1479 от 16.09.2020.',s:'ПЗ, раздел подготовки площадки',c:'#2E7CF6'},
+{t:'Скрытые работы',p:'Акт освидетельствования составляется на завершённый процесс, выполненный самостоятельным подразделением исполнителей. При перерыве — непосредственно перед производством последующих работ. Запрещается выполнение последующих работ при отсутствии актов предшествующих скрытых работ во всех случаях.',s:'ПЗ, контроль качества',c:'#FF3B5C'},
+{t:'Отметки',p:'За относительную отметку 0,000 принимается уровень чистого пола 1-го этажа. Конструктив по разрезу: перекрытие +6,000, мауэрлат/верх стены +9,000.',s:'ПД, общие указания п.14; разрез',c:'#4FE0B0'},
+{t:'Ресурсы площадки',p:'Вода — от существующих сетей водопровода, электроэнергия — от существующих сетей электроснабжения дома, связь — сотовая. Бытовые помещения — во временных зданиях.',s:'ПЗ, обеспечение строительства',c:'#A3E635'}];
+
+const ISSUES=[
+{sv:'high',t:'Плотность базальтового утеплителя: 100 против 160 кг/м³',p:'ПД, разрез: «Базальтовый утеплитель НГ 100 кг/м³, 4 слоя по 50 мм». ЛСР: «НГ, плотность 160 кг/м³, λ 0,039/0,041 Вт/(м·К), Rсж ≥ 0,065 МПа». Сумма позиции 1 246 228,97 ₽ — 25,1 % сметы.',f:'Разная плотность — разная цена и нагрузка на перекрытие. <b>Закрыть до заказа:</b> запросить у проектировщика подтверждение плотности и объёма. При 290 м² × 0,2 м = 58 м³ разница 100→160 кг/м³ даёт +3,48 т нагрузки.'},
+{sv:'high',t:'Сечение обрешётки: доска 50×100 против брусков 20–90 мм',p:'ПД, разрез: «Разряженная обрешётка из доски 50×100 шаг 300 мм». ЛСР/ДВ: бруски обрезные 20–90 мм сорт I (ФСБЦ-11.1.03.01-0061), 5,48 м³ на 110 м². Ширина 100 мм не входит в диапазон 20–90 мм.',f:'Кроме того, 5,48 м³ ÷ 110 м² = <b>49,8 мм сплошного слоя</b>, тогда как разряженная 50×100 с шагом 300 мм даёт 1,83 м³. Уточнить: заложен ли двойной слой/подшивка или иное сечение. В пульте сечение переключается — сравните оба варианта.'},
+{sv:'high',t:'Профнастил: 4,85 м² в ВОР против 507,5 м² демонтажа',p:'ВОР п.1 — разборка покрытий из шифера 507,5 м². ВОР п.35 — монтаж кровли из профлиста НС35-1000-0,7 всего 4,85 м². ГЭСН12-01-007-08 (оцинковка без желобов) — 1,6 м².',f:'Позиции ВОР 13–31 в переданном фрагменте отсутствуют — вероятно, основное покрытие там. <b>Площадь 507,5 м² принята расчётной базой</b> по объёму демонтажа; заказать металл только после сверки полной ВОР и обмера скатов (Д-11).'},
+{sv:'med',t:'Слуховые окна: 13 демонтируется, 1 устраивается',p:'ВОР п.32 — разборка слуховых окон прямоугольных односкатных 13 шт. ВОР п.36 — устройство слуховых окон (металлопластик, однокамерный) 1 шт, п.37 — фартуки 1 шт. Спецификация ОС-1 — на 1 окно.',f:'Либо восстанавливается одно окно из тринадцати, либо в переданном фрагменте усечён объём. <b>Количество ОС-1 и фартуков подтвердить по л.19–20 и полной ВОР</b> до заказа изделий (срок изготовления 21 день).'},
+{sv:'med',t:'Рубероид РКП-350 обнулён при наличии стеклоизола в ПД',p:'ЛСР: рубероид кровельный РКП-350 (12.1.02.06-0022) — норма 110 м², объём 0, расход 0 м² × 61,22 ₽ = 0,00 ₽. ПД, разрез: «Стеклоизол ЭПП». Основные объёмы идут по обезличенным шифрам 12.1.02.10 и 12.1.02.15.',f:'Материал заменён, но в смете проходит обезличенно. <b>При заказе указать марку стеклоизола ЭПП и площадь рулона</b> (в пульте 15/10/9 м²) — иначе число рулонов будет неверным: 333,5 м² / 15 = 23 рулона, / 10 = 34 рулона.'},
+{sv:'med',t:'Численность: 19 в составе, 16 в формуле длительности',p:'ПЗ п.11.1: кровельщик 4 р. — 5, каменщик-штукатур — 4, сварщик 4 р. — 4, плотник — 5, мастер — 1, итого 19 чел. Формула: Дкал = 4668,9 / 8 / 16 / 0,714 = 51 день.',f:'При 19 чел. в смену расчёт даёт <b>43 дня</b>. Принять 16 как сменную численность и зафиксировать в ППР либо пересчитать график — ползунок численности в пульте делает это автоматически.'},
+{sv:'low',t:'Обрешётка с прозорами: 5,04 м² в ВОР против 110 м² в ДВ',p:'ВОР п.33 — устройство обрешётки с прозорами под кровлю из листовой стали 5,04 м². ДВ п.28 (ГЭСН12-01-034-02) — 1,1 × 100 = 110 м². Спецификация ОС-1 поз.3 — доска 50×200 5,04 м².',f:'Похоже, ВОР п.33 относится к локальному участку слухового окна, а 110 м² — к основной кровле. <b>Развести позиции по фазам</b>, чтобы не задвоить закупку брусков.'},
+{sv:'low',t:'Шпренгель: 0,20 м³ против 22,84 м²',p:'ВОР п.6: демонтаж шпренгельного узла — 0,20 м³ / 22,84 м². Соотношение даёт толщину 8,8 мм, что для деревянного узла невозможно (у обрешётки 9,5/189,8 = 50 мм, у стропил 6,31/128,5 = 49 мм).',f:'Вероятна опечатка в площади (ожидается ≈ 4 м² при 50 мм). <b>Уточнить по л.9</b> — влияет на объём нового шпренгеля и на акт демонтажа.'}];
+
+const LAYERS=[
+{k:'scaf',n:'Леса, ограждения, навес',p:1,gone:8,c:'#2E7CF6',m:'lesa',v:'12 + 60 м² ограждений'},
+{k:'old',n:'Старая кровля (шифер 507,5 м²)',p:0,gone:2,c:'#FF3B5C',m:null,v:'демонтаж Ф2'},
+{k:'shlak',n:'Шлак 200 мм по ж/б плите',p:0,gone:0,c:'#6A81A2',m:'shlak',v:'разборка 2,9 м²'},
+{k:'steklo',n:'Стеклоизол ЭПП / пароизоляция',p:5,c:'#B47CFF',m:'steklo',v:'290 м² → 333,5 м²'},
+{k:'bazalt',n:'Базальт НГ, 4 слоя по 50 мм',p:5,c:'#4FE0B0',m:'bazalt',v:'≈58 м³'},
+{k:'most',n:'Ходовые мостики 46,3 п.м.',p:5,c:'#F5A524',m:'most150',v:'1,38 + 0,89 м³'},
+{k:'mauer',n:'Мауэрлат, брус 100×100',p:3,c:'#F5A524',m:'mauer',v:'0,66 м³'},
+{k:'podstrop',n:'Подстропильная система, брус 100×200',p:3,c:'#D98F2B',m:'podstrop',v:'4,28 м³ / 10,96 м²'},
+{k:'zat',n:'Ригель, затяжка 50×150, накладка',p:3,c:'#E8A54A',m:'zat',v:'2 шт L=850 на узел'},
+{k:'strop',n:'Стропило сдвоенное 50×200 шаг 800',p:4,c:'#FFB95C',m:'brus',v:'брус 12 м³'},
+{k:'kobil',n:'Кобылка 50×150 L=1500/2000',p:4,c:'#C98B33',m:'kobil',v:'0,96 м³'},
+{k:'membr',n:'Гидро-ветрозащитная мембрана',p:6,c:'#B47CFF',m:'membr',v:'≈583 м² расчёт'},
+{k:'obr',n:'Обрешётка: сплошная + с прозорами',p:6,c:'#A3E635',m:'br661',v:'132 + 110 м²'},
+{k:'prof',n:'Профнастил НС35-1000-0,7',p:7,c:'#25D3EC',m:'prof',v:'507,5 м²'},
+{k:'ocink',n:'Фальцы, обделки, фартуки 0,55/0,7',p:7,c:'#6FE0F0',m:'ocink',v:'7 + 11,54 м²'},
+{k:'ograj',n:'Ограждение со снегозадержателем',p:8,c:'#4FE0B0',m:'ograj',v:'76 м'},
+{k:'os1',n:'Слуховое окно ОС-1',p:8,c:'#FF7A2F',m:'os1',v:'1 компл. + жалюзи'},
+{k:'vsh',n:'Вентшахта ВШ1 0,8×0,4, зонт З-1',p:8,c:'#E2603F',m:'kirpich',v:'2 шт · 5,68 м³'},
+{k:'strem',n:'Стремянка СТ1',p:8,c:'#84B4FF',m:'strem',v:'1 компл.'}];
+
+/* ================= СОСТОЯНИЕ ================= */
+const DEF={day:21,res:7,hl:6,br:'50x50',pl:6,s:507.5,ro:520,ut:'1200x600x50',ru:15,cr:16,src:true,only:false,q:true};
+let P=Object.assign({},DEF),QT={},ORG={},PH=[],DUR=51,F=1,vorF='all',vorQ='',vorPh='all',lsrF='all',sF='all',bF='all',dF='all',timer=null;
+const LS='tolbuhina-real-v1';
+const $=s=>document.querySelector(s),$$=s=>Array.from(document.querySelectorAll(s));
+const nf=(v,d=2)=>Number(v||0).toLocaleString('ru-RU',{minimumFractionDigits:d,maximumFractionDigits:d});
+const ni=v=>Math.round(v||0).toLocaleString('ru-RU');
+const cl=(v,a,b)=>Math.max(a,Math.min(b,v));
+const rgba=(h,a)=>{h=h.replace('#','');return`rgba(${parseInt(h.slice(0,2),16)},${parseInt(h.slice(2,4),16)},${parseInt(h.slice(4,6),16)},${a})`};
+const Q=m=>QT[m.id]!==undefined?QT[m.id]:m.q;
+const dLbl=d=>d<0?'день −'+Math.abs(d):(d===0?'до начала':'день '+d);
+function toast(t){const e=$('#toast');e.innerHTML='<span style="color:var(--lime)">✔</span>'+t;e.classList.add('on');clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove('on'),2600)}
+function save(){try{localStorage.setItem(LS,JSON.stringify({P,QT,ORG}))}catch(e){}}
+function load(){try{const s=JSON.parse(localStorage.getItem(LS)||'null');if(s){Object.assign(P,s.P||{});QT=s.QT||{};ORG=s.ORG||{}}}catch(e){}}
+function rebuild(){DUR=Math.max(24,Math.round(4668.9/8/P.cr/0.714));F=DUR/51;let pv=0;
+PH=BASE.map((b,i)=>{let e=Math.round(b.e*F);if(i===BASE.length-1)e=DUR;e=Math.max(e,pv+1);const s=pv+1;pv=e;return Object.assign({},b,{s,e})});DUR=pv;F=DUR/51;P.day=cl(P.day,1,DUR)}
+const sc=d=>d<=0?Math.round(d*F):Math.max(1,Math.round(d*F));
+const phAt=d=>PH.find(p=>d>=p.s&&d<=p.e)||PH[PH.length-1];
+const peak=m=>{let bi=0,bv=-1;m.d.forEach((v,i)=>{if(v>bv){bv=v;bi=i}});return bi};
+function sec(m){if(m.brk){const[a,b]=P.br.split('x').map(Number);return[a,b]}return m.sec||[50,50]}
+function cWood(m){const[a,b]=sec(m),L=m.len||P.hl,ar=a/1000*(b/1000),v1=ar*L,V=Q(m),need=V*(1+P.res/100);
+return{v1,pcs:Math.ceil(need/v1),pm:V/ar,mass:need*P.ro,vol:need,a,b,L}}
+function cProf(){const W=1.0,Wf=1.05,L=P.pl,S=P.s,n=Math.ceil(S/(W*L)),ord=Math.ceil(n*(1+P.res/100));
+const area=ord*Wf*L,mass=area*.0007*7850;return{n,ord,area,mass,cover:n*W*L,rows:Math.ceil(18.8/W)}}
+function cSheet(m){const need=Q(m)*(1+P.res/100),a=m.sw*m.sl;return{pcs:Math.ceil(need/a),a,need}}
+function cRoll(m){const need=Q(m)*(1+P.res/100);return{rolls:Math.ceil(need/(m.roll||P.ru)),need,roll:m.roll||P.ru}}
+function cPlate(){const[a,b,t]=P.ut.split('x').map(Number),v1=a/1000*(b/1000)*(t/1000),V=Q(MAT.find(m=>m.id==='bazalt')),need=V*(1+P.res/100);
+const layers=Math.round(200/t);return{pcs:Math.ceil(need/v1),v1,layers,vol:need,mass:need*100}}
+function cBrick(){const V=Q(MAT.find(m=>m.id==='kirpich'));return{pcs:Math.ceil(V*394*(1+P.res/100)),vol:V}}
+function cLin(m){const eff=(m.piece||2)-.1;return{pcs:Math.ceil(Q(m)*(1+P.res/100)/eff),eff}}
+function cPack(m){const need=Q(m)*(1+P.res/100);return{packs:Math.ceil(need/m.pack),need}}
+function pieces(m){
+if(m.calc==='wood'){const c=cWood(m);return{t:ni(c.pcs)+' шт',s:nf(c.vol)+' м³ · '+ni(c.mass)+' кг'}}
+if(m.calc==='prof'){const c=cProf();return{t:ni(c.ord)+' лист.',s:nf(c.area,1)+' м² · '+nf(c.mass/1000,2)+' т'}}
+if(m.calc==='sheet'){const c=cSheet(m);return{t:ni(c.pcs)+' лист.',s:nf(c.a,2)+' м²/лист'}}
+if(m.calc==='roll'){const c=cRoll(m);return{t:ni(c.rolls)+' рул.',s:ni(c.need)+' м²'}}
+if(m.calc==='plate'){const c=cPlate();return{t:ni(c.pcs)+' пл.',s:c.layers+' слоя · '+nf(c.vol,1)+' м³'}}
+if(m.calc==='brick'){const c=cBrick();return{t:ni(c.pcs)+' шт',s:nf(c.vol)+' м³ кладки'}}
+if(m.calc==='lin'){const c=cLin(m);return{t:ni(c.pcs)+' компл.',s:'модуль '+nf(m.piece,1)+' м'}}
+if(m.calc==='pack'){const c=cPack(m);return{t:ni(c.packs)+' уп.',s:ni(c.need)+' '+m.u}}
+return{t:ni(Q(m))+' '+m.u,s:''}}
+const total=m=>m.calc==='prof'?P.s:Q(m);
+function buy(m){const need=sc(m.need),lead=Math.round(m.lead*Math.max(F,.6)),raw=need-lead-2,ea=m.earliest?sc(m.earliest):null;
+const ord=ea!==null?Math.max(raw,ea):raw;return{ord,del:Math.max(ord+1,need-1),lead,need,pre:ord<1,crit:!!m.crit||ea!==null}}
+
+/* ================= РЕНДЕР ================= */
+function hero(){
+const wood=MAT.filter(m=>m.calc==='wood').reduce((s,m)=>s+Q(m)*(1+P.res/100),0),pr=cProf();
+$('#kpi').innerHTML=[
+{v:DUR,u:'дн',l:'Длительность по ПЗ',c:'#25D3EC'},{v:'4 668,9',u:'чел·ч',l:'Сметная трудоёмкость',c:'#F5A524'},
+{v:'507,5',u:'м²',l:'Кровля по ВОР п.1',c:'#84B4FF'},{v:nf(wood,1),u:'м³',l:'Пиломатериал с запасом',c:'#F5A524'},
+{v:ni(pr.ord),u:'лист.',l:'Профнастил НС35 к заказу',c:'#25D3EC'},{v:'34',u:'поз.',l:'Ведомость объёмов работ',c:'#B47CFF'}
+].map(k=>`<div class="k" style="--c:${k.c}"><div class="kv">${k.v}<small>${k.u}</small></div><div class="kl">${k.l}</div></div>`).join('');
+$('#crew').innerHTML='<span class="chip c"><b>БРИГАДА 19</b></span>'+[['Кровельщик 4 р.',5],['Каменщик-штукатур',4],['Сварщик 4 р.',4],['Плотник',5],['Мастер',1]].map(c=>`<span class="chip c">${c[0]} <b>${c[1]}</b></span>`).join('');
+$('#mach').innerHTML='<span class="chip m"><b>ТЕХНИКА ПОС</b></span>'+['Кран КС-3571 · L стр. 25 м','Компрессор ПКС-3,5А','Автосамосвал КАМАЗ-5511','Полигон ТБО · 2,59 км','Ручные лебёдки (ВШ1)'].map(x=>`<span class="chip m">${x}</span>`).join('');
+$('#money').innerHTML=[
+{v:'4 969 898,79 ₽',l:'Итог ЛСР (РМ)',c:''},{v:'248 494,94 ₽',l:'НДС 5 %',c:'v'},
+{v:'5 218 393,73 ₽',l:'С НДС',c:''},{v:'1 246 228,97 ₽',l:'Утеплитель · 25,1 % сметы',c:'t'},
+{v:'444 596 ₽',l:'Пиломатериал по прайсу ЛСР',c:'t'},{v:'2,26 т',l:'Вес рулонного слоя (ДВ)',c:'v'}
+].map(m=>`<div class="mo ${m.c}"><b>${m.v}</b><span>${m.l}</span></div>`).join('');
+}
+/* roof */
+function roof(){
+const A={x:150,y:330},B={x:500,y:118},C={x:850,y:330},pp=[];
+const nm=(p,q)=>{const dx=q.x-p.x,dy=q.y-p.y,l=Math.hypot(dx,dy);return{x:dy/l,y:-dx/l}};
+const of=(p,n,d)=>({x:p.x+n.x*d,y:p.y+n.y*d});
+const ln=(p,q,n,d)=>{const a=of(p,n,d),b=of(q,n,d);return`${a.x.toFixed(1)},${a.y.toFixed(1)} ${b.x.toFixed(1)},${b.y.toFixed(1)}`};
+const al=(p,q,n,d,t)=>of({x:p.x+(q.x-p.x)*t,y:p.y+(q.y-p.y)*t},n,d);
+const nL=nm(A,B),nR=nm(B,C);
+pp.push(`<defs><pattern id="ho" width="8" height="8" patternTransform="rotate(45)" patternUnits="userSpaceOnUse"><line x1="0" y1="0" x2="0" y2="8" stroke="#FF3B5C" stroke-width="3" opacity=".5"/></pattern>
+<linearGradient id="sg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#9BF0FA"/><stop offset=".5" stop-color="#25D3EC"/><stop offset="1" stop-color="#177F92"/></linearGradient>
+<linearGradient id="wg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFD08A"/><stop offset="1" stop-color="#C98B33"/></linearGradient>
+<linearGradient id="wal" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#22354F"/><stop offset="1" stop-color="#0C1728"/></linearGradient>
+<pattern id="brk" width="16" height="10" patternUnits="userSpaceOnUse"><rect width="16" height="10" fill="#7A3A28"/><path d="M0 5h16M8 0v5M0 5v5M16 5v5" stroke="#E2603F" stroke-width=".8"/></pattern></defs>`);
+pp.push(`<g opacity=".9"><line x1="30" y1="466" x2="970" y2="466" stroke="#22405F" stroke-width="2"/>
+<rect x="104" y="338" width="52" height="128" fill="url(#wal)" stroke="#2C4767"/><rect x="844" y="338" width="52" height="128" fill="url(#wal)" stroke="#2C4767"/>
+<text x="500" y="486" fill="#6A81A2" font-family="JetBrains Mono,monospace" font-size="10" text-anchor="middle">РАЗРЕЗ ПО ПД · мауэрлат +9,000 · перекрытие +6,000 · 0,000 = чистый пол 1 этажа</text>
+<line x1="104" y1="450" x2="896" y2="450" stroke="#2E7CF6" stroke-width="1" opacity=".5"/><path d="M104 445v10M896 445v10" stroke="#2E7CF6" opacity=".5"/>
+<text x="500" y="446" fill="#84B4FF" font-family="JetBrains Mono,monospace" font-size="10" text-anchor="middle">18 800</text>
+<text x="920" y="342" fill="#6A81A2" font-family="JetBrains Mono,monospace" font-size="9">+9,000</text><text x="920" y="392" fill="#6A81A2" font-family="JetBrains Mono,monospace" font-size="9">+6,000</text></g>`);
+// чердачное перекрытие: плита + шлак + стеклоизол + базальт
+pp.push(`<g class="ly" data-k="shlak"><rect x="156" y="386" width="688" height="12" fill="#1B2E4B" stroke="#2C4767"/>
+<rect x="156" y="366" width="688" height="20" fill="#3A3A38" opacity=".85"/>
+<text x="500" y="381" fill="#93A9C7" font-family="JetBrains Mono,monospace" font-size="9" text-anchor="middle">Ж/Б ПЛИТА + ШЛАК 200 мм (разборка 2,9 м²)</text></g>`);
+pp.push(`<g class="ly" data-k="steklo"><rect x="156" y="360" width="688" height="6" fill="#B47CFF"/>
+<text x="700" y="357" fill="#B47CFF" font-family="JetBrains Mono,monospace" font-size="9">СТЕКЛОИЗОЛ ЭПП · 290 м²</text></g>`);
+let bz='';for(let i=0;i<4;i++)bz+=`<rect x="156" y="${336+i*6}" width="688" height="6" fill="${i%2?'#3FBF95':'#4FE0B0'}" opacity=".9"/>`;
+pp.push(`<g class="ly" data-k="bazalt">${bz}<text x="200" y="333" fill="#4FE0B0" font-family="JetBrains Mono,monospace" font-size="9">БАЗАЛЬТ НГ · 4 × 50 мм</text></g>`);
+let ms='';for(let x=180;x<820;x+=64)ms+=`<rect x="${x}" y="326" width="42" height="8" fill="url(#wg)" stroke="#8A5E1C" stroke-width=".7"/>`;
+pp.push(`<g class="ly" data-k="most">${ms}<text x="500" y="322" fill="#F5A524" font-family="JetBrains Mono,monospace" font-size="9" text-anchor="middle">ХОДОВЫЕ МОСТИКИ 46,3 п.м.</text></g>`);
+// леса
+let sf='<g stroke="#2E7CF6" stroke-width="1.5" fill="none">';
+[62,88].forEach(x=>sf+=`<line x1="${x}" y1="180" x2="${x}" y2="466"/>`);[912,938].forEach(x=>sf+=`<line x1="${x}" y1="180" x2="${x}" y2="466"/>`);
+for(let y=200;y<=440;y+=52)sf+=`<line x1="58" y1="${y}" x2="92" y2="${y}"/><line x1="908" y1="${y}" x2="942" y2="${y}"/>`;
+sf+=`<path d="M40 388 L110 372 L110 382 L40 398Z" fill="#2E7CF6" opacity=".8"/><line x1="46" y1="396" x2="46" y2="466"/><line x1="102" y1="382" x2="102" y2="466"/>`;
+sf+=`<rect x="52" y="456" width="46" height="10" fill="#17304B"/><rect x="902" y="456" width="46" height="10" fill="#17304B"/></g>`;
+pp.push(`<g class="ly" data-k="scaf">${sf}<text x="75" y="366" fill="#84B4FF" font-family="JetBrains Mono,monospace" font-size="8" text-anchor="middle">НАВЕС</text></g>`);
+pp.push(`<g class="ly" data-k="old"><polyline points="${ln(A,B,nL,30)}" stroke="url(#ho)" stroke-width="11" fill="none"/><polyline points="${ln(B,C,nR,30)}" stroke="url(#ho)" stroke-width="11" fill="none"/>
+<text x="292" y="212" fill="#FF3B5C" font-family="JetBrains Mono,monospace" font-size="10" transform="rotate(-30 292 212)">ШИФЕР 507,5 м² · ДЕМОНТАЖ</text></g>`);
+pp.push(`<g class="ly" data-k="mauer"><rect x="112" y="316" width="42" height="20" fill="url(#wg)" stroke="#8A5E1C"/><rect x="846" y="316" width="42" height="20" fill="url(#wg)" stroke="#8A5E1C"/>
+<text x="133" y="310" fill="#F5A524" font-family="JetBrains Mono,monospace" font-size="8.5" text-anchor="middle">100×100</text></g>`);
+pp.push(`<g class="ly" data-k="podstrop"><rect x="372" y="322" width="54" height="12" fill="url(#wg)" stroke="#8A5E1C"/><rect x="388" y="234" width="22" height="88" fill="url(#wg)" stroke="#8A5E1C"/>
+<rect x="574" y="322" width="54" height="12" fill="url(#wg)" stroke="#8A5E1C"/><rect x="590" y="234" width="22" height="88" fill="url(#wg)" stroke="#8A5E1C"/>
+<line x1="399" y1="246" x2="352" y2="212" stroke="#C98B33" stroke-width="9" stroke-linecap="round"/><line x1="601" y1="246" x2="648" y2="212" stroke="#C98B33" stroke-width="9" stroke-linecap="round"/>
+<text x="440" y="292" fill="#D98F2B" font-family="JetBrains Mono,monospace" font-size="8.5">ШПРЕНГЕЛЬ / ПОДКОС</text></g>`);
+pp.push(`<g class="ly" data-k="zat"><rect x="392" y="228" width="216" height="10" fill="url(#wg)" stroke="#8A5E1C"/>
+<circle cx="404" cy="233" r="2.4" fill="#A3E635"/><circle cx="596" cy="233" r="2.4" fill="#A3E635"/>
+<text x="500" y="224" fill="#E8A54A" font-family="JetBrains Mono,monospace" font-size="8.5" text-anchor="middle">ЗАТЯЖКА 50×150 L=850 · БОЛТ М14</text></g>`);
+const rf=(p,q,n)=>{const a=of(p,n,-9),b=of(q,n,-9),c=of(q,n,9),d=of(p,n,9);return`<polygon points="${a.x},${a.y} ${b.x},${b.y} ${c.x},${c.y} ${d.x},${d.y}" fill="url(#wg)" stroke="#8A5E1C"/>`};
+pp.push(`<g class="ly" data-k="strop">${rf(A,B,nL)}${rf(B,C,nR)}<polyline points="${ln(A,B,nL,-11)}" stroke="#8A5E1C" stroke-width="1" stroke-dasharray="5 4" fill="none"/><polyline points="${ln(B,C,nR,-11)}" stroke="#8A5E1C" stroke-width="1" stroke-dasharray="5 4" fill="none"/>
+<text x="278" y="246" fill="#FFB95C" font-family="JetBrains Mono,monospace" font-size="9.5" transform="rotate(-30 278 246)">СДВОЕННОЕ 50×200 · ШАГ 800</text></g>`);
+pp.push(`<g class="ly" data-k="kobil"><rect x="118" y="330" width="46" height="11" fill="url(#wg)" stroke="#8A5E1C" transform="rotate(-30 141 335)"/><rect x="836" y="330" width="46" height="11" fill="url(#wg)" stroke="#8A5E1C" transform="rotate(30 859 335)"/>
+<text x="96" y="356" fill="#C98B33" font-family="JetBrains Mono,monospace" font-size="8">КОБЫЛКА</text></g>`);
+pp.push(`<g class="ly" data-k="membr"><polyline points="${ln(A,B,nL,17)}" stroke="#B47CFF" stroke-width="3" stroke-dasharray="12 5" fill="none"/><polyline points="${ln(B,C,nR,17)}" stroke="#B47CFF" stroke-width="3" stroke-dasharray="12 5" fill="none"/></g>`);
+let ob='';for(let t=.02;t<1;t+=.05){const p=al(A,B,nL,27,t),q=al(B,C,nR,27,t);
+const solid=(t<.17||t>.88);const w=solid?12:9,g=solid?0:.017;
+if(solid||Math.round(t*100)%3!==1){ob+=`<rect x="${p.x-w/2}" y="${p.y-3.5}" width="${w}" height="7" fill="${solid?'#C8F08A':'#A3E635'}" stroke="#6E9E32" stroke-width=".6" transform="rotate(-30 ${p.x} ${p.y})"/><rect x="${q.x-w/2}" y="${q.y-3.5}" width="${w}" height="7" fill="${solid?'#C8F08A':'#A3E635'}" stroke="#6E9E32" stroke-width=".6" transform="rotate(30 ${q.x} ${q.y})"/>`}}
+pp.push(`<g class="ly" data-k="obr">${ob}<text x="640" y="272" fill="#A3E635" font-family="JetBrains Mono,monospace" font-size="8.5" transform="rotate(30 640 272)">СПЛОШНАЯ 1050 / 600 · С ПРОЗОРАМИ шаг 300</text></g>`);
+pp.push(`<g class="ly" data-k="prof"><polyline points="${ln(A,B,nL,38)}" stroke="url(#sg)" stroke-width="8" fill="none" stroke-linecap="round"/><polyline points="${ln(B,C,nR,38)}" stroke="url(#sg)" stroke-width="8" fill="none" stroke-linecap="round"/>
+<text x="646" y="186" fill="#25D3EC" font-family="JetBrains Mono,monospace" font-size="10" transform="rotate(30 646 186)">НС35-1000-0,7</text></g>`);
+const kA=of(B,nL,46),kB=of(B,nR,46);
+pp.push(`<g class="ly" data-k="ocink"><path d="M${kA.x-5} ${kA.y+7} L500 ${B.y-46} L${kB.x+5} ${kB.y+7}" stroke="#9BF0FA" stroke-width="6" fill="none" stroke-linejoin="round"/>
+<path d="M136 344 l24 -13 l4 7 l-24 13z" fill="#6FE0F0"/><path d="M864 344 l-24 -13 l-4 7 l24 13z" fill="#6FE0F0"/>
+<rect x="246" y="206" width="18" height="42" fill="#22354F" stroke="#6FE0F0" stroke-width="1.4"/><path d="M240 246 l30 -17 l4 7 l-30 17z" fill="#6FE0F0"/>
+<text x="500" y="56" fill="#9BF0FA" font-family="JetBrains Mono,monospace" font-size="9" text-anchor="middle">КОНЁК · ДВОЙНОЙ ФАЛЬЦ С ГЕРМЕТИКОМ</text></g>`);
+const sL=al(A,B,nL,52,.15),sR=al(B,C,nR,52,.85);
+pp.push(`<g class="ly" data-k="ograj"><circle cx="${sL.x}" cy="${sL.y}" r="5.5" fill="none" stroke="#4FE0B0" stroke-width="2.6"/><circle cx="${sL.x+24}" cy="${sL.y-14}" r="5.5" fill="none" stroke="#4FE0B0" stroke-width="2.6"/>
+<circle cx="${sR.x}" cy="${sR.y}" r="5.5" fill="none" stroke="#4FE0B0" stroke-width="2.6"/><circle cx="${sR.x-24}" cy="${sR.y-14}" r="5.5" fill="none" stroke="#4FE0B0" stroke-width="2.6"/>
+<text x="${sR.x+14}" y="${sR.y+16}" fill="#4FE0B0" font-family="JetBrains Mono,monospace" font-size="8.5">ОГРАЖДЕНИЕ 76 м</text></g>`);
+const dp=al(B,C,nR,40,.5);
+pp.push(`<g class="ly" data-k="os1"><rect x="${dp.x-4}" y="${dp.y-44}" width="50" height="42" fill="#112135" stroke="#FF7A2F" stroke-width="1.8"/>
+<path d="M${dp.x-12} ${dp.y-44} L${dp.x+21} ${dp.y-63} L${dp.x+54} ${dp.y-44}Z" fill="#FF7A2F" opacity=".9"/>
+<rect x="${dp.x+7}" y="${dp.y-36}" width="28" height="25" fill="#08111E" stroke="#FF9F6B"/><line x1="${dp.x+21}" y1="${dp.y-36}" x2="${dp.x+21}" y2="${dp.y-11}" stroke="#FF9F6B"/>
+<text x="${dp.x+21}" y="${dp.y-70}" fill="#FF7A2F" font-family="JetBrains Mono,monospace" font-size="8.5" text-anchor="middle">ОС-1</text></g>`);
+pp.push(`<g class="ly" data-k="vsh"><rect x="700" y="150" width="34" height="106" fill="url(#brk)" stroke="#E2603F" stroke-width="1.4"/>
+<path d="M692 150 h50 l-6 -12 h-38z" fill="#84B4FF"/><path d="M696 138 h42 l-21 -16z" fill="#2E7CF6" opacity=".85"/>
+<text x="717" y="112" fill="#E2603F" font-family="JetBrains Mono,monospace" font-size="8.5" text-anchor="middle">ВШ1 0,8×0,4</text></g>`);
+pp.push(`<g class="ly" data-k="strem"><rect x="196" y="336" width="8" height="52" fill="url(#wg)" stroke="#8A5E1C"/><rect x="228" y="336" width="8" height="52" fill="url(#wg)" stroke="#8A5E1C"/>
+${[344,356,368,380].map(y=>`<rect x="196" y="${y}" width="40" height="5" fill="#84B4FF"/>`).join('')}
+<text x="216" y="404" fill="#84B4FF" font-family="JetBrains Mono,monospace" font-size="8.5" text-anchor="middle">СТ1</text></g>`);
+$('#roof').innerHTML=pp.join('');
+$$('#roof .ly').forEach(g=>{const L=LAYERS.find(x=>x.k===g.dataset.k);
+g.addEventListener('click',()=>{if(L&&L.m)dw(L.m)});
+g.addEventListener('mouseenter',()=>{$('#rfD').textContent=L?L.n+' — '+L.v:''})});
+specList();
+}
+function lState(L){const i=PH.indexOf(phAt(P.day))+1;
+if(L.k==='old')return P.day<=PH[1].e?(P.day>=PH[1].s?'b':'d'):'x';
+if(L.k==='shlak')return P.day>=PH[1].s&&P.day<=PH[1].e?'b':'d';
+if(L.gone&&i>=L.gone&&P.day>PH[L.gone-1].s)return 'x';
+const f=PH[L.p-1];if(P.day<f.s)return 'f';if(P.day<=f.e)return 'b';return 'd'}
+function specList(){$('#specList').innerHTML=LAYERS.filter(L=>L.k!=='old').map(L=>{const st=lState(L);
+return`<div class="row ${st==='b'?'act':''} ${st==='f'||st==='x'?'off':''}" data-m="${L.m||''}"><span class="dot" style="background:${L.c}"></span><span class="n">${L.n}</span><span class="v">${L.v}<br><span style="color:var(--mut2)">Ф${L.p||2}</span></span></div>`}).join('');
+$$('#specList .row').forEach(r=>r.addEventListener('click',()=>{if(r.dataset.m)dw(r.dataset.m)}))}
+function roofDay(){let b=0,nx=null;LAYERS.forEach(L=>{const st=lState(L),g=$(`#roof .ly[data-k="${L.k}"]`);
+if(g){g.classList.remove('f','b','d','x');g.classList.add(st)}if(st==='d'&&L.k!=='old'&&L.k!=='shlak')b++;if(st==='f'&&!nx)nx=L});
+const p=phAt(P.day);$('#rfP').textContent=p.c+' · '+p.n;$('#rfB').textContent='Смонтировано слоёв: '+b+'/'+(LAYERS.length-2);
+$('#rfN').textContent=nx?'Далее: '+nx.n+' (день '+PH[nx.p-1].s+')':'Конструкция собрана';specList()}
+/* ВОР */
+function vorRender(){let rows=VOR.slice();
+if(vorF!=='all')rows=rows.filter(v=>v.k===vorF);
+if(vorPh!=='all')rows=rows.filter(v=>v.p===+vorPh);
+if(vorQ){const q=vorQ.toLowerCase();rows=rows.filter(v=>v.t.toLowerCase().includes(q))}
+$('#vorCnt').textContent=rows.length+' из '+VOR.length+' позиций';
+let h='<thead><tr><th class="num">№</th><th>Наименование работ</th><th>Ед.</th><th class="num">Кол.</th><th class="num">м²</th><th>Фаза</th><th>Тип</th></tr></thead><tbody>';
+rows.forEach(v=>{if(v.g)h+=`<tr class="grp"><td colspan="7">${v.g}</td></tr>`;
+const p=PH[v.p-1];h+=`<tr><td class="num t">${v.n}</td><td>${v.t}</td><td><span class="code">${v.u}</span></td>
+<td class="num h">${nf(v.q,v.q<1?3:2)}</td><td class="num">${v.q2!==undefined?nf(v.q2,v.q2<1?3:2):'—'}</td>
+<td><span class="pill">${p.c}</span><span class="sub">д.${p.s}–${p.e}</span></td>
+<td><span class="bg1 ${v.k==='dem'?'s-vf':'s-pd'}">${v.k==='dem'?'Демонтаж':'Монтаж'}</span></td></tr>`});
+h+='</tbody>';$('#vorT').innerHTML=h}
+/* ЛСР */
+function lsrRender(){let rows=LSR.slice();if(lsrF!=='all')rows=rows.filter(r=>lsrF==='work'?r.k==='work':(r.k==='res'&&r.g===lsrF)||(lsrF==='other'&&r.k==='res'&&!['wood','roll'].includes(r.g)));
+$('#lsrCnt').textContent=rows.length+' строк · '+LSR.length+' всего';
+let h='<thead><tr><th>Позиция</th><th>Шифр</th><th>Ед.</th><th class="num">Норма</th><th class="num">Объём раб.</th><th class="num">Расход</th><th class="num">Цена ₽</th><th class="num">Сумма ₽</th><th>Привязка</th>'+(P.src?'<th>Ист.</th>':'')+'</tr></thead><tbody>';
+rows.forEach(r=>{const G=GRP[r.g];h+=`<tr><td><span class="dot" style="background:${G.c}"></span>${r.n}</td>
+<td><span class="code">${r.code}</span></td><td>${r.u}</td>
+<td class="num">${r.norm!==null?nf(r.norm,r.norm<1?4:2):'—'}</td><td class="num">${r.vol!==null?nf(r.vol,3):'—'}</td>
+<td class="num h">${nf(r.q,r.q<1?4:2)}</td><td class="num">${r.price?nf(r.price):'—'}</td>
+<td class="num g">${r.sum!==undefined?nf(r.sum):'—'}</td><td style="font-size:11px;color:var(--mut);max-width:260px">${r.link}</td>
+${P.src?`<td><span class="bg1 s-${r.src}">${SRC[r.src]}</span></td>`:''}</tr>`});
+h+='</tbody>';$('#lsrT').innerHTML=h;
+$('#lsrNotes').innerHTML=LSR_NOTES.map(n=>`<div class="pan" style="--pc:${n.c}"><div style="font:600 20px/1 var(--fm);color:${n.c}">${n.v}</div><h3 style="margin:8px 0 6px;font-size:14px">${n.t}</h3><p style="margin:0;font-size:12.2px;color:var(--mut)">${n.d}</p></div>`).join('')}
+/* спецификации */
+function specCards(){$('#specCards').innerHTML=SPECS.map(s=>`<div class="pan rv" style="--pc:var(--steel)"><h3 style="font-size:14px;color:var(--steel)">${s.t}</h3>
+<div class="sub" style="margin-bottom:8px">${s.src}</div>
+<div class="tw" style="border-radius:8px"><table style="min-width:0;font-size:11.6px"><thead><tr><th>Поз.</th><th>Обозначение</th><th>Наименование</th><th class="num">Кол.</th><th class="num">Объём/масса</th></tr></thead><tbody>
+${s.rows.map(r=>`<tr><td class="num">${r[0]}</td><td><span class="code">${r[1]}</span></td><td>${r[2]}</td><td class="num h">${r[3]}</td><td class="num">${r[4]}</td></tr>`).join('')}</tbody></table></div>
+<div class="note" style="margin-bottom:0;font-size:11.8px">${s.note}</div></div>`).join('')}
+/* калькулятор */
+function woodRender(){const rows=MAT.filter(m=>m.calc==='wood');let tv=0,tp=0,tm=0;
+let h='<thead><tr><th>Элемент</th><th>Сечение</th><th class="num">V, м³</th><th class="num">V₁, м³</th><th class="num">П.м.</th><th class="num">Штук</th><th class="num">кг</th></tr></thead><tbody>';
+rows.forEach(m=>{const c=cWood(m);tv+=c.vol;tp+=c.pcs;tm+=c.mass;
+h+=`<tr><td><b>${m.n.split('(')[0]}</b><span class="sub">${m.code}</span></td>
+<td>${m.brk?`<span class="code" style="color:var(--timber)">${c.a}×${c.b}</span>`:`<span class="code">${c.a}×${c.b}</span>`}<span class="sub">L=${nf(c.L,1)} м</span></td>
+<td class="num"><input class="ic" type="number" step="0.01" min="0" value="${Q(m)}" data-wq="${m.id}"></td>
+<td class="num">${nf(c.v1,4)}</td><td class="num">${nf(c.pm,1)}</td><td class="num h">${ni(c.pcs)}</td><td class="num">${ni(c.mass)}</td></tr>`});
+h+=`</tbody><tfoot><tr><td colspan="2">ИТОГО с запасом ${P.res} %</td><td class="num">${nf(tv)}</td><td></td><td></td><td class="num" style="color:var(--timber)">${ni(tp)}</td><td class="num">${ni(tm)}</td></tr></tfoot>`;
+$('#woodT').innerHTML=h;
+const b12=cWood(MAT.find(m=>m.id==='brus'));
+$('#woodR').innerHTML=[{v:nf(tv),u:'м³',l:'Объём к заказу',c:'#F5A524'},{v:ni(tp),u:'шт',l:'Хлыстов всего',c:'#FFD08A'},
+{v:nf(tm/1000,2),u:'т',l:'Масса для строповки',c:'#A3E635'},{v:ni(b12.pcs),u:'брус',l:'100×200 на стропила',c:'#25D3EC'},
+{v:ni(b12.pcs*2),u:'досок',l:'50×200 (сдвоение)',c:'#84B4FF'},{v:ni(Math.ceil(tv/8)),u:'рейс',l:'Доставка 8 м³/рейс',c:'#B47CFF'}]
+.map(r=>`<div class="rs" style="--rc:${r.c}"><div class="rv2">${r.v}<small>${r.u}</small></div><div class="rl">${r.l}</div></div>`).join('');
+$$('#woodT [data-wq]').forEach(i=>i.addEventListener('input',()=>{QT[i.dataset.wq]=Math.max(0,parseFloat(i.value)||0);save();woodRender();otherRender();mxRender();buyRender();hero()}))}
+function otherRender(){const pr=cProf();
+$('#steelR').innerHTML=[{v:ni(pr.n),u:'лист.',l:'По раскладке',c:'#25D3EC'},{v:ni(pr.ord),u:'лист.',l:'К заказу +'+P.res+' %',c:'#9BF0FA'},
+{v:nf(pr.area,1),u:'м²',l:'Площадь закупки',c:'#84B4FF'},{v:nf(pr.mass/1000,2),u:'т',l:'Масса t=0,7 мм',c:'#A3E635'},
+{v:ni(pr.rows),u:'шт',l:'Листов по фронту 18,8 м',c:'#F5A524'},{v:nf(P.s,1),u:'м²',l:'Покрытие по ВОР п.1',c:'#B47CFF'}]
+.map(r=>`<div class="rs" style="--rc:${r.c}"><div class="rv2">${r.v}<small>${r.u}</small></div><div class="rl">${r.l}</div></div>`).join('');
+const ids=['ocink','fason','bazalt','steklo','membr','kirpich','setka','ograj','uplot','os1'];
+let h='<thead><tr><th>Позиция</th><th class="num">Объём</th><th>Расчётная единица</th><th class="num">К заказу</th><th>Фаза</th></tr></thead><tbody>';
+ids.forEach(id=>{const m=MAT.find(x=>x.id===id);if(!m)return;const p=pieces(m),ph=PH[peak(m)];
+let unit='—';if(m.calc==='sheet')unit=`лист ${nf(m.sw,2)}×${nf(m.sl,1)} м = ${nf(m.sw*m.sl,2)} м²`;
+if(m.calc==='plate'){const[a,b,t]=P.ut.split('x').map(Number);unit=`плита ${a}×${b}×${t} = ${nf(a/1000*(b/1000)*(t/1000),4)} м³`}
+if(m.calc==='roll')unit=`рулон ${m.roll||P.ru} м²`;if(m.calc==='brick')unit='394 шт/м³ кладки';
+if(m.calc==='lin')unit=`модуль ${nf(m.piece,1)} м − 0,1 нахлёст`;
+h+=`<tr class="ck" data-o="${m.id}"><td><span class="dot" style="background:${GRP[m.g].c}"></span><b>${m.n}</b><span class="sub">${m.code}</span></td>
+<td class="num">${nf(total(m),total(m)<10?3:1)} ${m.u}</td><td style="font-size:11.4px;color:var(--mut)">${unit}</td>
+<td class="num t">${p.t}<span class="sub">${p.s}</span></td><td><span class="pill">${ph.c}</span></td></tr>`});
+h+='</tbody>';$('#otherT').innerHTML=h;
+$$('#otherT [data-o]').forEach(r=>r.addEventListener('click',()=>dw(r.dataset.o)))}
+/* фазы */
+function tlRender(){$('#tl').innerHTML=PH.map(p=>`<div class="${P.day>=p.s&&P.day<=p.e?'on':''}" data-p="${p.id}" style="flex:${p.e-p.s+1} 1 0"><b>${p.c}</b>д.${p.s}–${p.e}</div>`).join('');
+$$('#tl div').forEach(e=>e.addEventListener('click',()=>{const p=PH.find(x=>x.id==e.dataset.p);stop();P.day=p.s;syncDay();document.getElementById('ph'+p.id).scrollIntoView({block:'center'})}))}
+function phRender(){let done=0,tot=0;
+$('#phases').innerHTML=PH.map(p=>{tot+=p.o.length;if(sF!=='all'&&p.st!==sF)return'';
+const act=P.day>=p.s&&p.e>=P.day,i=PH.indexOf(p);
+const mats=MAT.filter(m=>m.d[i]>0).map(m=>{let q;if(m.sp){const v=total(m)*m.sp[i];q=nf(v,v<10?2:0)+' '+m.u}else q=['','эксплуатация','использование','монтаж / пик'][m.d[i]];return{m,q,i:m.d[i]}}).sort((a,b)=>b.i-a.i);
+const vor=VOR.filter(v=>v.p===p.id);
+return`<article class="ph ${act?'on open':''}" id="ph${p.id}" style="--pc:${p.col}">
+<div class="phh" data-t="${p.id}"><div class="phn">${p.c}<small>ФАЗА ${p.id}</small></div>
+<div><div class="pht">${p.n}</div><div class="phm"><span class="stg g-${p.st}">ЭТАП ${p.st}</span><span>ДНИ <em>${p.s}–${p.e}</em></span><span>⏱ <em>${p.e-p.s+1} дн</em></span><span>👷 <em>${p.cr}</em></span><span>🏗 <em>${p.mc}</em></span><span>📋 <em>${vor.length} поз. ВОР</em></span></div></div>
+<div class="phtg">▾</div></div>
+<div class="phb"><div class="cols">
+<div class="bl" style="--bc:${p.col}"><div class="blh">Технология и объёмы по ВОР</div><ul>${p.w.map(w=>`<li>${w}</li>`).join('')}</ul></div>
+<div class="bl" style="--bc:var(--signal)"><div class="blh">Организационные мероприятия</div>${p.o.map((o,j)=>{const k=p.id+'_'+j,dn=!!ORG[k];if(dn)done++;return`<label class="oi ${dn?'dn':''}"><input type="checkbox" data-o="${k}" ${dn?'checked':''}><span>${o}</span></label>`}).join('')}</div>
+<div class="bl" style="--bc:var(--violet)"><div class="blh">Исполнительная документация</div>${p.d.map(id=>{const d=DOCS.find(x=>x.id===id);return d?`<div class="dr"><span class="dc">${d.id}</span><span>${d.n}<span class="sub">${d.r}</span></span></div>`:''}).join('')}</div>
+<div class="bl" style="--bc:var(--timber)"><div class="blh">Материалы на фазе · ${mats.length}</div>${mats.map(x=>`<div class="ml"><span><span class="dot" style="background:${GRP[x.m.g].c}"></span>${x.m.n} <span class="code">${'●'.repeat(x.i)}</span></span><span class="q">${x.q}</span></div>`).join('')}</div>
+</div>${vor.length?`<div class="bl" style="--bc:var(--steel);margin-top:14px"><div class="blh">Позиции ВОР л.24 на этой фазе</div>
+<div class="tw" style="border-radius:7px"><table style="min-width:0;font-size:11.8px"><thead><tr><th class="num">№</th><th>Работа</th><th>Ед.</th><th class="num">Кол.</th></tr></thead><tbody>
+${vor.map(v=>`<tr><td class="num t">${v.n}</td><td>${v.t}</td><td>${v.u}</td><td class="num h">${nf(v.q,v.q<1?3:2)}${v.q2!==undefined?' / '+nf(v.q2,2):''}</td></tr>`).join('')}</tbody></table></div></div>`:''}</div></article>`}).join('');
+$$('#phases .phh').forEach(h=>h.addEventListener('click',e=>{if(e.target.closest('input'))return;h.parentElement.classList.toggle('open')}));
+$$('#phases input[data-o]').forEach(c=>c.addEventListener('change',()=>{ORG[c.dataset.o]=c.checked;save();c.closest('.oi').classList.toggle('dn',c.checked);ring()}));
+ring()}
+function ring(){let d=0,t=0;PH.forEach(p=>p.o.forEach((o,j)=>{t++;if(ORG[p.id+'_'+j])d++}));
+$('#orgCnt').textContent=d+'/'+t;$('#ring').setAttribute('stroke-dashoffset',String(2*Math.PI*17*(1-d/t)))}
+/* гант */
+const BG=[{n:'Леса, ограждения, навес',m:['lesa','ograd','naves','rul138','rul138b'],c:'#2E7CF6'},
+{n:'СИЗ, контейнеры',m:['siz','kont'],c:'#84B4FF'},
+{n:'Брус: мауэрлат, подстропильная',m:['mauer','podstrop','zat','bolt14'],c:'#F5A524'},
+{n:'Огнебиозащита',m:['ogne'],c:'#FF7A2F'},
+{n:'Брус 12 м³: стропила, кобылки',m:['brus','kobil','brusII','gvozd'],c:'#FFB95C'},
+{n:'Стеклоизол и мастика',m:['steklo','mastika'],c:'#B47CFF'},
+{n:'Базальтовый утеплитель ★',m:['bazalt'],c:'#4FE0B0'},
+{n:'Ходовые мостики',m:['most150','most200'],c:'#C9E88A'},
+{n:'Бруски обрешётки + мембрана',m:['br661','br548','membr'],c:'#A3E635'},
+{n:'Профнастил НС35 ★',m:['prof'],c:'#25D3EC'},
+{n:'Оцинковка, фасонные, уплотнитель',m:['ocink','fason','uplot','germ','screw19','karton','kolca'],c:'#6FE0F0'},
+{n:'ВШ1: кирпич, каркас, ЛКМ',m:['kirpich','truba','setka','gf021','pf115','kreps'],c:'#E2603F'},
+{n:'ОС-1, ограждение, СТ1',m:['os1','ograj','strem','lak'],c:'#FF7A2F'},
+{n:'Вывоз мусора',m:['musor'],c:'#FF3B5C'}];
+function gantt(){const N=DUR;let h=`<div class="gh l" style="grid-column:1;grid-row:1">ФАЗА / ЗАКУПКА</div>`;
+for(let d=1;d<=N;d++)h+=`<div class="gh" style="grid-column:${d+1};grid-row:1;${d%7===6||d%7===0?'color:#84B4FF':''}">${d%5===0||d===1?d:''}</div>`;
+let r=2;PH.forEach(p=>{h+=`<div class="gl" style="grid-column:1;grid-row:${r}"><span class="stg g-${p.st}">${p.st}</span>${p.c} ${p.n}</div>`;
+for(let d=1;d<=N;d++)h+=`<div class="gc ${d%7===6||d%7===0?'w':''}" style="grid-column:${d+1};grid-row:${r}"></div>`;
+h+=`<div class="gb" data-g="${p.id}" style="grid-column:${p.s+1}/${p.e+2};grid-row:${r};background:linear-gradient(90deg,${p.col},${rgba(p.col,.6)})">${p.c} · ${p.e-p.s+1} дн</div>`;r++});
+h+=`<div class="gl" style="grid-column:1;grid-row:${r};color:var(--violet);font-family:var(--fd);letter-spacing:.09em">ЦИКЛЫ ЗАКУПОК</div>`;
+for(let d=1;d<=N;d++)h+=`<div class="gc" style="grid-column:${d+1};grid-row:${r};background:rgba(180,124,255,.05)"></div>`;r++;
+BG.forEach(g=>{const ms=g.m.map(id=>MAT.find(m=>m.id===id)).filter(Boolean);if(!ms.length)return;
+const bs=ms.map(buy),o=Math.min(...bs.map(b=>b.ord)),dl=Math.max(...bs.map(b=>b.del)),oc=cl(o,1,N),dc=cl(dl,1,N);
+h+=`<div class="gl" style="grid-column:1;grid-row:${r}"><span class="dot" style="background:${g.c}"></span>${g.n}</div>`;
+for(let d=1;d<=N;d++)h+=`<div class="gc ${d%7===6||d%7===0?'w':''}" style="grid-column:${d+1};grid-row:${r}"></div>`;
+h+=`<div class="gb buy" title="Заказ ${dLbl(o)} → поставка ${dLbl(dl)}" style="grid-column:${oc+1}/${dc+2};grid-row:${r};background:${g.c}">${o<1?'← ':''}заказ ${o} → ${dl}</div>`;r++});
+h+=`<div class="gm" id="gm" style="grid-column:${cl(P.day,1,N)+1};grid-row:1/${r}"></div>`;
+const g=$('#gg');g.style.gridTemplateColumns=`218px repeat(${N},minmax(15px,1fr))`;g.innerHTML=h;
+$$('#gg .gb[data-g]').forEach(b=>b.addEventListener('click',()=>{const p=PH.find(x=>x.id==b.dataset.g);stop();P.day=p.s;syncDay();document.getElementById('ph'+p.id).scrollIntoView({block:'center'})}))}
+/* матрица */
+function mxRender(){let rows=MAT.slice();if(P.only)rows=rows.filter(m=>['lsr','pd','dv'].includes(m.src));
+const ord=Object.keys(GRP);rows.sort((a,b)=>ord.indexOf(a.g)-ord.indexOf(b.g)||peak(a)-peak(b));
+let h='<thead><tr><th class="mn">Материал / ресурс</th>';PH.forEach(p=>h+=`<th class="pc2" style="color:${p.col}">${p.c}<small>д.${p.s}–${p.e}</small></th>`);
+h+='<th class="num">Всего</th></tr></thead><tbody>';
+rows.forEach(m=>{const G=GRP[m.g];h+=`<tr><td class="mn"><span class="dot" style="background:${G.c}"></span>${m.n}<span class="sub">${m.code}${P.src?' · '+SRC[m.src]:''}</span></td>`;
+m.d.forEach((v,i)=>{let inner='',ti=m.n+' · '+PH[i].c+' — ';
+if(!v){ti+='не требуется'}else if(m.sp){const q=total(m)*m.sp[i];ti+=nf(q,q<10?2:0)+' '+m.u;inner=P.q?nf(q,q<10?2:0):'●'.repeat(v)}
+else{ti+=['','эксплуатация','использование','монтаж / пик'][v];inner='●'.repeat(v)}
+h+=`<td class="cl"><div class="mc" title="${ti}" style="background:${v?rgba(G.c,.1+v*.19):'transparent'};color:${v?G.c:'#2A3F5C'}">${inner}</div></td>`});
+const p=pieces(m);h+=`<td class="num">${nf(total(m),total(m)<10?3:1)} ${m.u}<span class="sub">${p.t}</span></td></tr>`});
+h+='</tbody>';$('#mxT').innerHTML=h;
+$('#mxLg').innerHTML=Object.values(GRP).map(g=>`<span style="font-size:11.2px;color:var(--mut)"><span class="dot" style="background:${g.c}"></span>${g.n}</span>`).join('')}
+/* закупки */
+function buyRender(){let rows=MAT.filter(m=>Q(m)>0||m.calc==='prof').map(m=>({m,b:buy(m)}));
+if(P.only)rows=rows.filter(r=>['lsr','pd','dv'].includes(r.m.src));
+if(bF==='pre')rows=rows.filter(r=>r.b.pre);if(bF==='crit')rows=rows.filter(r=>r.b.crit);
+rows.sort((a,b)=>a.b.ord-b.b.ord||a.b.need-b.b.need);
+$('#buyCnt').textContent=MAT.filter(m=>buy(m).ord<1).length+' до мобилизации · '+rows.length+' в выборке';
+let h='<thead><tr><th class="num">Заказ</th><th>Позиция</th><th class="num">К заказу</th><th>Цикл</th><th class="num">Поставка</th><th>Монтаж</th><th>Статус</th><th>Приёмка и складирование</th></tr></thead><tbody>';
+rows.forEach(({m,b})=>{const p=pieces(m),ph=PH[peak(m)],G=GRP[m.g],span=Math.max(1,b.del-b.ord),w=Math.min(100,span/DUR*240);
+let fl=b.pre?'<span class="bg1 s-cc">до мобилизации</span>':'';
+if(m.crit)fl+=' <span class="bg1 s-vf">после обмера</span>';else if(m.earliest)fl+=' <span class="bg1 s-vf">ограничение</span>';
+if(!fl)fl='<span class="bg1 s-lsr">в графике</span>';
+h+=`<tr class="ck" data-o="${m.id}"><td class="num" style="color:${b.pre?'var(--signal)':'var(--steel)'};font-weight:700">${b.ord<0?'−'+Math.abs(b.ord):b.ord}</td>
+<td><span class="dot" style="background:${G.c}"></span><b>${m.n}</b><span class="sub">${m.code} · срок ${b.lead} дн</span></td>
+<td class="num h">${p.t}<span class="sub">${nf(total(m),total(m)<10?3:1)} ${m.u}</span></td>
+<td><div style="position:relative;height:15px;background:var(--s2);border-radius:4px;min-width:104px;overflow:hidden"><i style="position:absolute;left:0;top:0;bottom:0;width:${w}%;background:${G.c};background-image:repeating-linear-gradient(45deg,rgba(0,0,0,.2) 0 4px,transparent 4px 8px)"></i></div><span class="sub">${span} дн</span></td>
+<td class="num t">${b.del}</td><td><span class="pill">${ph.c}</span><span class="sub">день ${b.need}</span></td><td>${fl}</td>
+<td style="font-size:11.3px;color:var(--mut);max-width:270px">${m.store||'По стройгенплану'}</td></tr>`});
+h+='</tbody>';$('#buyT').innerHTML=h;
+$$('#buyT [data-o]').forEach(r=>r.addEventListener('click',()=>dw(r.dataset.o)))}
+/* документы */
+function dokRender(){const TN={ppr:'ППР / допуск',aosr:'АОСР',jrn:'Журнал',acc:'Приёмка / КС'},TC={ppr:'#2E7CF6',aosr:'#B47CFF',jrn:'#4FE0B0',acc:'#A3E635'};
+let rows=DOCS.slice().sort((a,b)=>sc(a.d)-sc(b.d)||a.id.localeCompare(b.id));if(dF!=='all')rows=rows.filter(d=>d.t===dF);
+let h='<thead><tr><th class="num">День</th><th>Шифр</th><th>Документ</th><th>Тип</th><th>Кто оформляет</th><th>Основание в документах</th></tr></thead><tbody>';
+rows.forEach(d=>{const day=sc(d.d);h+=`<tr><td class="num t">${day<1?'≤0':day}</td><td><span class="dc">${d.id}</span></td><td><b>${d.n}</b></td>
+<td><span class="bg1" style="background:${rgba(TC[d.t],.15)};color:${TC[d.t]};border:1px solid ${rgba(TC[d.t],.4)}">${TN[d.t]}</span></td>
+<td style="font-size:11.5px;color:var(--mut)">${d.w}</td><td style="font-size:11.3px;color:var(--mut2)">${d.r}</td></tr>`});
+h+='</tbody>';$('#dokT').innerHTML=h}
+function rulesRender(){$('#rules').innerHTML=RULES.map(r=>`<div class="rule rv" style="--rc:${r.c}"><h4>${r.t}</h4><p>${r.p}</p><div class="src">${r.s}</div></div>`).join('')}
+function issRender(){const C={high:'#FF3B5C',med:'#F5A524',low:'#25D3EC'},N={high:'Блокирует закупку',med:'Требует решения',low:'Проверить формулировку'};
+$('#iss').innerHTML=ISSUES.map(i=>`<div class="iss rv" style="--ic:${C[i.sv]}"><span class="bg1" style="background:${rgba(C[i.sv],.15)};color:${C[i.sv]};border:1px solid ${rgba(C[i.sv],.4)}">${N[i.sv]}</span><h4>${i.t}</h4><p>${i.p}</p><div class="fx">${i.f}</div></div>`).join('')}
+/* карточка */
+function dw(id){const m=MAT.find(x=>x.id===id);if(!m)return;const G=GRP[m.g],p=pieces(m),b=buy(m),pi=peak(m);
+$('#dwT').textContent=m.n;$('#dwS').innerHTML=`<span class="dot" style="background:${G.c}"></span>${G.n} · <span class="code">${m.code}</span> · <span class="bg1 s-${m.src}">${SRC[m.src]}</span>`;
+let ex='';
+if(m.calc==='wood'){const c=cWood(m);ex=`<div class="kvr"><span>Сечение / длина</span><span>${c.a}×${c.b} / ${nf(c.L,1)} м</span></div>
+<div class="kvr"><span>Объём одного хлыста</span><span>${nf(c.v1,4)} м³</span></div><div class="kvr"><span>Потребность, п.м.</span><span>${nf(c.pm,1)}</span></div>
+<div class="kvr"><span>Хлыстов к заказу</span><span style="color:var(--timber)">${ni(c.pcs)} шт</span></div><div class="kvr"><span>Масса (ρ=${P.ro})</span><span>${ni(c.mass)} кг</span></div>
+${m.id==='brus'?`<div class="kvr"><span>В досках 50×200 (сдвоение)</span><span style="color:var(--steel)">${ni(c.pcs*2)} шт</span></div>`:''}`}
+if(m.calc==='prof'){const c=cProf();ex=`<div class="kvr"><span>Марка</span><span>НС35-1000-0,7</span></div>
+<div class="kvr"><span>Полезная / полная ширина</span><span>1,000 / 1,050 м</span></div><div class="kvr"><span>Длина листа</span><span>${nf(P.pl,1)} м</span></div>
+<div class="kvr"><span>Листов расчёт / заказ</span><span>${c.n} / ${c.ord}</span></div><div class="kvr"><span>Площадь закупки</span><span>${nf(c.area,1)} м²</span></div>
+<div class="kvr"><span>Масса t=0,7 мм</span><span style="color:var(--steel)">${nf(c.mass/1000,2)} т</span></div>`}
+if(m.id==='bazalt'){const c=cPlate();ex=`<div class="kvr"><span>Плита</span><span>${P.ut.replace(/x/g,'×')} мм</span></div>
+<div class="kvr"><span>Слоёв по 200 мм</span><span>${c.layers}</span></div><div class="kvr"><span>Плит к заказу</span><span style="color:var(--mint)">${ni(c.pcs)}</span></div>
+<div class="kvr"><span>Сумма позиции ЛСР</span><span style="color:var(--lime)">1 246 228,97 ₽</span></div>
+<div class="kvr"><span>Плотность ПД / ЛСР</span><span style="color:var(--red)">100 / 160 кг/м³</span></div>`}
+if(m.id==='steklo')ex=`<div class="kvr"><span>Укладка (ДВ п.4)</span><span>290 м²</span></div><div class="kvr"><span>Материала (ЛСР)</span><span style="color:var(--lime)">333,5 м²</span></div>
+<div class="kvr"><span>Рулонов по ${P.ru} м²</span><span>${ni(Math.ceil(333.5*(1+P.res/100)/P.ru))}</span></div><div class="kvr"><span>Вес по примечанию ДВ</span><span>2,26 т</span></div>`;
+if(m.id==='kirpich'){const c=cBrick();ex=`<div class="kvr"><span>Кирпича к заказу</span><span style="color:var(--brick)">${ni(c.pcs)} шт</span></div><div class="kvr"><span>Норма</span><span>394 шт/м³</span></div><div class="kvr"><span>Шахт</span><span>2 шт 0,8×0,4</span></div>`}
+if(m.price)ex+=`<div class="kvr"><span>Цена по ЛСР</span><span>${nf(m.price)} ₽/${m.u}</span></div><div class="kvr"><span>Стоимость объёма</span><span style="color:var(--lime)">${nf(Q(m)*m.price)} ₽</span></div>`;
+const mx=m.sp?Math.max(...m.sp):1;let bars='';
+m.d.forEach((v,i)=>{let val,txt;if(m.sp){val=total(m)*m.sp[i];txt=v?nf(val,val<10?2:0)+' '+m.u:'—'}else{val=v?total(m)*v/3:0;txt=['—','экспл.','использ.','монтаж'][v]}
+const w=m.sp?(mx>0?val/mx*100:0):v/3*100;
+bars+=`<div class="dbar"><span style="color:${PH[i].col};font-family:var(--fm);font-size:10.2px">${PH[i].c} д.${PH[i].s}</span><span class="tk"><span class="fl" style="width:${w}%;background:${v?G.c:'#17304B'}"></span></span><span class="vv">${txt}</span></div>`});
+const vd=VOR.filter(v=>v.p===pi+1).slice(0,5),dd=DOCS.filter(d=>PH[pi].d.includes(d.id)).slice(0,4);
+$('#dwB').innerHTML=`<div class="ds"><h5>Объём и пересчёт</h5>
+<div class="kvr"><span>Объём по ${SRC[m.src]}</span><span>${nf(total(m),total(m)<10?3:1)} ${m.u}</span></div>
+<div class="kvr"><span>К заказу (запас ${m.fixed?0:P.res} %)</span><span style="color:var(--timber);font-weight:700">${p.t}</span></div>${p.s?`<div class="kvr"><span>Партия</span><span>${p.s}</span></div>`:''}${ex}
+${['roll','plate','brick','sheet','lin'].includes(m.calc)||m.src==='vf'?`<div style="margin-top:9px"><label style="font-size:11.2px;color:var(--mut)">Скорректировать объём, ${m.u}</label><input type="number" step="0.01" min="0" value="${Q(m)}" data-dq="${m.id}" style="margin-top:4px"></div>`:''}</div>
+<div class="ds"><h5>Востребованность по фазам</h5>${bars}</div>
+<div class="ds"><h5>Закупка</h5><div class="kvr"><span>Срок поставки</span><span>${b.lead} дн</span></div>
+<div class="kvr"><span>Разместить заказ</span><span style="color:${b.pre?'var(--signal)':'var(--steel)'}">${dLbl(b.ord)}</span></div>
+<div class="kvr"><span>Поставка</span><span>${dLbl(b.del)}</span></div><div class="kvr"><span>Монтаж с</span><span>${PH[pi].c} · день ${b.need}</span></div>
+${m.earliest?`<div class="kvr"><span>Ограничение</span><span style="color:var(--red)">не ранее дня ${sc(m.earliest)}</span></div>`:''}
+<div style="font-size:12px;color:var(--mut);margin-top:8px">${m.store||''}</div></div>
+<div class="ds"><h5>Основание</h5><div style="font-size:12.3px;color:#D7E2F1">${m.note}</div></div>
+${vd.length?`<div class="ds"><h5>Позиции ВОР фазы ${PH[pi].c}</h5>${vd.map(v=>`<div class="dr"><span class="dc">п.${v.n}</span><span>${v.t} — <b style="color:var(--timber)">${nf(v.q,v.q<1?3:2)} ${v.u}</b></span></div>`).join('')}</div>`:''}
+${dd.length?`<div class="ds"><h5>Документы фазы</h5>${dd.map(d=>`<div class="dr"><span class="dc">${d.id}</span><span>${d.n}</span></div>`).join('')}</div>`:''}`;
+$('#dw').classList.add('on');$('#scr').classList.add('on');
+const q=$('#dwB [data-dq]');if(q)q.addEventListener('input',()=>{QT[q.dataset.dq]=Math.max(0,parseFloat(q.value)||0);save();woodRender();otherRender();mxRender();buyRender();phRender();hero();dw(m.id)})}
+function dwX(){$('#dw').classList.remove('on');$('#scr').classList.remove('on')}
+/* CSV */
+function dl(name,rows){const csv='\uFEFF'+rows.map(r=>r.map(c=>{const s=String(c==null?'':c).replace(/"/g,'""');return/[";\n]/.test(s)?'"'+s+'"':s}).join(';')).join('\r\n');
+const b=new Blob([csv],{type:'text/csv;charset=utf-8;'}),a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},400);toast('Выгружено: '+name)}
+function csvAll(){const r=[['Кровля Толбухина 3 · ПД-029/1-2026 · комплект МТО'],['Длительность',DUR,'Численность',P.cr,'Запас %',P.res,'Хлыст',P.hl,'Сечение брусков',P.br,'Длина профлиста',P.pl,'Площадь кровли',P.s],[],
+['ВЕДОМОСТЬ ОБЪЁМОВ РАБОТ л.24'],['№','Наименование','Ед.','Кол.','м²','Фаза','Дни','Тип']];
+VOR.forEach(v=>r.push([v.n,v.t,v.u,nf(v.q,3),v.q2!==undefined?nf(v.q2,3):'',PH[v.p-1].c,PH[v.p-1].s+'-'+PH[v.p-1].e,v.k==='dem'?'Демонтаж':'Монтаж']));
+r.push([],['ЛСР / ДЕФЕКТНАЯ ВЕДОМОСТЬ'],['Позиция','Шифр','Ед.','Норма','Объём работы','Расход','Цена','Сумма','Привязка','Источник']);
+LSR.forEach(x=>r.push([x.n,x.code,x.u,x.norm!==null?nf(x.norm,4):'',x.vol!==null?nf(x.vol,3):'',nf(x.q,4),x.price?nf(x.price):'',x.sum!==undefined?nf(x.sum):'',x.link,SRC[x.src]]));
+r.push([],['МАТЕРИАЛЫ: ОБЪЁМ → ШТУКИ'],['Группа','Позиция','Шифр','Ед.','Объём','К заказу','Партия','Фаза пик','Заказ день','Поставка день','Монтаж с','Источник','Складирование']);
+MAT.forEach(m=>{const p=pieces(m),b=buy(m);r.push([GRP[m.g].n,m.n,m.code,m.u,nf(total(m),3),p.t,p.s,PH[peak(m)].c,b.ord,b.del,b.need,SRC[m.src],m.store||''])});
+r.push([],['ФАЗЫ'],['Фаза','Этап','Начало','Конец','Дней','Наименование','Бригада','Техника']);
+PH.forEach(p=>r.push([p.c,p.st,p.s,p.e,p.e-p.s+1,p.n,p.cr,p.mc]));
+r.push([],['ДОКУМЕНТАЦИЯ'],['Шифр','День','Документ','Кто','Основание']);
+DOCS.slice().sort((a,b)=>sc(a.d)-sc(b.d)).forEach(d=>r.push([d.id,sc(d.d),d.n,d.w,d.r]));
+r.push([],['РАСХОЖДЕНИЯ'],['Приоритет','Вопрос','Описание','Решение']);
+ISSUES.forEach(i=>r.push([i.sv,i.t,i.p.replace(/<[^>]+>/g,''),i.f.replace(/<[^>]+>/g,'')]));
+dl('Толбухина3_комплект_МТО.csv',r)}
+function csvVor(){const r=[['ВОР л.24'],['№','Наименование','Ед.','Кол.','м²','Фаза','Тип']];VOR.forEach(v=>r.push([v.n,v.t,v.u,nf(v.q,3),v.q2!==undefined?nf(v.q2,3):'',PH[v.p-1].c,v.k]));dl('Толбухина3_ВОР.csv',r)}
+function csvLsr(){const r=[['ЛСР и дефектная ведомость'],['Позиция','Шифр','Ед.','Норма','Объём','Расход','Цена','Сумма','Привязка']];LSR.forEach(x=>r.push([x.n,x.code,x.u,x.norm!==null?nf(x.norm,4):'',x.vol!==null?nf(x.vol,3):'',nf(x.q,4),x.price?nf(x.price):'',x.sum!==undefined?nf(x.sum):'',x.link]));dl('Толбухина3_ЛСР_ДВ.csv',r)}
+function csvBuy(){const r=[['График закупок'],['Заказ','Поставка','Монтаж с','Цикл','Позиция','Шифр','К заказу','Объём','Фаза','Статус','Складирование']];
+MAT.filter(m=>Q(m)>0||m.calc==='prof').map(m=>({m,b:buy(m)})).sort((a,b)=>a.b.ord-b.b.ord).forEach(({m,b})=>{const p=pieces(m);
+r.push([b.ord,b.del,b.need,b.del-b.ord,m.n,m.code,p.t,nf(total(m),3)+' '+m.u,PH[peak(m)].c,b.pre?'до мобилизации':(m.crit?'после обмера':'в графике'),m.store||''])});dl('Толбухина3_закупки.csv',r)}
+/* sync */
+function syncDay(){$('#rDay').max=DUR;$('#rDay').value=P.day;$('#dayN').innerHTML=P.day+'<small>/'+DUR+'</small>';
+const p=phAt(P.day);$('#dayP').innerHTML=`<span style="color:${p.col}">${p.c}</span> ${p.n}<br><span style="color:var(--mut);font-size:10px">этап ${p.st} · дни ${p.s}–${p.e}</span>`;
+roofDay();tlRender();const g=$('#gm');if(g)g.style.gridColumn=String(cl(P.day,1,DUR)+1);
+$$('#phases .ph').forEach(e=>{const ph=PH.find(x=>x.id==+e.id.replace('ph',''));if(!ph)return;const a=P.day>=ph.s&&P.day<=ph.e;e.classList.toggle('on',a);if(a)e.classList.add('open')})}
+function labels(){$('#vRes').textContent=P.res+' %';$('#vHl').textContent=nf(P.hl,1)+' м';$('#vBr').textContent=P.br.replace('x','×');
+$('#vPl').textContent=nf(P.pl,1)+' м';$('#vS').textContent=nf(P.s,1)+' м²';$('#vRo').textContent=P.ro+' кг/м³';$('#vUt').textContent=P.ut.replace(/x/g,'×');
+$('#vRu').textContent=P.ru+' м²';$('#vCr').textContent=P.cr+' чел';$('#dayT').textContent='/'+DUR;
+$('#swSrc').classList.toggle('on',P.src);$('#swSrc').setAttribute('aria-checked',String(P.src));
+$('#swOnly').classList.toggle('on',P.only);$('#swOnly').setAttribute('aria-checked',String(P.only));
+$('#swQ').classList.toggle('on',P.q);$('#swQ').setAttribute('aria-checked',String(P.q))}
+function light(){woodRender();otherRender();mxRender();buyRender();hero();labels();save()}
+function all(){rebuild();hero();phRender();gantt();woodRender();otherRender();mxRender();buyRender();dokRender();labels();syncDay();save()}
+function stop(){if(timer){clearInterval(timer);timer=null}$('#play').textContent='▶ Проиграть';$('#play').classList.remove('p')}
+function play(){stop();$('#play').textContent='❚❚ Пауза';$('#play').classList.add('p');if(P.day>=DUR)P.day=1;
+timer=setInterval(()=>{P.day++;if(P.day>DUR){P.day=DUR;stop();toast('Цикл сборки завершён — день '+DUR)}syncDay()},110)}
+function bind(){
+$('#rDay').addEventListener('input',e=>{stop();P.day=+e.target.value;syncDay()});
+$('#play').addEventListener('click',()=>timer?stop():play());
+$('#jump').addEventListener('click',()=>{stop();P.day=PH[3].e;syncDay();toast('День '+P.day+' — обмер скатов (Д-11), основание заказа профлиста');document.getElementById('pirog').scrollIntoView({block:'start'})});
+$('#rRes').addEventListener('input',e=>{P.res=+e.target.value;light()});
+$('#sHl').addEventListener('change',e=>{P.hl=+e.target.value;light()});
+$('#sBr').addEventListener('change',e=>{P.br=e.target.value;light();toast('Сечение обрешётки: '+P.br.replace('x','×')+' — пересчитано')});
+$('#rPl').addEventListener('input',e=>{P.pl=+e.target.value;light()});
+$('#rS').addEventListener('input',e=>{P.s=+e.target.value;light()});
+$('#rRo').addEventListener('input',e=>{P.ro=+e.target.value;light()});
+$('#sUt').addEventListener('change',e=>{P.ut=e.target.value;light()});
+$('#sRu').addEventListener('change',e=>{P.ru=+e.target.value;light()});
+$('#rCr').addEventListener('input',e=>{P.cr=+e.target.value;all();$('#vorPh').innerHTML=phOpts()});
+const sw=(el,k,f)=>{const h=()=>{P[k]=!P[k];labels();f();save()};el.addEventListener('click',h);el.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();h()}})};
+sw($('#swSrc'),'src',()=>{lsrRender();mxRender()});sw($('#swOnly'),'only',()=>{mxRender();buyRender()});sw($('#swQ'),'q',mxRender);
+$('#reset').addEventListener('click',()=>{P=Object.assign({},DEF);QT={};setInputs();all();$('#vorPh').innerHTML=phOpts();toast('Параметры сброшены к документным значениям')});
+$('#preset').addEventListener('click',()=>{P.res=12;P.cr=19;P.br='50x100';P.pl=6.5;setInputs();all();$('#vorPh').innerHTML=phOpts();toast('Сценарий: запас 12 %, 19 чел., доска 50×100 по ПД, лист 6,5 м')});
+$('#csvAll').addEventListener('click',csvAll);$('#csvAll2').addEventListener('click',csvAll);
+$('#csvVor').addEventListener('click',csvVor);$('#csvLsr').addEventListener('click',csvLsr);$('#csvBuy').addEventListener('click',csvBuy);
+$('#print').addEventListener('click',()=>{$$('#phases .ph').forEach(p=>p.classList.add('open'));window.print()});
+$('#expand').addEventListener('click',e=>{const any=$$('#phases .ph').some(p=>!p.classList.contains('open'));$$('#phases .ph').forEach(p=>p.classList.toggle('open',any));e.target.textContent=any?'Свернуть все':'Развернуть все'});
+$('#vorQ').addEventListener('input',e=>{vorQ=e.target.value;vorRender()});
+$('#vorPh').addEventListener('change',e=>{vorPh=e.target.value;vorRender()});
+$$('[data-vf]').forEach(b=>b.addEventListener('click',()=>{$$('[data-vf]').forEach(x=>x.classList.remove('on'));b.classList.add('on');vorF=b.dataset.vf;vorRender()}));
+$$('[data-lf]').forEach(b=>b.addEventListener('click',()=>{$$('[data-lf]').forEach(x=>x.classList.remove('on'));b.classList.add('on');lsrF=b.dataset.lf;lsrRender()}));
+$$('[data-sf]').forEach(b=>b.addEventListener('click',()=>{$$('[data-sf]').forEach(x=>x.classList.remove('on'));b.classList.add('on');sF=b.dataset.sf;phRender();syncDay()}));
+$$('[data-bf]').forEach(b=>b.addEventListener('click',()=>{$$('[data-bf]').forEach(x=>x.classList.remove('on'));b.classList.add('on');bF=b.dataset.bf;buyRender()}));
+$$('[data-df]').forEach(b=>b.addEventListener('click',()=>{$$('[data-df]').forEach(x=>x.classList.remove('on'));b.classList.add('on');dF=b.dataset.df;dokRender()}));
+$('#dwX').addEventListener('click',dwX);$('#scr').addEventListener('click',dwX);
+document.addEventListener('keydown',e=>{if(e.key==='Escape')dwX()});
+window.addEventListener('scroll',()=>{const st=scrollY,h=document.documentElement.scrollHeight-innerHeight;$('#prog').style.width=(h>0?st/h*100:0)+'%';
+let cur=null;$$('main section').forEach(s=>{if(s.getBoundingClientRect().top<=130)cur=s.id});
+$$('#nav a').forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+cur))},{passive:true});
+let rt;window.addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(()=>{gantt();syncDay()},180)})}
+function phOpts(){return'<option value="all">Любая фаза</option>'+PH.map((p,i)=>`<option value="${p.id}">${p.c} · ${p.n}</option>`).join('')}
+function setInputs(){$('#rRes').value=P.res;$('#sHl').value=P.hl;$('#sBr').value=P.br;$('#rPl').value=P.pl;$('#rS').value=P.s;
+$('#rRo').value=P.ro;$('#sUt').value=P.ut;$('#sRu').value=P.ru;$('#rCr').value=P.cr}
+function init(){load();setInputs();rebuild();roof();specCards();rulesRender();issRender();lsrRender();vorRender();
+$('#vorPh').innerHTML=phOpts();bind();all();
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.06});
+$$('.rv').forEach((e,i)=>{e.style.transitionDelay=(i%4*60)+'ms';io.observe(e)});
+dispatchEvent(new Event('scroll'))}
+document.addEventListener('DOMContentLoaded',init);
+</script>
+</body>
+</html>

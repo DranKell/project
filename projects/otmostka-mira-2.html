@@ -1,0 +1,1349 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ППР · Мира 2 — план работ, материалы и график закупок</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Russo+One&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#0D1B2A; --ink2:#13273C; --ink3:#1B3552;
+  --paper:#F3EFE6; --card:#FFFFFF; --card2:#FAF7EF; --line:#E2DACA; --line2:#CFC5AF;
+  --tx:#22303F; --tx2:#5C6B7A; --txl:#C9D8EE; --txl2:#8FA6C4;
+  --amber:#F5A300; --amber2:#FFC53D; --orange:#F4581C; --blue:#2E6FE0; --blue2:#1D4ED8; --blueL:#5B8DEF;
+  --cyan:#12939F; --green:#3E9B4F; --greenL:#6BAF5B; --red:#D93025; --violet:#7B5CD6; --magenta:#C2418F;
+  --wood:#A5673F; --teal:#0E9F8A; --slate:#5B7089; --steel:#7C93A8;
+  --disp:'Russo One','Arial Black',sans-serif; --body:'Inter',system-ui,'Segoe UI',sans-serif; --mono:'JetBrains Mono','Consolas',monospace;
+  --rad:14px; --sh:0 10px 30px rgba(13,27,42,.08);
+}
+*{margin:0;padding:0;box-sizing:border-box;scrollbar-width:thin;scrollbar-color:var(--amber) #E7E0D0}
+::-webkit-scrollbar{width:10px;height:10px}
+::-webkit-scrollbar-track{background:#E7E0D0;border-radius:8px}
+::-webkit-scrollbar-thumb{background:linear-gradient(180deg,var(--amber2),var(--amber));border-radius:8px;border:2px solid #E7E0D0}
+::-webkit-scrollbar-thumb:hover{background:var(--amber2)}
+.dark-scroll{scrollbar-color:var(--amber) var(--ink2)}
+.dark-scroll::-webkit-scrollbar-track{background:var(--ink2);border-color:var(--ink2)}
+.dark-scroll::-webkit-scrollbar-thumb{border-color:var(--ink2)}
+html{scroll-behavior:smooth}
+body{font-family:var(--body);background:var(--paper);color:var(--tx);font-size:15px;line-height:1.55;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)' opacity='.035'/%3E%3C/svg%3E")}
+::selection{background:var(--amber);color:var(--ink)}
+a{color:var(--blue)}
+button{font-family:inherit;cursor:pointer}
+input,select,output{font-family:inherit}
+:focus-visible{outline:2px solid var(--blue);outline-offset:2px;border-radius:4px}
+svg.ic{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+
+/* ---------- NAV ---------- */
+#topnav{position:fixed;top:0;left:0;right:0;z-index:90;background:rgba(13,27,42,.92);backdrop-filter:blur(10px);border-bottom:1px solid rgba(245,163,0,.35)}
+.nav-in{max-width:1280px;margin:0 auto;display:flex;align-items:center;gap:14px;padding:0 20px;height:58px}
+.brand{display:flex;align-items:center;gap:10px;color:#fff;text-decoration:none;font-family:var(--disp);font-size:15px;letter-spacing:.5px;white-space:nowrap}
+.brand .mark{width:34px;height:34px;border-radius:8px;background:linear-gradient(135deg,var(--amber2),var(--orange));display:grid;place-items:center;color:var(--ink)}
+.brand .mark svg{width:20px;height:20px;stroke-width:2}
+.brand small{display:block;font-family:var(--mono);font-size:9.5px;color:var(--amber2);letter-spacing:1.5px}
+.nav-links{display:flex;gap:2px;margin-left:auto;overflow-x:auto;scrollbar-width:none}
+.nav-links::-webkit-scrollbar{display:none}
+.nav-links a{color:var(--txl);text-decoration:none;font-size:12.5px;font-weight:600;padding:8px 11px;border-radius:8px;white-space:nowrap;position:relative;transition:.2s}
+.nav-links a:hover{color:#fff;background:rgba(255,255,255,.07)}
+.nav-links a.act{color:var(--amber2)}
+.nav-links a.act::after{content:'';position:absolute;left:11px;right:11px;bottom:2px;height:2px;background:var(--amber);border-radius:2px}
+.nav-print{display:flex;align-items:center;gap:7px;background:var(--amber);color:var(--ink);border:none;font-weight:700;font-size:12.5px;padding:9px 14px;border-radius:9px;white-space:nowrap;transition:.2s;box-shadow:0 3px 0 #B87B00}
+.nav-print:hover{background:var(--amber2);transform:translateY(-1px)}
+.nav-print:active{transform:translateY(1px);box-shadow:none}
+#scrollprog{position:absolute;left:0;bottom:-1px;height:2px;background:linear-gradient(90deg,var(--amber),var(--orange));width:0%}
+
+/* ---------- HERO ---------- */
+#hero{position:relative;background:var(--ink);color:#fff;padding:110px 20px 0;overflow:hidden}
+#hero::before{content:'';position:absolute;inset:0;background-image:linear-gradient(rgba(120,160,220,.09) 1px,transparent 1px),linear-gradient(90deg,rgba(120,160,220,.09) 1px,transparent 1px);background-size:34px 34px;mask-image:radial-gradient(ellipse at 30% 20%,#000 30%,transparent 75%)}
+.glow{position:absolute;border-radius:50%;filter:blur(90px);opacity:.5;pointer-events:none}
+.glow.g1{width:520px;height:520px;background:radial-gradient(circle,#F5A30055,transparent 70%);top:-160px;left:-120px;animation:drift1 16s ease-in-out infinite alternate}
+.glow.g2{width:620px;height:620px;background:radial-gradient(circle,#2E6FE055,transparent 70%);bottom:-220px;right:-160px;animation:drift2 20s ease-in-out infinite alternate}
+@keyframes drift1{to{transform:translate(90px,60px) scale(1.15)}}
+@keyframes drift2{to{transform:translate(-70px,-70px) scale(1.1)}}
+.hero-in{position:relative;max-width:1280px;margin:0 auto;display:grid;grid-template-columns:1.05fr .95fr;gap:40px;align-items:start;padding-bottom:46px}
+.kicker{font-family:var(--mono);font-size:11.5px;letter-spacing:2.5px;color:var(--amber2);text-transform:uppercase;display:flex;align-items:center;gap:10px;margin-bottom:16px}
+.kicker::before{content:'';width:34px;height:8px;background:repeating-linear-gradient(-45deg,var(--amber) 0 5px,transparent 5px 10px);border-radius:2px}
+#hero h1{font-family:var(--disp);font-size:clamp(26px,3.4vw,42px);line-height:1.14;font-weight:400;letter-spacing:.3px}
+#hero h1 em{font-style:normal;color:var(--amber2)}
+.addr{margin-top:14px;color:var(--txl);font-size:14.5px;display:flex;gap:8px;align-items:flex-start}
+.addr svg{margin-top:2px;color:var(--amber)}
+.meta-chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.mchip{font-family:var(--mono);font-size:11px;padding:5px 10px;border:1px solid rgba(201,216,238,.3);border-radius:99px;color:var(--txl);background:rgba(255,255,255,.04)}
+.mchip.hot{border-color:var(--amber);color:var(--amber2);background:rgba(245,163,0,.1)}
+.money{margin-top:22px;display:inline-flex;align-items:baseline;gap:12px;background:linear-gradient(120deg,rgba(245,163,0,.16),rgba(244,88,28,.1));border:1px solid rgba(245,163,0,.5);padding:14px 20px;border-radius:14px}
+.money b{font-family:var(--disp);font-size:clamp(24px,2.6vw,34px);color:var(--amber2);font-weight:400}
+.money span{font-size:12px;color:var(--txl)}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:22px}
+.stat{background:rgba(255,255,255,.045);border:1px solid rgba(201,216,238,.16);border-radius:12px;padding:12px 14px;transition:.25s}
+.stat:hover{border-color:var(--amber);transform:translateY(-2px);background:rgba(245,163,0,.07)}
+.stat b{display:block;font-family:var(--disp);font-size:22px;color:#fff;font-weight:400}
+.stat b i{font-style:normal;font-size:12px;color:var(--amber2);margin-left:3px;font-family:var(--mono)}
+.stat span{font-size:11px;color:var(--txl2);letter-spacing:.3px}
+.node-card{background:var(--ink2);border:1px solid rgba(120,160,220,.3);border-radius:16px;padding:16px 16px 10px;box-shadow:0 24px 60px rgba(0,0,0,.4);position:relative}
+.node-card::before{content:'ЧЕРТЁЖ · АС-2';position:absolute;top:12px;right:14px;font-family:var(--mono);font-size:9.5px;letter-spacing:2px;color:var(--txl2);border:1px solid rgba(143,166,196,.4);padding:3px 8px;border-radius:4px}
+.node-card h3{font-family:var(--disp);font-weight:400;font-size:14px;color:var(--amber2);letter-spacing:.5px;margin-bottom:6px}
+.node-card svg{width:100%;height:auto;display:block}
+.hero-strip{position:relative;height:16px;background:repeating-linear-gradient(-45deg,var(--amber) 0 16px,var(--ink) 16px 32px);border-top:1px solid #000}
+
+/* ---------- SECTIONS ---------- */
+main{max-width:1280px;margin:0 auto;padding:0 20px}
+section{padding:58px 0 26px;scroll-margin-top:76px}
+.sec-head{display:flex;align-items:flex-end;gap:18px;margin-bottom:8px;flex-wrap:wrap}
+.sec-num{font-family:var(--disp);font-size:52px;line-height:.9;color:transparent;-webkit-text-stroke:1.5px var(--line2);user-select:none}
+.sec-head h2{font-family:var(--disp);font-weight:400;font-size:clamp(21px,2.4vw,29px);letter-spacing:.4px;color:var(--ink)}
+.sec-head .kick{font-family:var(--mono);font-size:10.5px;letter-spacing:2.5px;color:var(--orange);text-transform:uppercase;display:block;margin-bottom:5px}
+.sec-lead{color:var(--tx2);font-size:14px;max-width:860px;margin-bottom:22px}
+.sec-lead b{color:var(--tx)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--rad);box-shadow:var(--sh)}
+.btn{display:inline-flex;align-items:center;gap:7px;border:1px solid var(--line2);background:var(--card);color:var(--tx);font-weight:600;font-size:12.5px;padding:8px 13px;border-radius:9px;transition:.2s}
+.btn:hover{border-color:var(--amber);background:#FFF7E3;transform:translateY(-1px)}
+.btn.solid{background:var(--amber);border-color:#B87B00;color:var(--ink);box-shadow:0 3px 0 #B87B00}
+.btn.solid:hover{background:var(--amber2)}
+.btn.solid:active{transform:translateY(1px);box-shadow:none}
+.btn svg{width:15px;height:15px}
+.toolbar{display:flex;gap:9px;flex-wrap:wrap;align-items:center;margin-bottom:16px}
+.toolbar .sp{flex:1}
+.switch{display:inline-flex;align-items:center;gap:8px;font-size:12.5px;font-weight:600;color:var(--tx);cursor:pointer;user-select:none}
+.switch input{accent-color:var(--amber);width:16px;height:16px;cursor:pointer}
+
+/* ---------- STAGES ---------- */
+.etapy-wrap{display:grid;grid-template-columns:64px 1fr;gap:18px;align-items:start}
+.rail{position:sticky;top:80px;display:flex;flex-direction:column;gap:5px;padding:10px 8px;background:var(--card);border:1px solid var(--line);border-radius:12px}
+.rail button{display:flex;align-items:center;gap:6px;background:none;border:none;padding:4px 5px;border-radius:7px;font-family:var(--mono);font-size:10.5px;color:var(--tx2);transition:.15s}
+.rail button i{width:9px;height:9px;border-radius:3px;background:var(--ph,#999);flex:none}
+.rail button:hover{background:var(--card2);color:var(--tx)}
+.rail button.act{background:var(--ink);color:var(--amber2);font-weight:700}
+#stageList{display:flex;flex-direction:column;gap:14px}
+.stage{background:var(--card);border:1px solid var(--line);border-radius:var(--rad);box-shadow:var(--sh);overflow:hidden;transition:border-color .3s}
+.stage.flash{animation:flash 1.6s ease}
+@keyframes flash{0%,60%{border-color:var(--amber);box-shadow:0 0 0 4px rgba(245,163,0,.3)}100%{box-shadow:var(--sh)}}
+.s-head{display:flex;align-items:center;gap:13px;padding:14px 16px;cursor:pointer;user-select:none}
+.s-head:hover{background:var(--card2)}
+.s-idx{width:46px;height:46px;border-radius:11px;background:var(--ph);color:#fff;display:grid;place-items:center;font-family:var(--disp);font-size:14px;flex:none;box-shadow:inset 0 -3px 0 rgba(0,0,0,.22)}
+.s-title{flex:1;min-width:0}
+.s-title h3{font-size:15.5px;font-weight:700;color:var(--ink);display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.s-title .sub{font-size:11.5px;color:var(--tx2);margin-top:2px;display:flex;gap:10px;flex-wrap:wrap}
+.ph-tag{font-size:9.5px;font-family:var(--mono);letter-spacing:1px;text-transform:uppercase;color:var(--ph);border:1px solid currentColor;padding:2px 7px;border-radius:99px}
+.days{font-family:var(--mono);font-size:11.5px;font-weight:700;background:var(--ink);color:var(--amber2);padding:5px 10px;border-radius:8px;white-space:nowrap}
+.crit-star{color:var(--amber);display:inline-flex;align-items:center;gap:4px;font-size:10px;font-family:var(--mono)}
+.crit-star svg{width:13px;height:13px;fill:var(--amber);stroke:none}
+.s-chev{width:30px;height:30px;border-radius:8px;border:1px solid var(--line);background:var(--card);display:grid;place-items:center;transition:.25s;flex:none;color:var(--tx2)}
+.stage.closed .s-chev{transform:rotate(-90deg)}
+.s-body{display:grid;grid-template-columns:repeat(4,1fr);gap:0;border-top:1px dashed var(--line2);animation:fadein .3s ease}
+@keyframes fadein{from{opacity:0;transform:translateY(-4px)}to{opacity:1}}
+.stage.closed .s-body{display:none}
+.s-col{padding:14px 15px;border-right:1px dashed var(--line)}
+.s-col:last-child{border-right:none}
+.s-col h4{font-size:10.5px;font-family:var(--mono);letter-spacing:1.8px;text-transform:uppercase;color:var(--tx2);display:flex;align-items:center;gap:7px;margin-bottom:10px}
+.s-col h4 svg{width:15px;height:15px;color:var(--ph)}
+.s-col ul{list-style:none;display:flex;flex-direction:column;gap:8px}
+.s-col li{font-size:12.5px;line-height:1.45;color:var(--tx);padding-left:12px;position:relative}
+.s-col li::before{content:'';position:absolute;left:0;top:7px;width:5px;height:5px;border-radius:2px;background:var(--ph)}
+.norm{font-family:var(--mono);font-size:9.5px;background:rgba(13,27,42,.07);border:1px solid var(--line);padding:1px 5px;border-radius:4px;color:var(--ink2);white-space:nowrap;margin-right:5px}
+.vol{font-weight:700;color:var(--ink);white-space:nowrap}
+.mats{display:flex;flex-wrap:wrap;gap:6px}
+.mat-chip{display:inline-flex;align-items:center;gap:6px;font-size:11.5px;font-weight:600;background:#FFF6E0;border:1px solid #EFC964;color:#6B4E00;padding:5px 9px;border-radius:99px;cursor:pointer;transition:.15s}
+.mat-chip:hover{background:var(--amber);color:var(--ink);border-color:#B87B00;transform:translateY(-1px)}
+.mat-chip b{font-family:var(--mono);font-size:10.5px}
+.mat-chip.off{background:#FDECEC;border-color:#F0A9A2;color:#8C2B22}
+.doc-tag{font-size:9px;font-family:var(--mono);font-weight:700;letter-spacing:.5px;padding:1.5px 6px;border-radius:4px;margin-right:6px;color:#fff;vertical-align:1px}
+.dt-aosr{background:var(--blue)}.dt-akt{background:var(--green)}.dt-jur{background:var(--slate)}.dt-ks{background:var(--violet)}.dt-pas{background:var(--cyan)}.dt-nar{background:var(--red)}.dt-in{background:var(--wood)}
+.s-note{grid-column:1/-1;border-top:1px dashed var(--line);padding:9px 16px;font-size:11.5px;color:#7A5A00;background:#FFFBEE;display:flex;gap:8px;align-items:flex-start}
+.s-note svg{width:14px;height:14px;color:var(--amber);margin-top:1px}
+.s-note.warn{background:#FDF1EC;color:#8C3A1B}
+.s-note.warn svg{color:var(--orange)}
+
+/* ---------- GANTT ---------- */
+.gantt-card{background:var(--ink);border-radius:16px;border:1px solid var(--ink3);box-shadow:0 24px 60px rgba(13,27,42,.35);overflow:hidden}
+.gantt-top{display:flex;align-items:center;gap:14px;padding:14px 18px;border-bottom:1px solid rgba(120,160,220,.2);flex-wrap:wrap}
+.gantt-top .switch{color:var(--txl)}
+.g-legend{display:flex;gap:6px;flex-wrap:wrap;padding:10px 18px;border-bottom:1px solid rgba(120,160,220,.15)}
+.g-legend span{display:inline-flex;align-items:center;gap:6px;font-size:10.5px;font-family:var(--mono);color:var(--txl);padding:3px 9px;border-radius:99px;border:1px solid rgba(201,216,238,.2);cursor:default;transition:.15s}
+.g-legend span i{width:9px;height:9px;border-radius:3px}
+.g-legend span:hover{border-color:var(--amber);color:#fff}
+.gantt-scroll{overflow-x:auto;padding:6px 0 14px}
+.gantt{position:relative;min-width:1128px}
+.g-head,.g-row,.g-lane{display:grid;grid-template-columns:216px 902px}
+.g-head{height:30px;align-items:end}
+.g-head .g-lbl{color:var(--txl2);font-family:var(--mono);font-size:10px;letter-spacing:1.5px;padding:0 16px 5px}
+.g-days{position:relative;height:100%}
+.g-tick{position:absolute;bottom:4px;font-family:var(--mono);font-size:9.5px;color:var(--txl2);transform:translateX(-50%)}
+.g-lane{height:52px;border-bottom:1px dashed rgba(120,160,220,.25)}
+.g-lane .g-lbl{color:var(--amber2);font-size:11px;font-weight:700;padding:0 16px;display:flex;align-items:center;gap:7px}
+.g-lane-area{position:relative}
+.g-mark{position:absolute;top:20px;width:13px;height:13px;background:var(--amber);border:2px solid var(--ink);transform:translateX(-50%) rotate(45deg);cursor:pointer;box-shadow:0 0 0 2px var(--amber),0 0 14px rgba(245,163,0,.7);transition:.15s}
+.g-mark:hover{transform:translateX(-50%) rotate(45deg) scale(1.3)}
+.g-mark.order{background:var(--ink);box-shadow:0 0 0 2px var(--amber2)}
+.g-mark-l{position:absolute;font-family:var(--mono);font-size:9px;color:var(--amber2);transform:translateX(-50%);white-space:nowrap}
+.g-row{height:34px;align-items:center;transition:opacity .25s}
+.g-row .g-lbl{padding:0 16px;font-size:11.5px;color:var(--txl);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:flex;gap:7px;align-items:center}
+.g-row .g-lbl b{font-family:var(--mono);color:var(--amber2);font-size:10.5px}
+.g-area{position:relative;height:100%;background-image:repeating-linear-gradient(90deg,rgba(120,160,220,.1) 0 1px,transparent 1px 110px)}
+.g-area::after{content:'';position:absolute;left:220px;top:0;bottom:0;width:1px;background:rgba(245,163,0,.55)}
+.g-bar{position:absolute;top:6px;height:22px;border-radius:6px;background:var(--ph);display:flex;align-items:center;padding:0 8px;font-family:var(--mono);font-size:9.5px;font-weight:700;color:#fff;cursor:pointer;overflow:hidden;white-space:nowrap;box-shadow:inset 0 -3px 0 rgba(0,0,0,.25),0 2px 8px rgba(0,0,0,.35);transform-origin:left;transition:filter .15s,opacity .25s;text-shadow:0 1px 2px rgba(0,0,0,.4)}
+.g-bar:hover{filter:brightness(1.2)}
+.g-bar.wait{background-image:repeating-linear-gradient(-45deg,rgba(255,255,255,.22) 0 6px,transparent 6px 12px)}
+.g-bar.dim{opacity:.18}
+.gantt.crit-only .g-row:not(.crit){opacity:.22}
+.gantt.hide-proc .g-lane{display:none}
+.gantt-anim .g-bar{animation:grow .7s cubic-bezier(.2,.8,.2,1) backwards}
+@keyframes grow{from{transform:scaleX(0)}}
+#gtip{position:fixed;z-index:120;background:var(--ink2);color:var(--txl);border:1px solid var(--amber);border-radius:10px;padding:10px 13px;font-size:11.5px;max-width:280px;pointer-events:none;opacity:0;transition:opacity .12s;box-shadow:0 12px 30px rgba(0,0,0,.5)}
+#gtip b{color:var(--amber2);display:block;margin-bottom:3px;font-size:12px}
+#gtip .mono{font-family:var(--mono);font-size:10px;color:var(--txl2)}
+
+/* ---------- CALC ---------- */
+.formula{display:flex;gap:14px;flex-wrap:wrap;align-items:center;background:var(--ink);color:var(--txl);border-radius:12px;padding:13px 18px;margin-bottom:18px;font-size:12.5px}
+.formula code{font-family:var(--mono);color:var(--amber2);font-size:12.5px;background:rgba(245,163,0,.12);padding:4px 10px;border-radius:7px;border:1px solid rgba(245,163,0,.35)}
+.calc-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.calc{padding:18px}
+.calc h3{font-size:14.5px;font-weight:800;color:var(--ink);display:flex;align-items:center;gap:9px;margin-bottom:3px}
+.calc h3 svg{color:var(--wood)}
+.calc .src{font-family:var(--mono);font-size:10px;color:var(--tx2);margin-bottom:13px}
+.calc .src b{color:var(--orange)}
+.ctrls{display:grid;grid-template-columns:1fr 1fr;gap:10px 14px;margin-bottom:14px}
+.ctrl{display:flex;flex-direction:column;gap:4px}
+.ctrl label{font-size:10.5px;font-weight:700;letter-spacing:.5px;text-transform:uppercase;color:var(--tx2);display:flex;justify-content:space-between}
+.ctrl label output{font-family:var(--mono);color:var(--orange);font-weight:700}
+.ctrl select,.ctrl input[type=number]{border:1px solid var(--line2);border-radius:8px;padding:7px 9px;font-size:12.5px;background:var(--card2);color:var(--tx);width:100%}
+.ctrl input[type=range]{accent-color:var(--amber);width:100%;height:22px;cursor:pointer}
+.calc-res{display:flex;gap:16px;align-items:center;background:var(--card2);border:1px dashed var(--line2);border-radius:11px;padding:12px 15px}
+.calc-big{font-family:var(--disp);font-size:34px;color:var(--ink);line-height:1;white-space:nowrap}
+.calc-big i{font-style:normal;font-size:13px;color:var(--orange);font-family:var(--mono);margin-left:4px}
+.calc-meta{font-size:11.5px;color:var(--tx2);flex:1}
+.calc-meta .f{font-family:var(--mono);font-size:10.5px;color:var(--ink2);display:block;margin-top:3px;background:rgba(13,27,42,.05);padding:3px 7px;border-radius:5px}
+.calc-note{margin-top:10px;font-size:11.5px;color:#7A5A00;background:#FFFBEE;border:1px solid #F0DFA8;border-radius:8px;padding:8px 11px;display:flex;gap:7px}
+.calc-note.warn{color:#8C2B22;background:#FDF0EE;border-color:#F0B7AE}
+.calc-note svg{width:14px;height:14px;flex:none;margin-top:1px;color:var(--amber)}
+.calc-note.warn svg{color:var(--red)}
+.calc-sum{grid-column:1/-1;display:flex;gap:10px;flex-wrap:wrap;align-items:center;background:linear-gradient(120deg,#FFF6E0,#FDEFE2);border:1px solid #EFC964;border-radius:12px;padding:13px 17px}
+.calc-sum .t{font-family:var(--mono);font-size:10.5px;letter-spacing:1.5px;color:#8A6100;text-transform:uppercase;margin-right:6px}
+.sum-chip{background:#fff;border:1px solid #EFC964;border-radius:9px;padding:7px 12px;font-size:12px;font-weight:600;color:var(--tx)}
+.sum-chip b{font-family:var(--mono);color:var(--orange)}
+
+/* ---------- MATRIX ---------- */
+.budget{padding:16px 18px;margin-bottom:16px}
+.budget h3{font-size:13px;font-weight:800;display:flex;gap:8px;align-items:center;margin-bottom:11px;color:var(--ink)}
+.budget h3 b{margin-left:auto;font-family:var(--mono);color:var(--orange);font-size:14px}
+.b-bar{display:flex;height:34px;border-radius:9px;overflow:hidden;border:1px solid var(--line2)}
+.b-seg{position:relative;display:grid;place-items:center;font-family:var(--mono);font-size:10px;font-weight:700;color:#fff;text-shadow:0 1px 2px rgba(0,0,0,.4);transition:.2s;min-width:0}
+.b-seg:hover{filter:brightness(1.15)}
+.b-legend{display:flex;flex-wrap:wrap;gap:6px 14px;margin-top:11px}
+.b-legend span{display:inline-flex;align-items:center;gap:6px;font-size:11px;color:var(--tx2)}
+.b-legend i{width:10px;height:10px;border-radius:3px;flex:none}
+.b-legend b{font-family:var(--mono);color:var(--tx);font-size:10.5px}
+.mat-search{display:flex;align-items:center;gap:8px;border:1px solid var(--line2);background:var(--card);border-radius:9px;padding:7px 11px;min-width:220px}
+.mat-search input{border:none;outline:none;background:none;font-size:12.5px;width:100%;color:var(--tx)}
+.mat-search svg{width:15px;height:15px;color:var(--tx2)}
+.toolbar select{border:1px solid var(--line2);border-radius:9px;padding:8px 11px;font-size:12.5px;background:var(--card);font-weight:600;color:var(--tx)}
+.matrix-scroll{overflow-x:auto;border-radius:var(--rad);border:1px solid var(--line);box-shadow:var(--sh);background:var(--card)}
+table.mx{border-collapse:separate;border-spacing:0;width:100%;min-width:1180px}
+.mx th,.mx td{border-bottom:1px solid var(--line);border-right:1px solid #EFE9DB;padding:7px 6px;font-size:11px;text-align:center}
+.mx thead th{background:var(--ink);color:var(--txl);font-family:var(--mono);font-size:10px;padding:9px 4px;position:sticky;top:0}
+.mx thead th b{display:block;color:var(--amber2);font-size:11px}
+.mx thead th:first-child{text-align:left;padding-left:14px;z-index:5}
+.mx th:first-child,.mx td:first-child{position:sticky;left:0;background:var(--card);z-index:3;text-align:left;min-width:252px;max-width:252px;padding-left:14px;border-right:2px solid var(--line2)}
+.mx thead th:first-child{background:var(--ink)}
+.mx tbody tr:hover td{background:#FFFBEE}
+.mx tbody tr:hover td:first-child{background:#FFF6E0}
+.mx tr.flash td{animation:rowflash 1.8s ease}
+@keyframes rowflash{0%,55%{background:#FFE9B8}}
+.mx .mname{font-weight:700;font-size:11.5px;color:var(--ink);display:block;line-height:1.3}
+.mx .mmeta{font-family:var(--mono);font-size:9.5px;color:var(--tx2);display:flex;gap:8px;margin-top:2px;flex-wrap:wrap}
+.mx .mmeta .cost{color:var(--orange);font-weight:700}
+.mx .off-tag{font-size:8.5px;background:#FDECEC;color:#8C2B22;border:1px solid #F0A9A2;padding:0 5px;border-radius:4px;font-family:var(--mono)}
+.mx td.cell{cursor:default}
+.mx td.has{cursor:pointer}
+.mx td.has:hover{outline:2px solid var(--amber);outline-offset:-2px}
+.cq{display:inline-block;font-family:var(--mono);font-size:9.5px;font-weight:700;padding:3px 6px;border-radius:6px;line-height:1.2}
+.cq.l3{background:var(--amber);color:var(--ink);box-shadow:0 2px 0 #B87B00}
+.cq.l2{background:#FFE1A1;color:#6B4E00}
+.cq.l1{background:transparent;border:1px dashed var(--line2);color:var(--tx2)}
+.mx tfoot td{background:var(--card2);font-family:var(--mono);font-size:10px;color:var(--tx2);font-weight:700}
+.mx tfoot td:first-child{background:var(--card2)}
+.mx-legend{display:flex;gap:16px;flex-wrap:wrap;margin-top:12px;font-size:11.5px;color:var(--tx2);align-items:center}
+
+/* ---------- PROCUREMENT ---------- */
+.batch-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;margin-bottom:20px}
+.batch{background:var(--card);border:1px solid var(--line);border-top:4px solid var(--amber);border-radius:12px;padding:14px;box-shadow:var(--sh);display:flex;flex-direction:column;gap:9px;transition:.2s}
+.batch:hover{transform:translateY(-3px);border-color:var(--amber)}
+.batch .b-id{font-family:var(--disp);font-size:17px;color:var(--ink)}
+.batch .b-id span{font-size:10px;font-family:var(--mono);color:var(--orange);display:block;letter-spacing:1px;margin-top:2px}
+.batch h4{font-size:12.5px;font-weight:800;color:var(--ink);line-height:1.3}
+.b-dates{display:flex;flex-direction:column;gap:4px;font-size:10.5px;font-family:var(--mono)}
+.b-dates span{display:flex;justify-content:space-between;gap:6px;background:var(--card2);border-radius:6px;padding:4px 8px}
+.b-dates b{color:var(--orange)}
+.batch ul{list-style:none;display:flex;flex-direction:column;gap:4px;font-size:11px;color:var(--tx);flex:1}
+.batch li{padding-left:11px;position:relative;line-height:1.35}
+.batch li::before{content:'';position:absolute;left:0;top:6px;width:4px;height:4px;border-radius:1px;background:var(--amber)}
+.batch li b{font-family:var(--mono);font-size:10px}
+.b-foot{font-size:10px;color:var(--tx2);border-top:1px dashed var(--line);padding-top:7px}
+.b-foot b{color:var(--blue)}
+.proc-scroll{overflow-x:auto;border-radius:var(--rad);border:1px solid var(--line);box-shadow:var(--sh);background:var(--card)}
+table.proc{border-collapse:collapse;width:100%;min-width:900px}
+.proc th{background:var(--ink);color:var(--txl);font-family:var(--mono);font-size:10px;letter-spacing:1px;text-transform:uppercase;padding:10px 12px;text-align:left}
+.proc td{padding:8px 12px;font-size:12px;border-bottom:1px solid var(--line);vertical-align:top}
+.proc tr:hover td{background:#FFFBEE}
+.proc .p-batch{font-family:var(--mono);font-weight:700;color:var(--orange);white-space:nowrap}
+.proc .p-qty{font-family:var(--mono);font-weight:700;color:var(--ink);white-space:nowrap}
+.proc .p-date{font-family:var(--mono);font-size:11px;white-space:nowrap}
+.proc .p-st{font-family:var(--mono);font-size:10.5px;color:var(--blue);white-space:nowrap}
+.proc .p-doc{font-size:10.5px;color:var(--tx2)}
+.proc tr.group-start td{border-top:2px solid var(--amber)}
+.jit{margin-top:14px;display:flex;gap:10px;background:#EFF6FF;border:1px solid #BBD5F8;border-radius:11px;padding:12px 15px;font-size:12.5px;color:#1B4B8F}
+.jit svg{color:var(--blue);flex:none;margin-top:1px}
+
+/* ---------- DOCS ---------- */
+.docs-wrap{display:grid;grid-template-columns:230px 1fr;gap:18px;align-items:start}
+.docs-side{position:sticky;top:80px;padding:20px;text-align:center}
+.ring{position:relative;width:130px;height:130px;margin:0 auto 10px}
+.ring svg{transform:rotate(-90deg)}
+.ring .bgc{stroke:var(--line);fill:none;stroke-width:11}
+.ring .fgc{stroke:url(#ringGrad);fill:none;stroke-width:11;stroke-linecap:round;stroke-dasharray:326.7;stroke-dashoffset:326.7;transition:stroke-dashoffset .5s cubic-bezier(.2,.8,.2,1)}
+.ring b{position:absolute;inset:0;display:grid;place-items:center;font-family:var(--disp);font-size:24px;color:var(--ink)}
+.docs-side .cnt{font-family:var(--mono);font-size:11px;color:var(--tx2);margin-bottom:14px}
+.docs-side .btn{width:100%;justify-content:center;margin-top:8px}
+.docs-groups{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.dgroup{padding:15px 17px}
+.dgroup h3{font-size:13px;font-weight:800;color:var(--ink);display:flex;align-items:center;gap:8px;margin-bottom:4px}
+.dgroup h3 svg{color:var(--green)}
+.dgroup .g-cnt{margin-left:auto;font-family:var(--mono);font-size:11px;color:var(--orange);font-weight:700}
+.dgroup .g-sub{font-size:10.5px;color:var(--tx2);margin-bottom:10px}
+.dgroup ul{list-style:none;display:flex;flex-direction:column;gap:2px}
+.ditem{display:flex;gap:9px;align-items:flex-start;padding:6px 7px;border-radius:8px;transition:.15s;cursor:pointer}
+.ditem:hover{background:var(--card2)}
+.ditem input{accent-color:var(--green);width:15px;height:15px;margin-top:2px;flex:none;cursor:pointer}
+.ditem span{font-size:12px;line-height:1.4;color:var(--tx)}
+.ditem.done span{color:var(--tx2);text-decoration:line-through;text-decoration-color:rgba(62,155,79,.6)}
+.ditem .st-ref{font-family:var(--mono);font-size:9px;color:var(--blue);background:#EFF4FF;border-radius:4px;padding:1px 5px;margin-left:5px;white-space:nowrap;text-decoration:none;display:inline-block}
+.g-all{background:none;border:none;font-size:10.5px;font-weight:700;color:var(--blue);padding:2px 0;margin-bottom:6px}
+.g-all:hover{text-decoration:underline}
+
+/* ---------- DISCREPANCY ---------- */
+.disc-list{display:flex;flex-direction:column;gap:11px}
+.disc{display:grid;grid-template-columns:44px 1.1fr 1fr 1fr 1.2fr;gap:0;background:var(--card);border:1px solid var(--line);border-left:4px solid var(--orange);border-radius:12px;overflow:hidden;box-shadow:var(--sh)}
+.disc>div{padding:12px 14px;border-right:1px dashed var(--line);font-size:11.5px;line-height:1.45}
+.disc>div:last-child{border-right:none}
+.disc .d-ic{display:grid;place-items:center;background:#FDF3EC;color:var(--orange)}
+.disc .d-ic svg{width:20px;height:20px}
+.disc h4{font-size:12px;font-weight:800;color:var(--ink);margin-bottom:3px}
+.disc .lbl{font-family:var(--mono);font-size:8.5px;letter-spacing:1.5px;color:var(--tx2);text-transform:uppercase;display:block;margin-bottom:4px}
+.disc .sol{background:#FFFBEE;color:#5C4A00}
+.disc .badge{display:inline-block;font-size:9px;font-family:var(--mono);font-weight:700;padding:2px 7px;border-radius:99px;margin-top:6px}
+.b-sogl{background:#FDECEC;color:var(--red);border:1px solid #F0A9A2}
+.b-utoch{background:#FFF3D6;color:#8A6100;border:1px solid #EFC964}
+.b-prin{background:#E8F5E9;color:var(--green);border:1px solid #B7DBB9}
+.disc-head{display:grid;grid-template-columns:44px 1.1fr 1fr 1fr 1.2fr;font-family:var(--mono);font-size:9px;letter-spacing:1.5px;text-transform:uppercase;color:var(--tx2);padding:0 0 6px}
+.disc-head span{padding:0 14px}
+
+/* ---------- FOOTER ---------- */
+footer{margin-top:60px;background:var(--ink);color:var(--txl);padding:44px 20px 30px;position:relative}
+footer::before{content:'';position:absolute;top:0;left:0;right:0;height:12px;background:repeating-linear-gradient(-45deg,var(--amber) 0 14px,var(--ink) 14px 28px)}
+.foot-in{max-width:1280px;margin:0 auto}
+.foot-in h3{font-family:var(--disp);font-weight:400;font-size:16px;color:var(--amber2);margin-bottom:16px}
+.parties{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:24px}
+.party{background:var(--ink2);border:1px solid rgba(120,160,220,.25);border-radius:11px;padding:13px 15px}
+.party .role{font-size:9.5px;font-family:var(--mono);letter-spacing:1px;color:var(--txl2);text-transform:uppercase;margin-bottom:6px;line-height:1.5}
+.party b{color:#fff;font-size:13px;display:block}
+.party span{font-size:11px;color:var(--txl2)}
+.party .sig{margin-top:9px;border-top:1px dashed rgba(120,160,220,.3);padding-top:6px;font-family:var(--mono);font-size:9px;color:var(--txl2)}
+.foot-src{font-size:11.5px;color:var(--txl2);line-height:1.7;border-top:1px solid rgba(120,160,220,.2);padding-top:16px}
+.foot-src b{color:var(--txl)}
+
+/* ---------- TOAST ---------- */
+#toast{position:fixed;right:20px;bottom:20px;z-index:130;background:var(--ink);color:#fff;border:1px solid var(--amber);border-radius:12px;padding:13px 17px;font-size:13px;display:flex;align-items:center;gap:12px;box-shadow:0 16px 40px rgba(0,0,0,.4);transform:translateY(90px);opacity:0;transition:.3s cubic-bezier(.2,.8,.2,1);max-width:340px}
+#toast.show{transform:none;opacity:1}
+#toast svg{color:var(--amber2)}
+#toast button{background:var(--amber);border:none;color:var(--ink);font-weight:700;font-size:11.5px;padding:6px 11px;border-radius:7px}
+
+.reveal{opacity:0;transform:translateY(22px);transition:opacity .6s ease,transform .6s cubic-bezier(.2,.8,.2,1)}
+.reveal.in{opacity:1;transform:none}
+
+@media (max-width:1180px){.rail{display:none}.etapy-wrap{grid-template-columns:1fr}.batch-grid{grid-template-columns:repeat(3,1fr)}}
+@media (max-width:980px){
+  .hero-in{grid-template-columns:1fr}
+  .s-body{grid-template-columns:1fr 1fr}
+  .s-col:nth-child(2){border-right:none}
+  .s-col:nth-child(1),.s-col:nth-child(2){border-bottom:1px dashed var(--line)}
+  .calc-grid{grid-template-columns:1fr}
+  .docs-wrap{grid-template-columns:1fr}
+  .docs-side{position:static;display:flex;align-items:center;gap:18px;text-align:left}
+  .ring{margin:0}
+  .docs-groups{grid-template-columns:1fr}
+  .disc,.disc-head{grid-template-columns:44px 1fr 1fr}
+  .disc .d-proj,.disc-head .h-proj{display:none}
+  .disc>div{border-bottom:1px dashed var(--line)}
+  .parties{grid-template-columns:1fr 1fr}
+  .batch-grid{grid-template-columns:1fr 1fr}
+}
+@media (max-width:640px){
+  .nav-in{padding:0 12px;gap:8px}
+  .nav-print span{display:none}
+  .brand small{display:none}
+  main{padding:0 12px}
+  #hero{padding:96px 12px 0}
+  .stats{grid-template-columns:1fr 1fr}
+  .s-body{grid-template-columns:1fr}
+  .s-col{border-right:none;border-bottom:1px dashed var(--line)}
+  .s-head{flex-wrap:wrap}
+  .batch-grid{grid-template-columns:1fr}
+  .parties{grid-template-columns:1fr}
+  .sec-num{font-size:38px}
+  .ctrls{grid-template-columns:1fr}
+  .disc,.disc-head{grid-template-columns:1fr}
+  .disc .d-ic,.disc-head{display:none}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  html{scroll-behavior:auto}
+  .reveal{opacity:1;transform:none}
+}
+@media print{
+  @page{size:A4 landscape;margin:10mm}
+  body{background:#fff;font-size:11px}
+  #topnav,#toast,#gtip,.toolbar,.no-print,.glow,.docs-side .btn,.g-all{display:none!important}
+  #hero{padding:10px 0;background:#fff;color:var(--ink)}
+  #hero::before,.hero-strip{display:none}
+  #hero h1,#hero h1 em,.stat b,.money b{color:var(--ink)}
+  .addr,.mchip,.stat span,.money span,.kicker{color:#333}
+  .stat,.money,.mchip{border-color:#999;background:#fff}
+  .node-card{background:#fff;border-color:#999;box-shadow:none}
+  .node-card svg text{fill:#222!important}
+  section{padding:18px 0;page-break-inside:auto}
+  .stage{page-break-inside:avoid;box-shadow:none}
+  .stage.closed .s-body{display:grid!important}
+  .s-chev{display:none}
+  .gantt-card{box-shadow:none;zoom:.82}
+  .reveal{opacity:1!important;transform:none!important}
+  .rail,.docs-side{position:static}
+  .matrix-scroll,.proc-scroll,.gantt-scroll{overflow:visible}
+  footer{background:#fff;color:#333}
+  footer::before{display:none}
+  .party{background:#fff;border-color:#999}
+  .party b,.foot-in h3{color:#111}
+}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <linearGradient id="ringGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#F5A300"/><stop offset="1" stop-color="#3E9B4F"/>
+    </linearGradient>
+  </defs>
+  <symbol id="i-helmet" viewBox="0 0 24 24"><path d="M4 15a8 8 0 0 1 5-7.4V11h2V5h2v6h2V7.6A8 8 0 0 1 20 15"/><path d="M2 15h20v3H2z"/><path d="M5 18v2h14v-2"/></symbol>
+  <symbol id="i-doc" viewBox="0 0 24 24"><path d="M6 2h9l5 5v15H6z"/><path d="M14 2v6h6"/><path d="M9 12h8M9 16h8M9 8h3"/></symbol>
+  <symbol id="i-truck" viewBox="0 0 24 24"><path d="M1 6h13v10H1z"/><path d="M14 10h5l3 3v3h-8"/><circle cx="6" cy="18" r="2"/><circle cx="17" cy="18" r="2"/></symbol>
+  <symbol id="i-dig" viewBox="0 0 24 24"><path d="M13 3l8 8"/><path d="M15 5l-9 9"/><path d="M6 14l-3 7 7-3z"/></symbol>
+  <symbol id="i-layers" viewBox="0 0 24 24"><path d="M12 3l10 5-10 5L2 8z"/><path d="M2 13l10 5 10-5"/><path d="M2 17.5l10 5 10-5"/></symbol>
+  <symbol id="i-flame" viewBox="0 0 24 24"><path d="M12 2c1 4-4 6-4 11a4 4 0 0 0 8 0c0-2-1-3-1-3s3 1 3 4a6 6 0 0 1-12 0C6 8 11 7 12 2z"/></symbol>
+  <symbol id="i-hammer" viewBox="0 0 24 24"><path d="M14 4l6 6-2 2-6-6z"/><path d="M12 6L3 15l3 3 9-9"/><path d="M15 3l3-1 4 4-1 3"/></symbol>
+  <symbol id="i-grid" viewBox="0 0 24 24"><path d="M3 3h18v18H3z"/><path d="M9 3v18M15 3v18M3 9h18M3 15h18"/></symbol>
+  <symbol id="i-mixer" viewBox="0 0 24 24"><path d="M5 8l10-5 5 8-10 5z"/><path d="M8 16l-3 5h12l-2-4"/><circle cx="7" cy="21" r="1"/><circle cx="17" cy="21" r="1"/></symbol>
+  <symbol id="i-joint" viewBox="0 0 24 24"><path d="M12 2v4l-2 2 2 2-2 2 2 2-2 2 2 2v4"/><path d="M4 4h4M4 20h4M16 4h4M16 20h4"/></symbol>
+  <symbol id="i-drop" viewBox="0 0 24 24"><path d="M12 3s6 7 6 11a6 6 0 0 1-12 0c0-4 6-11 6-11z"/><path d="M9 14a3 3 0 0 0 3 3"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M4 12l5 5L20 6"/></symbol>
+  <symbol id="i-cal" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M8 3v4M16 3v4M3 10h18"/></symbol>
+  <symbol id="i-ruble" viewBox="0 0 24 24"><path d="M8 21V4h6a4.5 4.5 0 0 1 0 9H6"/><path d="M6 17h8"/></symbol>
+  <symbol id="i-warn" viewBox="0 0 24 24"><path d="M12 3L2 21h20z"/><path d="M12 10v5"/><circle cx="12" cy="18" r=".5" fill="currentColor"/></symbol>
+  <symbol id="i-print" viewBox="0 0 24 24"><path d="M7 8V3h10v5"/><rect x="3" y="8" width="18" height="9" rx="2"/><path d="M7 14h10v7H7z"/></symbol>
+  <symbol id="i-dl" viewBox="0 0 24 24"><path d="M12 3v12"/><path d="M7 11l5 5 5-5"/><path d="M4 20h16"/></symbol>
+  <symbol id="i-reset" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v5h5"/></symbol>
+  <symbol id="i-chev" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></symbol>
+  <symbol id="i-box" viewBox="0 0 24 24"><path d="M3 7l9-4 9 4v10l-9 4-9-4z"/><path d="M3 7l9 4 9-4M12 11v10"/></symbol>
+  <symbol id="i-ruler" viewBox="0 0 24 24"><rect x="2" y="9" width="20" height="6" rx="1" transform="rotate(-20 12 12)"/><path d="M7 13l1 3M11 11.5l1 3M15 10l1 3"/></symbol>
+  <symbol id="i-sheet" viewBox="0 0 24 24"><path d="M4 4h13l3 3v13H4z"/><path d="M8 9h8M8 13h8M8 17h5"/></symbol>
+  <symbol id="i-tree" viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="4" rx="1"/><rect x="5" y="14" width="14" height="4" rx="1"/><path d="M7 6v4M12 14v4M17 6v4"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="10" cy="10" r="6"/><path d="M15 15l6 6"/></symbol>
+  <symbol id="i-star" viewBox="0 0 24 24"><path d="M12 2l3 6.5 7 .8-5.2 4.7 1.5 7-6.3-3.7L5.7 21l1.5-7L2 9.3l7-.8z"/></symbol>
+  <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s-7-6.5-7-11a7 7 0 0 1 14 0c0 4.5-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></symbol>
+  <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 2l8 3v6c0 5-3.5 9-8 11-4.5-2-8-6-8-11V5z"/><path d="M8.5 12l2.5 2.5 4.5-4.5"/></symbol>
+  <symbol id="i-people" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3"/><path d="M3 20a6 6 0 0 1 12 0"/><circle cx="17" cy="9" r="2.5"/><path d="M15.5 14.5A5 5 0 0 1 21 19"/></symbol>
+</svg>
+
+<nav id="topnav">
+  <div class="nav-in">
+    <a class="brand" href="#hero"><span class="mark"><svg class="ic"><use href="#i-helmet"/></svg></span><span>МИРА&nbsp;2 · ППР<small>ФУНДАМЕНТ / ОТМОСТКА</small></span></a>
+    <div class="nav-links dark-scroll" id="navLinks">
+      <a href="#etapy">Этапы</a><a href="#grafik">График</a><a href="#raschet">Штуки</a><a href="#matrica">Матрица</a><a href="#zakupki">Закупки</a><a href="#dokumenty">Документы</a><a href="#raschozhdeniya">Расхождения</a>
+    </div>
+    <button class="nav-print" id="btnPrint"><svg class="ic"><use href="#i-print"/></svg><span>Печать плана</span></button>
+  </div>
+  <div id="scrollprog"></div>
+</nav>
+
+<header id="hero">
+  <div class="glow g1"></div><div class="glow g2"></div>
+  <div class="hero-in">
+    <div>
+      <div class="kicker reveal">Капитальный ремонт фундамента · ПД-027/1-26 АС · стадия Р</div>
+      <h1 class="reveal">План производства работ,<br>материалы и <em>график закупок</em><br>по этапам</h1>
+      <div class="addr reveal"><svg class="ic"><use href="#i-pin"/></svg><span>Пермский край, м.о. Чусовской, р.п. Калино, ул. Мира, д. 2 — МКД 2-этажный, 35,6 × 10,1 м, сборно-ж/б ленточный фундамент</span></div>
+      <div class="meta-chips reveal">
+        <span class="mchip hot">ЛСР · ресурсный метод</span><span class="mchip">ГРАНД-Смета 2026.2</span><span class="mchip">цены II кв. 2026</span><span class="mchip">НДС 5% · УСН</span><span class="mchip">Д0 — по уведомлению о начале</span>
+      </div>
+      <div class="money reveal"><b><span data-count="769170.88" data-dec="2">0</span> ₽</b><span>сметная стоимость<br>по ЛСР (с НДС 5%)</span></div>
+      <div class="stats reveal">
+        <div class="stat"><b><span data-count="99.4" data-dec="1">0</span><i>м²</i></b><span>отмостка (демонтаж + новая)</span></div>
+        <div class="stat"><b><span data-count="33" data-dec="0">0</span><i>т</i></b><span>щебень М600 фр. 10–20</span></div>
+        <div class="stat"><b><span data-count="13.64" data-dec="2">0</span><i>м³</i></b><span>бетон В15 (W4 + W8)</span></div>
+        <div class="stat"><b><span data-count="148" data-dec="0">0</span><i>м</i></b><span>деформационные швы</span></div>
+        <div class="stat"><b><span data-count="35.7" data-dec="1">0</span><i>т</i></b><span>вывоз на полигон, 20 км</span></div>
+        <div class="stat"><b><span data-count="30" data-dec="0">0</span><i>дн</i></b><span>цикл Д−10 … Д30</span></div>
+      </div>
+    </div>
+    <div class="node-card reveal">
+      <h3>УЗЕЛ А · КОНСТРУКЦИЯ ОТМОСТКИ</h3>
+      <svg viewBox="0 0 780 460" role="img" aria-label="Разрез отмостки по проекту">
+        <defs>
+          <pattern id="pgrid" width="26" height="26" patternUnits="userSpaceOnUse"><path d="M26 0H0V26" fill="none" stroke="rgba(140,170,220,.1)" stroke-width="1"/></pattern>
+          <pattern id="psoil" width="12" height="12" patternUnits="userSpaceOnUse"><path d="M0 12L12 0" stroke="rgba(160,140,110,.5)" stroke-width="1"/></pattern>
+          <pattern id="pstone" width="18" height="14" patternUnits="userSpaceOnUse"><circle cx="4" cy="4" r="2.4" fill="none" stroke="rgba(245,163,0,.75)" stroke-width="1.1"/><circle cx="13" cy="10" r="2.8" fill="none" stroke="rgba(245,163,0,.6)" stroke-width="1.1"/></pattern>
+          <pattern id="pwall" width="10" height="10" patternUnits="userSpaceOnUse"><path d="M0 10L10 0" stroke="rgba(201,216,238,.35)" stroke-width="1"/></pattern>
+          <marker id="arr" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L8 4L0 8z" fill="#F5A300"/></marker>
+          <marker id="arrc" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L8 4L0 8z" fill="#39C6D2"/></marker>
+        </defs>
+        <rect width="780" height="460" fill="url(#pgrid)"/>
+        <!-- грунт -->
+        <path d="M190 352 H740 V460 H70 V420 H190 Z" fill="url(#psoil)" opacity=".8"/>
+        <path d="M190 352 H740" stroke="#8FA6C4" stroke-width="1.4"/>
+        <!-- фундамент -->
+        <path d="M70 330 H190 V420 H70 Z" fill="rgba(124,147,168,.25)" stroke="#9FB8D9" stroke-width="1.6"/>
+        <path d="M70 355 H190 M70 385 H190 M110 330 V355 M150 355 V385 M110 385 V420" stroke="rgba(159,184,217,.5)" stroke-width="1"/>
+        <!-- стена -->
+        <path d="M90 60 H170 V330 H90 Z" fill="url(#pwall)" stroke="#C9D8EE" stroke-width="1.8"/>
+        <path d="M90 100 H170 M90 140 H170 M90 180 H170 M90 220 H170 M90 260 H170 M90 300 H170 M130 60 V100 M130 140 V180 M130 220 V260 M130 300 V330" stroke="rgba(201,216,238,.4)" stroke-width="1"/>
+        <!-- щебень 170 -->
+        <rect x="190" y="300" width="470" height="52" fill="url(#pstone)"/>
+        <rect x="190" y="300" width="470" height="52" fill="none" stroke="#F5A300" stroke-width="1.3"/>
+        <!-- подбетонка 30 -->
+        <rect x="190" y="288" width="470" height="12" fill="rgba(201,216,238,.22)" stroke="#9FB8D9" stroke-width="1"/>
+        <!-- бетон отмостки -->
+        <path d="M190 246 L660 272 L660 288 L190 288 Z" fill="rgba(46,111,224,.3)" stroke="#5B8DEF" stroke-width="1.8"/>
+        <path d="M200 268 L650 282" stroke="#7FB0FF" stroke-width="1.4" stroke-dasharray="6 4"/>
+        <!-- гидроизоляция -->
+        <path d="M170 120 V296 H252" fill="none" stroke="#39C6D2" stroke-width="4.5" stroke-linecap="round"/>
+        <!-- герметик -->
+        <path d="M170 237 L189 246 L170 255 Z" fill="#F5A300"/>
+        <!-- деформационный шов -->
+        <path d="M560 266 L560 300" stroke="#A98CF0" stroke-width="5"/>
+        <path d="M560 266 L560 252" stroke="#A98CF0" stroke-width="1.4" stroke-dasharray="3 3"/>
+        <!-- уклон -->
+        <path d="M300 224 L545 238" stroke="#F5A300" stroke-width="1.6" marker-end="url(#arr)"/>
+        <text x="380" y="216" fill="#FFC53D" font-size="12" font-family="JetBrains Mono,monospace">уклон 2%</text>
+        <!-- размер ширины -->
+        <path d="M190 200 V212 M660 200 V212 M190 206 H660" stroke="#8FA6C4" stroke-width="1"/>
+        <text x="392" y="199" fill="#C9D8EE" font-size="11.5" font-family="JetBrains Mono,monospace">1000 мм</text>
+        <!-- размер 170 -->
+        <path d="M668 300 H680 M668 352 H680 M674 300 V352" stroke="#F5A300" stroke-width="1"/>
+        <text x="684" y="330" fill="#FFC53D" font-size="11" font-family="JetBrains Mono,monospace">170</text>
+        <!-- размер 300 гидро -->
+        <path d="M205 120 H217 M205 246 H217 M211 120 V246" stroke="#39C6D2" stroke-width="1" marker-start="url(#arrc)" marker-end="url(#arrc)"/>
+        <text x="222" y="150" fill="#39C6D2" font-size="11" font-family="JetBrains Mono,monospace">h=300</text>
+        <!-- подписи -->
+        <g font-size="11.5" font-family="Inter,sans-serif">
+          <path d="M60 46 L120 62" stroke="#8FA6C4" stroke-width="1"/>
+          <text x="24" y="32" fill="#C9D8EE">Существующая стена</text><text x="24" y="45" fill="#8FA6C4" font-size="10">(крупноблочные)</text>
+          <path d="M262 100 L176 140" stroke="#39C6D2" stroke-width="1"/>
+          <text x="266" y="96" fill="#39C6D2">Наплавляемая гидроизоляция ТПП</text><text x="266" y="109" fill="#6FB9C1" font-size="10">29,82 м² · по стене + завод на подушку</text>
+          <path d="M262 176 L186 243" stroke="#F5A300" stroke-width="1"/>
+          <text x="266" y="172" fill="#FFC53D">Герметик тиоколовый, шов 20 мм</text><text x="266" y="185" fill="#C7A24D" font-size="10">99,4 п.м · 150 мл/п.м</text>
+          <path d="M470 250 L505 262" stroke="#5B8DEF" stroke-width="1"/>
+          <text x="404" y="246" fill="#7FB0FF">Бетон В15 W4 · 120/100 мм</text>
+          <path d="M640 280 L688 258" stroke="#7FB0FF" stroke-width="1"/>
+          <text x="690" y="252" fill="#7FB0FF" font-size="10.5">Сетка 3ВрI</text><text x="690" y="264" fill="#7FB0FF" font-size="10.5">50×50</text>
+          <path d="M655 294 L688 288" stroke="#9FB8D9" stroke-width="1"/>
+          <text x="690" y="284" fill="#C9D8EE" font-size="10.5">Подбетонка</text><text x="690" y="296" fill="#8FA6C4" font-size="10.5">30 мм</text>
+          <path d="M655 326 L688 316" stroke="#F5A300" stroke-width="1"/>
+          <text x="690" y="312" fill="#FFC53D" font-size="10.5">Щебень М600</text><text x="690" y="324" fill="#C7A24D" font-size="10.5">фр.10–20 · ку 0,95</text>
+          <text x="690" y="392" fill="#8FA6C4" font-size="10.5">Грунт, гр. 2</text><text x="690" y="404" fill="#8FA6C4" font-size="10.5">планировка</text>
+          <path d="M560 160 L560 250" stroke="#A98CF0" stroke-width="1"/>
+          <text x="500" y="140" fill="#A98CF0">Деформационный шов 25 мм</text><text x="500" y="153" fill="#8B76C4" font-size="10">148 м · АЦЛ 2 мм / оцинк. полоса</text>
+          <path d="M60 440 L105 405" stroke="#8FA6C4" stroke-width="1"/>
+          <text x="24" y="452" fill="#8FA6C4" font-size="10.5">Фундамент сборно-ж/б ленточный</text>
+        </g>
+        <text x="24" y="432" fill="#5C7492" font-size="9.5" font-family="JetBrains Mono,monospace">схема без масштаба · по листу 2 АС</text>
+      </svg>
+    </div>
+  </div>
+  <div class="hero-strip"></div>
+</header>
+
+<main>
+
+<!-- ================= ЭТАПЫ ================= -->
+<section id="etapy">
+  <div class="sec-head reveal"><span class="sec-num">01</span><div><span class="kick">Хронология · Д−10 … Д30</span><h2>Этапы работ: работы · материалы · организация · документы</h2></div></div>
+  <p class="sec-lead reveal">15 этапов в технологической последовательности. Объемы — по дефектной ведомости (по факту) и ЛСР. <b>★ — критический путь</b>: задержка этапа сдвигает сдачу. Работы ведутся <b>захватками 6–10 м</b> (не более двух смежных вскрытых участков у фундамента). Изготовление опалубки (Э5) идет параллельно с демонтажом.</p>
+  <div class="toolbar reveal no-print">
+    <button class="btn" id="expandAll"><svg class="ic"><use href="#i-chev"/></svg>Развернуть все</button>
+    <button class="btn" id="collapseAll"><svg class="ic" style="transform:rotate(180deg)"><use href="#i-chev"/></svg>Свернуть все</button>
+    <span class="sp"></span>
+    <span class="switch"><svg class="ic" style="color:var(--amber)"><use href="#i-star"/></svg>— критический путь</span>
+  </div>
+  <div class="etapy-wrap">
+    <aside class="rail no-print" id="rail" aria-label="Навигация по этапам"></aside>
+    <div id="stageList"></div>
+  </div>
+</section>
+
+<!-- ================= ГРАФИК ================= -->
+<section id="grafik">
+  <div class="sec-head reveal"><span class="sec-num">02</span><div><span class="kick">Диаграмма Ганта · поставки точно в этап</span><h2>График работ и закупок</h2></div></div>
+  <p class="sec-lead reveal">Ромбы ◆ — поставки партий на площадку (П0…П4), контурный ромб ◇ — крайний срок заказа. Наведите на полосу или ромб — состав и детали; клик по полосе открывает карточку этапа. Штриховка — технологическое ожидание (набор прочности).</p>
+  <div class="gantt-card reveal">
+    <div class="gantt-top">
+      <label class="switch"><input type="checkbox" id="tglProc" checked>Показывать закупки</label>
+      <label class="switch"><input type="checkbox" id="tglCrit">Только критический путь</label>
+      <span style="margin-left:auto;font-family:var(--mono);font-size:10px;color:var(--txl2)">масштаб: 1 клетка = 5 дней · Д0 = начало работ</span>
+    </div>
+    <div class="g-legend" id="gLegend"></div>
+    <div class="gantt-scroll dark-scroll"><div class="gantt" id="gantt"></div></div>
+  </div>
+</section>
+
+<!-- ================= РАСЧЕТ ШТУК ================= -->
+<section id="raschet">
+  <div class="sec-head reveal"><span class="sec-num">03</span><div><span class="kick">Калькулятор · м³ → штуки · листы → полосы</span><h2>Пиломатериалы и листовой металл: перевод объема в штуки</h2></div></div>
+  <p class="sec-lead reveal">Смета дает пиломатериалы в м³, а поставщик продает в штуках. Меняйте сечение, длину и формат листа — количество пересчитывается мгновенно, итоги подставляются в график закупок и CSV. Округление — всегда вверх.</p>
+  <div class="formula reveal"><svg class="ic" style="color:var(--amber2)"><use href="#i-ruler"/></svg><span>Формулы:</span><code>Vшт = Т × Ш × Д</code><code>N = ⌈Vсметы ÷ Vшт⌉</code><code>Nлистов = ⌈Lшвов × (1+нахлест) ÷ (полос из листа × Длиста)⌉</code></div>
+  <div class="calc-grid">
+    <div class="calc card reveal" id="calcBoard">
+      <h3><svg class="ic"><use href="#i-tree"/></svg>Доска необрезная 20 мм — щиты опалубки</h3>
+      <div class="src">ФСБЦ-11.1.03.05-0072 · объем по смете <b>1,626 м³</b> · сорт II, естеств. влажности</div>
+      <div class="ctrls">
+        <div class="ctrl"><label>Толщина</label><select id="cbT"><option value="20" selected>20 мм (по ФСБЦ)</option><option value="25">25 мм (замена)</option></select></div>
+        <div class="ctrl"><label>Длина</label><select id="cbL"><option value="3">3 м</option><option value="4">4 м</option><option value="6" selected>6 м</option><option value="6.5">6,5 м</option></select></div>
+        <div class="ctrl" style="grid-column:1/-1"><label>Средняя ширина <output id="cbWo">150 мм</output></label><input type="range" id="cbW" min="100" max="250" step="5" value="150"></div>
+      </div>
+      <div class="calc-res"><div class="calc-big"><span id="cbN">91</span><i>шт</i></div><div class="calc-meta">к закупке <b id="cbV">1,638 м³</b><span class="f" id="cbF"></span></div></div>
+      <div class="calc-note"><svg class="ic"><use href="#i-warn"/></svg><span>Необрезная доска продается по кубатуре с усредненной шириной — фиксируйте ширину в спецификации поставщику. Щиты ≤1 м², объем изготовления 30 м² (ГЭСН06-03-014-01).</span></div>
+    </div>
+    <div class="calc card reveal" id="calcBar">
+      <h3><svg class="ic"><use href="#i-tree"/></svg>Бруски обрезные сухие — каркас и ребра щитов</h3>
+      <div class="src">ФСБЦ-11.1.03.01-0101 · объем по смете <b>0,132 м³</b> · ель/сосна, сорт II</div>
+      <div class="ctrls">
+        <div class="ctrl"><label>Сечение</label><select id="brS"><option value="40x40">40×40 мм</option><option value="50x50" selected>50×50 мм</option><option value="60x60">60×60 мм</option><option value="40x60">40×60 мм</option></select></div>
+        <div class="ctrl"><label>Длина</label><select id="brL"><option value="3">3 м</option><option value="4">4 м</option><option value="6" selected>6 м</option></select></div>
+      </div>
+      <div class="calc-res"><div class="calc-big"><span id="brN">9</span><i>шт</i></div><div class="calc-meta">к закупке <b id="brV">0,135 м³</b><span class="f" id="brF"></span></div></div>
+      <div class="calc-note"><svg class="ic"><use href="#i-warn"/></svg><span>Идут на ребра жесткости щитов, колья-стойки и раскосы. Сухие (влажность ≤22%) — чтобы щиты не «повело» перед бетонированием.</span></div>
+    </div>
+    <div class="calc card reveal" id="calcJoint">
+      <h3><svg class="ic"><use href="#i-joint"/></svg>Доска обрезная 25 мм — деформационные швы</h3>
+      <div class="src">ГЭСН06-03-007-01 (11.1.03.06-0071) · объем по норме <b>1,2876 м³</b> · сорт III</div>
+      <div class="ctrls">
+        <div class="ctrl"><label>Сечение</label><select id="jbS"><option value="100x25" selected>100×25 мм (проект)</option><option value="150x25">150×25 мм</option><option value="200x25">200×25 мм</option></select></div>
+        <div class="ctrl"><label>Длина</label><select id="jbL"><option value="3">3 м</option><option value="4">4 м</option><option value="6" selected>6 м</option></select></div>
+      </div>
+      <div class="calc-res"><div class="calc-big"><span id="jbN">86</span><i>шт</i></div><div class="calc-meta">к закупке <b id="jbV">1,290 м³</b><span class="f" id="jbF"></span></div></div>
+      <div class="calc-note"><svg class="ic"><use href="#i-warn"/></svg><span>Несущий расход по проекту — <b>148 п.м ≈ <span id="jbProj">25</span> шт</b> (несъемные разделители швов). Остальной объем нормы — оборачиваемая опалубка шва, клинья и крепления. Закупка по сметному объему.</span></div>
+    </div>
+    <div class="calc card reveal" id="calcSheet">
+      <h3><svg class="ic"><use href="#i-sheet"/></svg>Листовой материал — полосы деформационных швов</h3>
+      <div class="src">Проект: <b>АЦЛ плоский 2 мм</b> (ρ=1800) · вариант замены: <b>оцинкованная сталь</b> — согласовать с ПТО/СК</div>
+      <div class="ctrls">
+        <div class="ctrl"><label>Материал листа</label><select id="shM"><option value="steel05" selected>Оцинк. сталь 0,5 мм</option><option value="steel08">Оцинк. сталь 0,8 мм</option><option value="steel10">Оцинк. сталь 1,0 мм</option><option value="acl2">АЦЛ 2 мм (по проекту)</option></select></div>
+        <div class="ctrl"><label>Формат листа</label><select id="shF"><option value="1000x2000" selected>1000×2000 мм</option><option value="1250x2500">1250×2500 мм</option><option value="1500x3000">1500×3000 мм</option></select></div>
+        <div class="ctrl"><label>Высота полосы <output id="shHo">120 мм</output></label><input type="range" id="shH" min="80" max="200" step="10" value="120"></div>
+        <div class="ctrl"><label>Нахлест / подрезка <output id="shOo">5%</output></label><input type="range" id="shO" min="0" max="15" step="1" value="5"></div>
+        <div class="ctrl" style="grid-column:1/-1"><label>Длина швов, п.м</label><input type="number" id="shL" value="148" min="1" max="500" step="1"></div>
+      </div>
+      <div class="calc-res"><div class="calc-big"><span id="shN">10</span><i>листов</i></div><div class="calc-meta"><b id="shMeta"></b><span class="f" id="shF2"></span></div></div>
+      <div class="calc-note" id="shNote"><svg class="ic"><use href="#i-warn"/></svg><span id="shNoteT"></span></div>
+    </div>
+    <div class="calc-sum reveal">
+      <span class="t">Итог к закупке</span>
+      <span class="sum-chip">Пиломатериалы: <b id="sumWoodV">3,06 м³</b> / <b id="sumWoodN">186 шт</b></span>
+      <span class="sum-chip">Лист: <b id="sumSheet">10 л · 78,5 кг</b></span>
+      <span class="sum-chip">Полос из листа: <b id="sumStrips">80 шт</b></span>
+      <span class="sp" style="flex:1"></span>
+      <button class="btn no-print" id="calcReset"><svg class="ic"><use href="#i-reset"/></svg>Сбросить к сметным</button>
+    </div>
+  </div>
+</section>
+
+<!-- ================= МАТРИЦА ================= -->
+<section id="matrica">
+  <div class="sec-head reveal"><span class="sec-num">04</span><div><span class="kick">Материал × этап · востребованность</span><h2>Матрица потребности материалов по этапам</h2></div></div>
+  <p class="sec-lead reveal">Каждая строка — материал с объемом закупки и стоимостью по ЛСР; каждая колонка — этап. Клик по ячейке открывает этап, клик по названию материала в карточке этапа подсвечивает строку здесь. Позиции «вне ЛСР» требуют согласования (см. раздел 07).</p>
+  <div class="budget card reveal">
+    <h3><svg class="ic" style="color:var(--orange)"><use href="#i-ruble"/></svg>Структура сметной стоимости материалов <b id="matTotal"></b></h3>
+    <div class="b-bar" id="budgetBar"></div>
+    <div class="b-legend" id="budgetLegend"></div>
+  </div>
+  <div class="toolbar reveal no-print">
+    <div class="mat-search"><svg class="ic"><use href="#i-search"/></svg><input id="matSearch" type="text" placeholder="Поиск материала…" aria-label="Поиск материала"></div>
+    <select id="matSort" aria-label="Сортировка"><option value="cost">Сортировка: по стоимости ↓</option><option value="first">по первому этапу ↑</option><option value="name">по названию А→Я</option></select>
+    <span class="sp"></span>
+    <span style="font-family:var(--mono);font-size:11px;color:var(--tx2)" id="matCount"></span>
+  </div>
+  <div class="matrix-scroll reveal"><table class="mx" id="mxTable"></table></div>
+  <div class="mx-legend reveal">
+    <span><span class="cq l3">33 т</span>&nbsp; основной расход этапа</span>
+    <span><span class="cq l2">25 шт</span>&nbsp; частичный расход</span>
+    <span><span class="cq l1">резерв</span>&nbsp; подготовка / оборот / резерв</span>
+    <span style="margin-left:auto">Пик потребности: <b style="color:var(--orange)">Э5 и Э8 — по 6 позиций</b></span>
+  </div>
+</section>
+
+<!-- ================= ЗАКУПКИ ================= -->
+<section id="zakupki">
+  <div class="sec-head reveal"><span class="sec-num">05</span><div><span class="kick">Партии П0…П4 · заказ с упреждением</span><h2>График закупок: что, сколько и когда ordering</h2></div></div>
+  <p class="sec-lead reveal">Пять партий по очередности этапов. Срок заказа = дата потребности минус плечо поставки. Бетон — только «точно в срок» (JIT): заказ за 48–72 ч, паспорт качества с каждой машиной, выгрузка не позднее 90 мин от загрузки. Количество пиломатериалов и листа берется из калькулятора раздела 03.</p>
+  <div class="batch-grid reveal" id="batchGrid"></div>
+  <div class="toolbar reveal no-print">
+    <button class="btn solid" id="btnCsv"><svg class="ic"><use href="#i-dl"/></svg>Скачать спецификацию CSV</button>
+    <span style="font-size:11.5px;color:var(--tx2)">CSV с текущими значениями калькулятора · разделитель «;» · кодировка UTF-8 (Excel)</span>
+  </div>
+  <div class="proc-scroll reveal"><table class="proc" id="procTable"></table></div>
+  <div class="jit reveal"><svg class="ic"><use href="#i-mixer"/></svg><span><b>Правило бетона:</b> W8 (4 м³) — на Д10, W4 (10 м³ = 2 миксера 5+5) — на Д13 с интервалом подачи ≤90 мин; доп. 1,5 м³ на бортики — Д18 после согласования объема. При t &lt; +5 °C — противоморозные добавки или перенос (согласовать с СК). Приемка: паспорт ГОСТ 7473, отметка времени загрузки, контроль подвижности П3–П4.</span></div>
+</section>
+
+<!-- ================= ДОКУМЕНТЫ ================= -->
+<section id="dokumenty">
+  <div class="sec-head reveal"><span class="sec-num">06</span><div><span class="kick">Исполнительная документация · чек-лист</span><h2>Документация на всех этапах</h2></div></div>
+  <p class="sec-lead reveal">Рабочий чек-лист ИД: отмечайте готовность — прогресс сохраняется в браузере. АОСР оформляются <b>по каждой захватке</b> до закрытия работ, с приложением схем и паспортов. Подписанты со стороны приема: ФКР, стройконтроль ООО «КСО», УК «РСТ-Сервис».</p>
+  <div class="docs-wrap">
+    <aside class="docs-side card reveal">
+      <div class="ring"><svg width="130" height="130"><circle class="bgc" cx="65" cy="65" r="52"/><circle class="fgc" id="ringFg" cx="65" cy="65" r="52"/></svg><b id="ringPct">0%</b></div>
+      <div class="cnt" id="docsCnt">0 / 0 готово</div>
+      <button class="btn no-print" id="docsPrint"><svg class="ic"><use href="#i-print"/></svg>Печать чек-листа</button>
+      <button class="btn no-print" id="docsReset"><svg class="ic"><use href="#i-reset"/></svg>Сбросить отметки</button>
+    </aside>
+    <div class="docs-groups" id="docsGroups"></div>
+  </div>
+</section>
+
+<!-- ================= РАСХОЖДЕНИЯ ================= -->
+<section id="raschozhdeniya">
+  <div class="sec-head reveal"><span class="sec-num">07</span><div><span class="kick">Контроль точности · до запуска закупок</span><h2>Расхождения проекта и сметы — закрыть до заказа</h2></div></div>
+  <p class="sec-lead reveal">Сопоставление ПД-027/1-26 АС, дефектной ведомости (по факту) и ЛСР. Каждое расхождение влияет на закупку или объем — решения зафиксировать письмом/актом до соответствующего этапа.</p>
+  <div class="disc-head reveal"><span></span><span>Предмет</span><span class="h-proj">Проект (АС)</span><span>Смета / ведомость</span><span>Решение · действие</span></div>
+  <div class="disc-list" id="discList"></div>
+</section>
+
+</main>
+
+<footer>
+  <div class="foot-in">
+    <h3>Стороны приемки (по дефектной ведомости)</h3>
+    <div class="parties">
+      <div class="party"><div class="role">1 · Региональный оператор</div><b>НО «Фонд капитального ремонта»</b><span>Пермский край</span><div class="sig">Ведущий инженер ЦУП КР · /_______________/</div></div>
+      <div class="party"><div class="role">2 · Подрядная организация</div><b>ООО «Проектные решения»</b><span>ИНН 5918221813</span><div class="sig">Директор · /_______________/</div></div>
+      <div class="party"><div class="role">3 · Строительный контроль</div><b>ООО «Кировская строительная организация»</b><span>стройконтроль</span><div class="sig">Инженер СК · /_______________/</div></div>
+      <div class="party"><div class="role">4 · Управление МКД</div><b>ООО «РСТ-Сервис»</b><span>управляющая организация</span><div class="sig">Директор · /_______________/</div></div>
+    </div>
+    <div class="foot-src">
+      <b>Основания:</b> ЛСР «Изменение Фундамент Мира 2» (ГРАНД-Смета 2026.2, ресурсный метод, приказы Минстроя № 421/пр / 557/пр, цены II кв. 2026, оплата труда — приказ № 35-01-12-49 от 06.03.2026) · дефектная ведомость по факту (24 позиции) · рабочая документация ПД-027/1-26 АС, листы 1–3 · захоронение — МУП «Полигон ТБО» г. Чусовой, приказ № 343-0 от 05.12.2025, тариф 1 291,50 ₽/т (НДС 5%).<br>
+      <b>Допущения:</b> Д0 — дата начала по уведомлению; календарь условный, привязывается к фактическому старту (бетонные и наплавляемые работы — при благоприятной температуре). Штуки пиломатериалов и листа — расчетные с округлением вверх; сечения приняты типовыми и уточняются спецификацией поставщика. Вывоз грунта (20,27 м³) сметой не предусмотрен — планировка на участке по месту, согласовать с УК и СК. Документ не заменяет ППР, а является планом-приложением к нему.
+    </div>
+  </div>
+</footer>
+
+<div id="gtip" role="tooltip"></div>
+<div id="toast"><svg class="ic"><use href="#i-check"/></svg><span id="toastMsg"></span><button id="toastAct" style="display:none">Отменить</button></div>
+<noscript><div style="padding:100px 20px;text-align:center;font-weight:700">Для интерактивного плана включите JavaScript.</div></noscript>
+
+<script>
+'use strict';
+/* ================= ДАННЫЕ ================= */
+const PH = {
+  org:{c:'#5B7089',n:'Организация'}, mob:{c:'#0E9F8A',n:'Мобилизация'}, dem:{c:'#F4581C',n:'Демонтаж'},
+  base:{c:'#E8A013',n:'Основание'}, hydro:{c:'#12939F',n:'Гидроизоляция'}, form:{c:'#A5673F',n:'Опалубка'},
+  conc:{c:'#2E6FE0',n:'Бетон / армир.'}, joint:{c:'#7B5CD6',n:'Швы'}, cure:{c:'#7C93A8',n:'Уход'},
+  seal:{c:'#C2418F',n:'Герметизация'}, hand:{c:'#3E9B4F',n:'Сдача / уборка'}
+};
+const STAGES = [
+{n:0,ph:'org',t:'Подготовка и организация',d:[-10,0],crit:false,
+ works:[{x:'Осмотр и обмеры по месту: отмостка 99,4 м², периметр ~91,4 м, ширина 1,0–1,2 м'},{x:'Фотофиксация дефектов, трещин, примыканий'},{x:'Уточнение фактической конструкции старого покрытия (асфальт/бетон — расхождение №1)'},{x:'Разбивка границ отмостки и схемы захваток'}],
+ mats:[],
+ org:['Приказ о назначении ответственных: производитель работ, ОТ, ПБ, электробезопасность','Согласование ППР и техкарт со стройконтролем ООО «КСО»','Схема захваток 6–10 м, не более 2 смежных вскрытых участков у фундамента','Уведомление ФКР и СК о начале работ; УК «РСТ-Сервис» — объявления жильцам, доступ к выгребам','Договор с МУП «Полигон ТБО» (1 291,5 ₽/т, НДС 5%), талоны','Аренда: компрессор 5 м³/мин + 2 отбойных молотка, циркулярная пила; заказ СИЗ на звено 4 чел.'],
+ docs:[{tag:'in',x:'Договор + ПСД (ПД-027/1-26), дефектная ведомость с 4 подписями, ЛСР 769 170,88 ₽'},{tag:'akt',x:'Приказы об ответственных; акт-допуск подрядчику'},{tag:'in',x:'ППР + технологические карты, согласованные СК'},{tag:'nar',x:'Бланки нарядов-допусков: земляные у фундамента, огневые'},{tag:'jur',x:'Заведены журналы: общий КС-6, входного контроля, инструктажей, бетонных, огневых'},{tag:'akt',x:'Уведомления ФКР/СК/УК; договор полигона; акт разбивки; фото «до»'}],
+ note:'Материалов на этапе нет — организационные затраты (СИЗ, печать, знаки) в составе накладных расходов.'},
+{n:1,ph:'mob',t:'Мобилизация, ограждение, входной контроль',d:[1,2],crit:false,
+ works:[{x:'Установка бытовки/контейнера, инвентарного ограждения зоны (~110 п.м, ГОСТ Р 58967-2020)'},{x:'Знаки безопасности, пешеходный обход, временное освещение'},{x:'Пожарный щит + 2 огнетушителя ОП-5'},{x:'Разгрузка и складирование партии П1, входной контроль'}],
+ mats:[{id:'meshki',q:'750 шт'},{id:'doskaOp',q:'91 шт'},{id:'brus',q:'9 шт'},{id:'gvozdi',q:'20 кг'},{id:'shurupy',q:'600 шт'},{id:'mastika',q:'35 кг'}],
+ org:['Доски на подкладках под навесом, мешки в сухом месте','Проверка СИЗ, вводный и первичный инструктаж звена','Сверка паспортов/сертификатов с ФСБЦ-позициями сметы'],
+ docs:[{tag:'akt',x:'Акты входного контроля партии П1'},{tag:'pas',x:'Паспорта: пиломатериал ГОСТ 8486/24454, мешки, метизы'},{tag:'jur',x:'Журнал входного контроля; журнал инструктажей'},{tag:'jur',x:'Запись в КС-6 о готовности площадки'}]},
+{n:2,ph:'dem',t:'Демонтаж отмостки, грунт, вывоз мусора',d:[3,7],crit:true,
+ works:[{c:'ГЭСНр57-01-002-04',x:'Разборка цементного покрытия толщиной 150 мм',v:'99,4 м²'},{c:'ГЭСН01-02-057-02',x:'Разработка грунта вручную, гр. 2 (корыто ~0,2 м)',v:'20,27 м³'},{c:'ГЭСНр69-01-015-01',x:'Затаривание строительного мусора в мешки',v:'35,7 т'},{c:'47-1',x:'Погрузка мусора вручную в самосвал',v:'35,7 т'},{c:'02-15-1-01-0020',x:'Перевозка на полигон, 20 км (3 рейса 12–15 т)',v:'35,7 т'}],
+ mats:[{id:'meshki',q:'714 шт'},{id:'voda',q:'пылеподавл.'}],
+ org:['Захватки 6–10 м; вскрытие у фундамента — по наряду-допуску','Грунт временно в сторону для планировки участка (вывоз грунта сметой не заложен — согласовать)','Смачивание от пыли; шумные работы 9:00–19:00 (дом жилой)','Самосвал по заявке за 1 день; взвешивание на полигоне, талон — водителю'],
+ docs:[{tag:'nar',x:'Наряд-допуск на земляные работы у фундамента'},{tag:'akt',x:'Акт демонтажа/вскрытия с фотофиксацией'},{tag:'akt',x:'Талоны полигона + реестр взвешиваний (35,7 т)'},{tag:'akt',x:'Исполнительная схема корыта'},{tag:'jur',x:'Записи в общий журнал КС-6'}],
+ note:'Масса боя по норме 33 т/100 м² = 32,8 т + 2,9 т по расчету ведомости = 35,7 т. Проектные 65 т включают грунт — см. расхождение №2.',warn:true},
+{n:3,ph:'base',t:'Планировка основания и щебеночная подушка',d:[6,9],crit:true,
+ works:[{c:'ГЭСН01-01-111-02',x:'Планировка вручную дна и откосов выемки, гр. 2',v:'100 м²'},{c:'ГЭСН08-01-002-02',x:'Щебеночное основание под фундаменты: ширина 1,2 м, h=170 мм, послойно, ку=0,95',v:'20,27 м³'}],
+ mats:[{id:'scheben',q:'33 т'},{id:'voda',q:'3,0 м³'}],
+ org:['Приемка корыта стройконтролем ДО отсыпки','Отсыпка двумя слоями (по узлу: 120 + 50 мм), трамбовки пневмо/ручные','Уплотнение с увлажнением; контроль ку по требованию СК (плотномер)','Щебень с паспортом: М600, фр. 10–20, ГОСТ 8267-93'],
+ docs:[{tag:'aosr',x:'АОСР «основание (корыто)»'},{tag:'aosr',x:'АОСР «щебеночная подушка» + исполнительная схема'},{tag:'pas',x:'Паспорт щебня + акт входного контроля (П2)'},{tag:'akt',x:'Протокол уплотнения (если требует СК)'},{tag:'jur',x:'Записи КС-6'}]},
+{n:4,ph:'hydro',t:'Наплавляемая гидроизоляция стены',d:[8,10],crit:true,
+ works:[{c:'ГЭСН08-01-008-04',x:'Боковая изоляция методом наплавления: по стене h=300 мм + завод на подушку, нахлест 100 мм',v:'29,82 м²'}],
+ mats:[{id:'tpp',q:'4 рул'},{id:'propan',q:'1 баллон'}],
+ org:['Наряд-допуск на огневые работы, 2 огнетушителя у места работ','Очистка стены от пыли/наплывов, просушка; праймер — по технологии материала (в ЛСР не заложен, согласовать)','ТПП с гибкостью 0 °C: при холоде рулоны отогреть; не перегревать примыкания'],
+ docs:[{tag:'nar',x:'Наряд-допуск огневые + журнал огневых работ'},{tag:'aosr',x:'АОСР «боковая гидроизоляция» + фото'},{tag:'pas',x:'Паспорт/сертификат рулонного материала ТПП'},{tag:'jur',x:'Записи КС-6'}]},
+{n:5,ph:'form',t:'Опалубка: изготовление щитов и установка',d:[3,12],crit:false,
+ works:[{c:'ГЭСН06-03-014-01',x:'Изготовление деревянных щитов разборно-переставной опалубки (≤1 м²), борт 100–120 мм',v:'30 м²'},{x:'Изготовление — параллельно с Э2–Э3 (Д3–6); монтаж и перестановка по захваткам — Д9–12'}],
+ mats:[{id:'doskaOp',q:'91 шт'},{id:'brus',q:'9 шт'},{id:'gvozdi',q:'18 кг'},{id:'shurupy',q:'~600 шт'},{id:'mastika',q:'32,17 кг'},{id:'elektro',q:'13,4 кВт·ч'}],
+ org:['Площадка сборки у бытовки, раскрой циркуляркой','Антисептирование досок битумной мастикой (поз. 6 проекта)','Смазка щитов эмульсолом перед установкой','Выставление борта по уклону 2% (уровень/шаблон), колья через 0,8–1 м'],
+ docs:[{tag:'pas',x:'Акты входного контроля пиломатериалов (в Э1)'},{tag:'akt',x:'Исполнительная схема опалубки (геометрия, уклон)'},{tag:'jur',x:'Журнал бетонных работ: приемка опалубки'},{tag:'akt',x:'Акт готовности к бетонированию (совместно с армированием)'}],
+ note:'Изготовление стартует на Д3 параллельно демонтажу — поэтому пиломатериалы в партии П1 с поставкой на Д1–2.'},
+{n:6,ph:'conc',t:'Подбетонка 30 мм',d:[10,11],crit:true,
+ works:[{c:'ГЭСН06-01-001-01',x:'Устройство бетонной подготовки по щебню, маяки 30 мм',v:'3,57 м³'}],
+ mats:[{id:'betonW8',q:'4 м³'},{id:'plenka',q:'9 м²'},{id:'voda',q:'0,06 м³'}],
+ org:['Заказ миксера за 48–72 ч (поставка Д10); паспорт БСТ с машиной','Выгрузка ≤90 мин от загрузки; уплотнение поверхностным вибратором','Назначение объема уточнить до заказа: проект — раствор М100; ЛСР — В15 W8 «бортики» (расхождение №3)'],
+ docs:[{tag:'pas',x:'Паспорт качества БСТ (ГОСТ 7473), накладная миксера'},{tag:'aosr',x:'АОСР «подбетонка»'},{tag:'jur',x:'Открытие журнала бетонных работ'},{tag:'jur',x:'Записи КС-6'}],
+ note:'До Д7 письменно уточнить у ПТО/СК класс и назначение бетона 3,64 м³ W8 — от этого зависит заказ.',warn:true},
+{n:7,ph:'conc',t:'Армирование сеткой',d:[11,12],crit:true,
+ works:[{c:'ГЭСН11-01-060-01',x:'Армирование стяжек сварными сетками 3ВрI 50×50, нахлест 1 ячейка',v:'99,4 м²'},{x:'Установка фиксаторов защитного слоя: 5 шт/м², слой 20–25 мм'}],
+ mats:[{id:'setka',q:'52 карты'},{id:'fiks',q:'500 шт'}],
+ org:['Раскладка карт 1×2 м по картам бетонирования, вязка стыков проволокой','Фиксаторы: по ФСБЦ «конус 22» — применить «стульчик/звездочка» 20–25 мм, уведомить СК (расхождение №7)','Приемка армирования СК до бетонирования'],
+ docs:[{tag:'aosr',x:'АОСР «армирование» + схема раскладки'},{tag:'pas',x:'Сертификат сетки ГОСТ 23279-2012'},{tag:'akt',x:'Акт готовности к бетонированию'},{tag:'jur',x:'Журнал бетонных работ'}]},
+{n:8,ph:'conc',t:'Бетонирование отмостки + железнение',d:[13,15],crit:true,
+ works:[{c:'ГЭСН06-01-001-01',x:'Бетонная подготовка (отмостка): В15 W4, 100–120 мм, уклон 2% от дома, картами между швами',v:'9,8 м³'},{c:'ГЭСН11-01-015-08',x:'Железнение цементных покрытий — через 1–2 ч после укладки захватки, до схватывания',v:'99,4 м²'},{x:'Установка разделителей швов (доска 25×100 / лист-полосы) при укладке'}],
+ mats:[{id:'betonW4',q:'10 м³'},{id:'cement',q:'2×50 кг'},{id:'voda',q:'0,17 м³'},{id:'plenka',q:'24,5 м²'},{id:'doskaSh',q:'25 шт в дело'},{id:'list',q:'полосы'}],
+ org:['2 миксера 5+5 м³ (Д13), интервал подачи ≤90 мин; бетонирование захватками ~2 м между швами','t воздуха ≥+5 °C, иначе ПМД/прогрев — согласовать с СК','Вибратор поверхностный, правило по маякам; железнение: цемент + вода, мастерок (по проекту)','Сразу после железнения — укрытие пленкой; не нагружать 7 суток'],
+ docs:[{tag:'pas',x:'Паспорта БСТ на каждую машину'},{tag:'jur',x:'Журнал бетонных работ: укладка, температура, уход'},{tag:'aosr',x:'АОСР «бетонные работы»'},{tag:'akt',x:'Контрольные кубы 7/28 сут (по требованию СК — рекомендация)'},{tag:'jur',x:'Записи КС-6'}]},
+{n:9,ph:'joint',t:'Деформационные швы: устройство и заполнение',d:[14,18],crit:false,
+ works:[{c:'ГЭСН06-03-007-01',x:'Деформационный осадочный шов: толщина 25 мм, глубина 200 мм, заполнение битумом',v:'148 м'},{x:'Полосы-разделители: АЦЛ 2 мм (проект) или оцинкованная сталь (замена — согласовать)'},{x:'Приготовление битумно-асбестовой смеси в котле (электрический 1000 л по ЭМ)'}],
+ mats:[{id:'doskaSh',q:'61 шт'},{id:'bitum',q:'459 кг'},{id:'hrizot',q:'148 кг'},{id:'minpor',q:'148 кг'},{id:'list',q:'10 л / 5 АЦЛ'}],
+ org:['Продольный шов у стены + поперечные через ~2 м; заполнение после набора прочности и просушки шва','Котел — на площадке с песком и огнетушителем; наряд-допуск на горячие работы','СИЗ: термостойкие перчатки, очки; хризотил — не пылить, увлажнять'],
+ docs:[{tag:'nar',x:'Наряд-допуск огневые/горячие + журнал'},{tag:'aosr',x:'АОСР «деформационные швы» + схема швов'},{tag:'pas',x:'Паспорта: битум БНИ, хризотил, минпорошок, лист'},{tag:'jur',x:'Записи КС-6'}]},
+{n:10,ph:'cure',t:'Уход за бетоном и распалубка',d:[13,21],crit:true,wait:true,
+ works:[{x:'Укрытие пленкой, увлажнение первые 7 суток'},{x:'Распалубка бортов при прочности ≥50% (~2–4 сут, по журналу)'},{x:'Защита свежей отмостки от пешеходов, временные мостики у входов'}],
+ mats:[{id:'plenka',q:'уход'},{id:'voda',q:'увлажн.'}],
+ org:['Ежедневный контроль температуры и влажности — в журнал','Полная проектная прочность — 28 суток; пешеходная нагрузка — не ранее 7 суток','Знаки «бетон набирает прочность», лента'],
+ docs:[{tag:'jur',x:'Журнал бетонных работ: уход, распалубка'},{tag:'akt',x:'Протокол прочности контрольных образцов (если отбирались)'},{tag:'jur',x:'Записи КС-6'}]},
+{n:11,ph:'form',t:'Бортики выгребных ям 200×200',d:[18,19],crit:false,
+ works:[{x:'Бетонирование бортиков выгребных ям 200×200 мм (поз. 5 проекта)',v:'1,2 м³'},{x:'Мини-опалубка из оборотных щитов Э5'}],
+ mats:[{id:'betonW8',q:'+1,5 м³*'},{id:'plenka',q:'остаток'},{id:'doskaOp',q:'оборот щитов'}],
+ org:['Согласовать с УК доступ к выгребам, не перекрывать люки; уклон от люка','Объем 1,2 м³ в ЛСР отдельной позицией не выделен — доп. заказ ~1,5 м³ после согласования (расхождение №4)'],
+ docs:[{tag:'akt',x:'Согласование доп. объема (письмо/акт)'},{tag:'pas',x:'Паспорт БСТ'},{tag:'aosr',x:'АОСР «бортики выгребных ям»'},{tag:'jur',x:'Записи КС-6'}],
+ note:'* Доп. бетон W8 — только после письменного согласования; заказ JIT на Д18.',warn:true},
+{n:12,ph:'seal',t:'Герметизация примыкания стена–отмостка',d:[21,24],crit:true,
+ works:[{c:'ГЭСН46-08-022-01',x:'Гидроизоляция горизонтального шва герметиком (без прокладочного шнура), ширина шва 20 мм',v:'99,4 м'},{x:'Очистка и обеспыливание шва щеткой УШМ, просушка; заполнение тиоколом 2К, разглаживание'}],
+ mats:[{id:'germetik',q:'2×10 кг'},{id:'schetka',q:'2 шт'},{id:'elektro',q:'4,8 кВт·ч'}],
+ org:['Только по сухому основанию, t ≥+5 °C; расход по проекту 150 мл/п.м','Двухкомпонентный тиокол: смешивание по инструкции, жизнеспособность ~2 ч — замешивать порциями','Шов непрерывный, без разрывов у деформационных стыков'],
+ docs:[{tag:'aosr',x:'АОСР «герметизация примыкания» + фото'},{tag:'pas',x:'Паспорт/ТУ герметика (ТУ 5775-062-72746455-2012)'},{tag:'jur',x:'Записи КС-6'}]},
+{n:13,ph:'hand',t:'Уборка территории, вывоз остатков, демобилизация',d:[24,25],crit:false,
+ works:[{x:'Уборка территории, остаточный мусор в мешки (~36 шт резерва), догрузка и вывоз'},{x:'Демонтаж ограждения и бытовки, возврат аренды'},{x:'Восстановление проходов и газонов'}],
+ mats:[{id:'meshki',q:'резерв ~36'}],
+ org:['Финальный обход с УК «РСТ-Сервис»','Возврат аренды: компрессор, ограждение, бытовка','Сводка талонов полигона за весь цикл (35,7 т)'],
+ docs:[{tag:'akt',x:'Акт уборки территории'},{tag:'akt',x:'Сводный реестр талонов полигона'},{tag:'akt',x:'Акт демобилизации; фото «после»'}]},
+{n:14,ph:'hand',t:'Исполнительная документация и сдача комиссии',d:[25,30],crit:true,
+ works:[{x:'Комплектование ИД, исполнительная съемка геометрии и уклонов'},{x:'Предъявление работ стройконтролю → комиссия ФКР + УК + подрядчик'},{x:'Устранение замечаний, подписание приемки'}],
+ mats:[],
+ org:['Предварительная приемка с СК за 2–3 дня до комиссии','Комиссия с участием 4 сторон (см. подписанты внизу)','Передача гарантийных обязательств по договору ФКР'],
+ docs:[{tag:'akt',x:'Реестр ИД: АОСР ×7, схемы, паспорта, журналы, талоны, фото'},{tag:'ks',x:'КС-2, КС-3; счет / счет-фактура (НДС 5%)'},{tag:'akt',x:'Акт приемки выполненных работ (4 подписи)'},{tag:'akt',x:'Гарантийный паспорт по договору'},{tag:'jur',x:'Запись о завершении в КС-6'}]}
+];
+
+const MATS = [
+{id:'betonW4',name:'Бетон БСТ В15 F200 W4 (отмостка)',unit:'м³',buy:'10 м³ (9,996)',cost:54729.60,crit:true,use:{8:['10 м³',3]}},
+{id:'scheben',name:'Щебень М600 фр. 10–20 (ГОСТ 8267-93)',unit:'т/м³',buy:'33 т (23,31 м³)',cost:36806.58,crit:true,use:{3:['33 т',3]}},
+{id:'bitum',name:'Битум БНИ-IV/V (заполнение швов)',unit:'кг',buy:'460 кг',cost:10385.27,use:{9:['459 кг',3]}},
+{id:'hrizot',name:'Хризотил 6К (асбест, наполнитель шва)',unit:'кг',buy:'3×50 кг',cost:3802.14,use:{9:['148 кг',3]}},
+{id:'minpor',name:'Порошок минеральный неактивированный',unit:'кг',buy:'3×50 кг',cost:196.42,use:{9:['148 кг',3]}},
+{id:'doskaSh',name:'Доска обрезная 25×100×6000, сорт III (швы)',unit:'шт/м³',buy:'86 шт (1,2876 м³)',cost:13508.52,use:{8:['25 шт',2],9:['61 шт',3]}},
+{id:'meshki',name:'Мешки полипропиленовые 550×1050 (до 50 кг)',unit:'шт',buy:'750 шт',cost:21933.79,crit:true,use:{1:['приемка',1],2:['714 шт',3],13:['резерв',1]}},
+{id:'betonW8',name:'Бетон БСТ В15 F200 W8 (подбетонка/бортики)',unit:'м³',buy:'4 м³ (+1,5 доп.)',cost:20350.73,crit:true,use:{6:['4 м³',3],11:['+1,5*',2]}},
+{id:'doskaOp',name:'Доска необрезная 20×150×6000, сорт II (щиты)',unit:'шт/м³',buy:'91 шт (1,626 м³)',cost:19532.24,use:{1:['приемка',1],5:['91 шт',3],11:['оборот',1]}},
+{id:'setka',name:'Сетка сварная 3ВрI 50×50 (ГОСТ 23279-2012)',unit:'м²/карт',buy:'52 карты (100 м²)',cost:15952.00,crit:true,use:{7:['52 карт',3]}},
+{id:'germetik',name:'Герметик тиоколовый 2К (У-30М/УТ-31М)',unit:'кг',buy:'2×10 кг (19,4)',cost:6841.04,crit:true,use:{12:['19,4 кг',3]}},
+{id:'tpp',name:'Рулонный ТПП наплавляемый, стеклоткань',unit:'рул/м²',buy:'4 рул (34,29 м²)',cost:5211.85,crit:true,use:{4:['4 рул',3]}},
+{id:'brus',name:'Бруски обрезные сухие 50×50×6000, сорт II',unit:'шт/м³',buy:'9 шт (0,132 м³)',cost:2259.73,use:{1:['приемка',1],5:['9 шт',3]}},
+{id:'gvozdi',name:'Гвозди строительные',unit:'кг',buy:'4×5 кг',cost:1531.05,use:{5:['18 кг',3]}},
+{id:'shurupy',name:'Шурупы самонарезающие 6×90',unit:'шт/кг',buy:'600 шт (6,87 кг)',cost:881.90,use:{5:['~600',3]}},
+{id:'fiks',name:'Фиксаторы защитного слоя 20–25 мм («стульчик»)',unit:'шт',buy:'500 шт',cost:455.50,use:{7:['500 шт',3]}},
+{id:'cement',name:'Портландцемент ЦЕМ 0 32,5Н (железнение)',unit:'кг',buy:'2×50 кг',cost:463.84,use:{8:['60 кг',3]}},
+{id:'propan',name:'Пропан-бутан (баллон 50 л, ~20 кг)',unit:'бал',buy:'1 баллон',cost:954.98,use:{4:['15 кг',3]}},
+{id:'plenka',name:'Пленка полиэтиленовая 0,15 мм',unit:'м²',buy:'40 м²',cost:471.63,use:{6:['9 м²',2],8:['24,5 м²',3],10:['уход',1],11:['остаток',1]}},
+{id:'voda',name:'Вода техническая',unit:'м³',buy:'3,5 м³',cost:83.12,use:{2:['пыль',1],3:['3,0 м³',3],6:['0,06',1],8:['0,17',2],10:['увлажн.',1]}},
+{id:'elektro',name:'Электроэнергия (подключение площадки)',unit:'кВт·ч',buy:'18,2 кВт·ч',cost:130.35,use:{5:['13,4',3],12:['4,8',2]}},
+{id:'mastika',name:'Мастика битумная (обработка досок, проект поз.6)',unit:'кг',buy:'35 кг',cost:null,off:true,use:{5:['32,17 кг',3]}},
+{id:'list',name:'Лист швов: оцинк. 0,5 мм / АЦЛ 2 мм (проект)',unit:'лист',buy:'10 л / 5 АЦЛ',cost:null,off:true,use:{8:['полосы',2],9:['монтаж',3]}},
+{id:'schetka',name:'Щетка дисковая для УШМ (зачистка шва)',unit:'шт',buy:'2 шт',cost:null,off:true,use:{12:['2 шт',2]}}
+];
+const MATMAP = Object.fromEntries(MATS.map(m=>[m.id,m]));
+
+const BATCHES = [
+{id:'П0',name:'Оргпакет и аренда',order:'Д−10…Д−5',deliver:'Д1',lead:'договоры 5–10 дн',stages:'Э0–Э2',mark:-7,markLabel:'П0 заказ',orderMark:true,
+ items:[{n:'СИЗ на звено (каски, жилеты, перчатки, очки)',q:'1 компл',doc:'накладная, сертификаты'},
+ {n:'Ограждение инвентарное + знаки, лента',q:'~110 п.м',doc:'арендный акт, ГОСТ Р 58967-2020'},
+ {n:'Бытовка / контейнер',q:'1 шт (аренда)',doc:'арендный акт'},
+ {n:'Пожарный щит + огнетушители ОП-5',q:'2 шт',doc:'паспорта, журнал ПБ'},
+ {n:'Компрессор 5 м³/мин + 2 отбойных молотка',q:'аренда к Д3',doc:'акт, паспорт'},
+ {n:'Циркулярная пила',q:'1 (аренда)',doc:'акт'},
+ {n:'Полигон ТБО: договор + талоны',q:'35,7 т',doc:'договор, приказ №343-0'}],
+ foot:'Приемка: <b>акты аренды, сертификаты СИЗ</b>, договор полигона.'},
+{id:'П1',name:'Демонтаж + опалубка',order:'до Д−5',deliver:'Д1–2',lead:'пиломатериал 5–7 дн',stages:'Э1, Э2, Э5',mark:1,markLabel:'П1',
+ items:[{n:'Мешки полипропиленовые 550×1050',q:'750 шт',doc:'паспорт, входной контроль'},
+ {n:'Доска необрезная (щиты)',q:'',dyn:'board',doc:'ГОСТ 24454, сорт II, влажность'},
+ {n:'Бруски обрезные сухие',q:'',dyn:'bar',doc:'ГОСТ 8486, сорт II'},
+ {n:'Гвозди строительные',q:'20 кг',doc:'накладная'},
+ {n:'Шурупы 6×90',q:'600 шт (~7 кг)',doc:'накладная'},
+ {n:'Мастика битумная (обработка досок)',q:'35 кг',doc:'паспорт · вне ЛСР, согласовать'}],
+ foot:'Приемка: <b>акт входного контроля</b> + паспорта; склад под навесом.'},
+{id:'П2',name:'Основание, гидро, армирование, швы',order:'до Д2',deliver:'Д5–6',lead:'щебень 3–5 дн, рулоны 5–10 дн',stages:'Э3, Э4, Э7, Э9',mark:5,markLabel:'П2',
+ items:[{n:'Щебень М600 фр. 10–20',q:'33 т (23,31 м³)',doc:'паспорт ГОСТ 8267-93, талон взвешивания'},
+ {n:'ТПП наплавляемый (рулон 10 м²)',q:'4 рул (34,29 м²)',doc:'паспорт/сертификат, ТУ'},
+ {n:'Пропан-бутан, баллон 50 л',q:'1 бал (~20 кг)',doc:'паспорт баллона; редуктор+горелка'},
+ {n:'Сетка 3ВрI 50×50, карты 1×2 м',q:'52 карты (104 м²)',doc:'сертификат ГОСТ 23279-2012'},
+ {n:'Фиксаторы защитного слоя 20–25 мм',q:'500 шт',doc:'замена «конуса» — уведомить СК'},
+ {n:'Доска обрезная 25 мм (швы)',q:'',dyn:'joint',doc:'ГОСТ 8486, сорт III'},
+ {n:'Лист для полос швов',q:'',dyn:'sheet',doc:'паспорт; замена АЦЛ — согласовать'},
+ {n:'Вода техническая (бочки/подвоз)',q:'3,5 м³',doc:'по месту'}],
+ foot:'Приемка: <b>паспорт щебня с талоном</b>, сертификаты сетки и ТПП.'},
+{id:'П3',name:'Бетонный цикл (JIT) + шовная химия',order:'W8: до Д7 · W4: до Д10',deliver:'Д10 / Д12 / Д13',lead:'бетон 48–72 ч',stages:'Э6, Э8, Э9',mark:10,markLabel:'W8',extraMarks:[{d:12,l:'П3'},{d:13,l:'W4'}],
+ items:[{n:'БСТ В15 F200 W8 (подбетонка)',q:'4 м³ · 1 миксер',d:'Д10',doc:'паспорт ГОСТ 7473 с машиной'},
+ {n:'Пленка п/э 0,15 мм',q:'40 м²',d:'Д12',doc:'накладная'},
+ {n:'Цемент ЦЕМ 0 32,5Н',q:'2×50 кг',d:'Д12',doc:'паспорт, срок годности'},
+ {n:'Битум БНИ-IV/V',q:'460 кг',d:'Д12',doc:'паспорт'},
+ {n:'Хризотил 6К',q:'3×50 кг',d:'Д12',doc:'паспорт, хранение без пыления'},
+ {n:'Порошок минеральный',q:'3×50 кг',d:'Д12',doc:'паспорт'},
+ {n:'БСТ В15 F200 W4 (отмостка)',q:'10 м³ · 2×5 м³',d:'Д13',doc:'паспорт с каждой машиной, время загрузки'}],
+ foot:'JIT: подтверждение за сутки; выгрузка <b>≤90 мин</b>; при t&lt;+5 °C — ПМД по согласованию.'},
+{id:'П4',name:'Финиш: герметизация + бортики',order:'до Д14',deliver:'Д18–20',lead:'герметик 5–7 дн',stages:'Э11, Э12',mark:18,markLabel:'П4',
+ items:[{n:'Герметик тиоколовый 2К (У-30М/УТ-31М)',q:'2×10 кг',doc:'паспорт ТУ 5775-062-72746455-2012'},
+ {n:'Щетка дисковая для УШМ',q:'2 шт',doc:'учтено в НР'},
+ {n:'БСТ В15 W8 доп. (бортики 200×200)',q:'1,5 м³ · JIT Д18',doc:'после согласования объема (расх. №4)'}],
+ foot:'Приемка: паспорт герметика; <b>доп. бетон — только по письменному согласованию</b>.'}
+];
+
+const DOCS = [
+{g:'До начала работ',sub:'Э0 · организационный пакет',icon:'i-people',items:[
+ ['Договор + ПСД комплект (ПД-027/1-26), дефектная ведомость с 4 подписями','Э0'],
+ ['ЛСР утверждена (769 170,88 ₽, II кв. 2026)','Э0'],
+ ['Приказы об ответственных (ПР, ОТ, ПБ)','Э0'],
+ ['ППР + техкарты согласованы со стройконтролем','Э0'],
+ ['Уведомления ФКР и СК о начале работ','Э0'],
+ ['УК: объявления жильцам, доступ к выгребам','Э0'],
+ ['Договор с полигоном ТБО + талоны','Э0'],
+ ['Акт-допуск подрядчику, акт геодезической разбивки','Э0'],
+ ['Журналы заведены: КС-6, входной, инструктажи, бетонные, огневые','Э0'],
+ ['Наряды-допуски: земляные у фундамента, огневые','Э0'],
+ ['Фотофиксация «до», акт осмотра','Э0']]},
+{g:'Входной контроль',sub:'Э1 и с каждой партией П1–П4',icon:'i-box',items:[
+ ['П1: паспорта пиломатериалов, метизы, мешки + акт входного','Э1'],
+ ['П2: паспорт щебня (М600, фр.10–20) + талон взвешивания','Э3'],
+ ['П2: сертификаты сетки ГОСТ 23279 и ТПП','Э4/Э7'],
+ ['П3: паспорта БСТ с каждой машиной (W8, W4)','Э6/Э8'],
+ ['П3: паспорта битум, хризотил, минпорошок, цемент','Э8/Э9'],
+ ['П4: паспорт герметика (ТУ), лист-полосы','Э12'],
+ ['Журнал входного контроля заполнен по всем партиям','Э1–Э12']]},
+{g:'Скрытые работы (АОСР по захваткам)',sub:'до закрытия каждой работы + схемы',icon:'i-shield',items:[
+ ['АОСР: основание (корыто после планировки)','Э3'],
+ ['АОСР: щебеночная подушка (ку=0,95) + схема','Э3'],
+ ['АОСР: боковая наплавляемая гидроизоляция + фото','Э4'],
+ ['Схема опалубки + акт готовности к бетонированию','Э5/Э7'],
+ ['АОСР: армирование (сетка, фиксаторы, защитный слой)','Э7'],
+ ['АОСР: подбетонка','Э6'],
+ ['АОСР: бетонные работы + журнал ухода','Э8/Э10'],
+ ['АОСР: деформационные швы + схема','Э9'],
+ ['АОСР: бортики выгребных ям','Э11'],
+ ['АОСР: герметизация примыкания + фото','Э12'],
+ ['Исполнительные схемы: корыто, подушка, отмостка (уклоны), швы','Э2–Э12']]},
+{g:'Сдача и закрытие',sub:'Э13–Э14 · комиссия 4 сторон',icon:'i-check',items:[
+ ['Реестр ИД, комплект прошит и передан СК','Э14'],
+ ['Талоны полигона: сводный реестр 35,7 т','Э13'],
+ ['Акт уборки территории, фото «после»','Э13'],
+ ['КС-2, КС-3','Э14'],
+ ['Счет / счет-фактура (НДС 5%, УСН)','Э14'],
+ ['Акт приемки выполненных работ (ФКР, ПР, КСО, УК)','Э14'],
+ ['Гарантийные обязательства по договору','Э14'],
+ ['Запись о завершении в общий журнал КС-6','Э14']]}
+];
+
+const DISC = [
+{t:'Старое покрытие отмостки',proj:'«Удалить разрушенное асфальтобетонное покрытие» (лист 2)',sm:'ГЭСНр57-01-002-04 — цементное 150 мм; мусор 33 т/100 м² = бой бетона',act:'При вскрытии Д3 зафиксировать фактическую конструкцию фотоактом; при асфальте — пересчет массы и вывоза.',b:'utoch',bl:'уточнить при вскрытии'},
+{t:'Масса вывоза и грунт',proj:'65 т (вероятно, с грунтом)',sm:'Ведомость факт: 35,7 т (32,8 бой + 2,9 по расчету); вывоз грунта 20,27 м³ не заложен',act:'Грунт — планировка на участке по месту, согласовать с УК/СК. При вывозе грунта +~32 т — доп. смета.',b:'sogl',bl:'согласовать до Э2'},
+{t:'Подбетонка 30 мм',proj:'Раствор М100, 3,57 м³ (поз. 7)',sm:'3,57 м³ проведены как «бортики выгребных ям», бетон В15 W8 (поз. 13–14)',act:'Письменно уточнить у ПТО назначение и класс до заказа Д7. Объем 3,57 = 99,4 м² × 30 мм × 1,2 — совпадает с подбетонкой.',b:'sogl',bl:'согласовать до Д7'},
+{t:'Бортики выгребных ям 200×200',proj:'Бетон В15, 1,2 м³ (поз. 5)',sm:'Отдельной позиции в ЛСР нет',act:'Доп. заказ ~1,5 м³ W8 (партия П4, Д18) после письменного согласования объема.',b:'sogl',bl:'согласовать до Д14'},
+{t:'Мастика битумная 32,17 кг',proj:'Обработка древесины (поз. 6 спец.)',sm:'В ЛСР отдельной строкой нет; битум 459 кг — только заполнение шва',act:'Включить 35 кг в П1 за счет НР либо согласовать доп. расход.',b:'utoch',bl:'уточнить до Д−5'},
+{t:'Тип герметика шва',proj:'УТ-31М / У-30М (тиокол), 150 мл/п.м',sm:'ГЭСН46-08-022-01 — «полиуретановый»; ФСБЦ-замена — тиоколовый 2К, 19,383 кг',act:'Принять тиокол по ФСБЦ (как в смете); паспорт + совместимость с ТПП-примыканием.',b:'prin',bl:'принять по смете'},
+{t:'Фиксаторы защитного слоя',proj:'Сетка в теле бетона, защитный слой',sm:'ФСБЦ-11.3.03.15-1011 — «конус для стяжного болта 22 мм» вместо фиксаторов з/с (Н)',act:'Для сетки применить «стульчик/звездочка» 20–25 мм, 500 шт; замена в пределах цены — уведомить СК.',b:'utoch',bl:'уведомить СК'},
+{t:'Праймер под наплавление',proj:'Не указан',sm:'В ЛСР не заложен',act:'По технологии рулонного материала; при необходимости согласовать ~8–10 л до Д2.',b:'utoch',bl:'уточнить до Д2'},
+{t:'Масса для полигона',proj:'—',sm:'В расчете размещения 35,668675 т; ведомость — 35,7 т (Δ 0,031 т ≈ 38 ₽)',act:'Талоны — по факту взвешивания; расхождение несущественно, зафиксировать в реестре.',b:'prin',bl:'принять по талонам'}
+];
+
+/* ================= УТИЛИТЫ ================= */
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const fmt=(n,d=0)=>new Intl.NumberFormat('ru-RU',{minimumFractionDigits:d,maximumFractionDigits:d}).format(n);
+const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;');
+const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+let toastTimer=null,toastUndo=null;
+function toast(msg,undo){
+  const t=$('#toast');$('#toastMsg').textContent=msg;
+  const b=$('#toastAct');
+  if(undo){b.style.display='';toastUndo=undo;}else{b.style.display='none';toastUndo=null;}
+  t.classList.add('show');clearTimeout(toastTimer);
+  toastTimer=setTimeout(()=>t.classList.remove('show'),undo?6000:3200);
+}
+$('#toastAct').addEventListener('click',()=>{if(toastUndo)toastUndo();$('#toast').classList.remove('show');});
+
+/* ================= ЭТАПЫ ================= */
+const DT={aosr:['dt-aosr','АОСР'],akt:['dt-akt','Акт'],jur:['dt-jur','Журнал'],ks:['dt-ks','КС'],pas:['dt-pas','Паспорт'],nar:['dt-nar','Наряд'],in:['dt-in','ППР/вх.']};
+function stageHTML(s){
+  const ph=PH[s.ph];
+  const days=s.d[0]===s.d[1]?`Д${s.d[0]}`:`Д${s.d[0]} … Д${s.d[1]}`;
+  const works=s.works.map(w=>`<li>${w.c?`<span class="norm">${w.c}</span>`:''}${esc(w.x)}${w.v?` — <span class="vol">${w.v}</span>`:''}</li>`).join('');
+  const mats=s.mats.length?`<div class="mats">${s.mats.map(m=>{const mm=MATMAP[m.id];return `<button class="mat-chip${mm.off?' off':''}" data-mat="${m.id}" title="Показать в матрице">${esc(mm.name.split('(')[0].split(':')[0].trim())} <b>${m.q}</b></button>`}).join('')}</div>`:'<ul><li>Материалы не требуются — этап организационный / трудовой.</li></ul>';
+  const org=s.org.map(o=>`<li>${esc(o)}</li>`).join('');
+  const docs=s.docs.map(d=>{const t=DT[d.tag];return `<li><span class="doc-tag ${t[0]}">${t[1]}</span>${esc(d.x)}</li>`}).join('');
+  return `<article class="stage reveal" id="stage-${s.n}" style="--ph:${ph.c}" data-ph="${s.ph}">
+    <div class="s-head" role="button" tabindex="0" aria-expanded="true" data-toggle="${s.n}">
+      <div class="s-idx">Э${s.n}</div>
+      <div class="s-title"><h3>${esc(s.t)} ${s.crit?'<span class="crit-star"><svg class="ic"><use href="#i-star"/></svg>крит. путь</span>':''}</h3>
+        <div class="sub"><span class="ph-tag">${ph.n}</span><span>${s.mats.length} позиций материалов · ${s.docs.length} документов</span></div></div>
+      <span class="days">${days}</span>
+      <span class="s-chev"><svg class="ic"><use href="#i-chev"/></svg></span>
+    </div>
+    <div class="s-body">
+      <div class="s-col"><h4><svg class="ic"><use href="#i-hammer"/></svg>Работы · объемы</h4><ul>${works}</ul></div>
+      <div class="s-col"><h4><svg class="ic"><use href="#i-box"/></svg>Материалы</h4>${mats}</div>
+      <div class="s-col"><h4><svg class="ic"><use href="#i-people"/></svg>Организация</h4><ul>${org}</ul></div>
+      <div class="s-col"><h4><svg class="ic"><use href="#i-doc"/></svg>Документация</h4><ul>${docs}</ul></div>
+      ${s.note?`<div class="s-note${s.warn?' warn':''}"><svg class="ic"><use href="#i-warn"/></svg><span>${esc(s.note)}</span></div>`:''}
+    </div></article>`;
+}
+$('#stageList').innerHTML=STAGES.map(stageHTML).join('');
+$('#rail').innerHTML=STAGES.map(s=>`<button data-goto="${s.n}" style="--ph:${PH[s.ph].c}" title="${esc(s.t)}"><i></i>Э${s.n}</button>`).join('');
+
+$('#stageList').addEventListener('click',e=>{
+  const chip=e.target.closest('.mat-chip');
+  if(chip){gotoMatrix(chip.dataset.mat);return;}
+  const head=e.target.closest('.s-head');
+  if(head){const st=head.closest('.stage');st.classList.toggle('closed');head.setAttribute('aria-expanded',String(!st.classList.contains('closed')));}
+});
+$('#stageList').addEventListener('keydown',e=>{
+  if((e.key==='Enter'||e.key===' ')&&e.target.classList.contains('s-head')){e.preventDefault();e.target.click();}
+});
+$('#rail').addEventListener('click',e=>{const b=e.target.closest('[data-goto]');if(b)openStage(+b.dataset.goto);});
+$('#expandAll').addEventListener('click',()=>{$$('.stage').forEach(s=>s.classList.remove('closed'));toast('Все этапы развернуты');});
+$('#collapseAll').addEventListener('click',()=>{$$('.stage').forEach(s=>s.classList.add('closed'));toast('Этапы свернуты — заголовки остаются видимыми');});
+function openStage(n){
+  const el=$('#stage-'+n);if(!el)return;
+  el.classList.remove('closed');
+  el.scrollIntoView({behavior:reduced?'auto':'smooth',block:'start'});
+  el.style.scrollMarginTop='76px';
+  el.classList.remove('flash');void el.offsetWidth;el.classList.add('flash');
+}
+
+/* ================= ГАНТ ================= */
+const DAYW=22,DMIN=-10,DMAX=30;
+const gx=d=>(d-DMIN)*DAYW;
+function buildGantt(){
+  const g=$('#gantt');
+  const ticks=[];for(let d=DMIN;d<=DMAX;d+=5)ticks.push(`<span class="g-tick" style="left:${gx(d)}px">Д${d}</span>`);
+  let marks='';
+  BATCHES.forEach(b=>{
+    const list=[{d:b.mark,l:b.markLabel,o:b.orderMark}].concat((b.extraMarks||[]).map(m=>({d:m.d,l:m.l})));
+    list.forEach((m,i)=>{
+      marks+=`<span class="g-mark${m.o?' order':''}" style="left:${gx(m.d)+DAYW/2}px" data-tip="batch:${b.id}"></span>
+      <span class="g-mark-l" style="left:${gx(m.d)+DAYW/2}px;top:${i%2?38:2}px">${m.l}</span>`;
+    });
+  });
+  const rows=STAGES.map(s=>{
+    const l=gx(s.d[0])+2,w=(s.d[1]-s.d[0]+1)*DAYW-4;
+    return `<div class="g-row${s.crit?' crit':''}" data-ph="${s.ph}">
+      <div class="g-lbl" title="${esc(s.t)}"><b>Э${s.n}</b>${esc(s.t)}</div>
+      <div class="g-area"><div class="g-bar${s.wait?' wait':''}" data-ph="${s.ph}" data-tip="stage:${s.n}" data-stage="${s.n}" style="left:${l}px;width:${w}px;--ph:${PH[s.ph].c};animation-delay:${s.n*45}ms">Э${s.n}</div></div></div>`;
+  }).join('');
+  g.innerHTML=`<div class="g-head"><div class="g-lbl">ЭТАП / ДНИ</div><div class="g-days">${ticks.join('')}</div></div>
+  <div class="g-lane"><div class="g-lbl"><svg class="ic" style="width:14px;height:14px"><use href="#i-truck"/></svg>ЗАКУПКИ</div><div class="g-lane-area">${marks}</div></div>${rows}`;
+  $('#gLegend').innerHTML=Object.entries(PH).map(([k,v])=>`<span data-ph="${k}"><i style="background:${v.c}"></i>${v.n}</span>`).join('');
+}
+buildGantt();
+const gantt=$('#gantt'),gtip=$('#gtip');
+function tipHTML(key){
+  const [kind,id]=key.split(':');
+  if(kind==='stage'){const s=STAGES[+id];
+    return `<b>Э${s.n} · ${esc(s.t)}</b><span class="mono">Д${s.d[0]} … Д${s.d[1]} · ${PH[s.ph].n}${s.crit?' · ★ критический путь':''}</span><div style="margin-top:5px">${s.mats.length?('Материалы: '+s.mats.map(m=>MATMAP[m.id].name.split('(')[0].trim()+' — '+m.q).join('; ')):'Организационный этап'}</div>`;
+  }
+  const b=BATCHES.find(x=>x.id===id);
+  return `<b>${b.id} · ${esc(b.name)}</b><span class="mono">заказ: ${b.order} · поставка: ${b.deliver} · плечо: ${b.lead}</span><div style="margin-top:5px">${b.items.map(i=>i.n+' — '+(i.dyn?dynQty(i.dyn):i.q)).join('; ')}</div>`;
+}
+gantt.addEventListener('mousemove',e=>{
+  const t=e.target.closest('[data-tip]');
+  if(!t){gtip.style.opacity=0;return;}
+  gtip.innerHTML=tipHTML(t.dataset.tip);gtip.style.opacity=1;
+  const r=gtip.getBoundingClientRect();
+  let x=e.clientX+14,y=e.clientY+16;
+  if(x+r.width>innerWidth-10)x=e.clientX-r.width-14;
+  if(y+r.height>innerHeight-10)y=e.clientY-r.height-14;
+  gtip.style.left=x+'px';gtip.style.top=y+'px';
+});
+gantt.addEventListener('mouseleave',()=>gtip.style.opacity=0);
+gantt.addEventListener('click',e=>{const b=e.target.closest('.g-bar');if(b)openStage(+b.dataset.stage);});
+$('#gLegend').addEventListener('mouseover',e=>{const c=e.target.closest('[data-ph]');if(!c)return;$$('.g-bar').forEach(b=>b.classList.toggle('dim',b.dataset.ph!==c.dataset.ph));});
+$('#gLegend').addEventListener('mouseout',()=>$$('.g-bar').forEach(b=>b.classList.remove('dim')));
+$('#tglProc').addEventListener('change',e=>gantt.classList.toggle('hide-proc',!e.target.checked));
+$('#tglCrit').addEventListener('change',e=>gantt.classList.toggle('crit-only',e.target.checked));
+
+/* ================= КАЛЬКУЛЯТОР ================= */
+const CALC={board:{},bar:{},joint:{},sheet:{}};
+const SHEETMAT={steel05:{t:.0005,rho:7850,n:'Оцинк. сталь 0,5 мм'},steel08:{t:.0008,rho:7850,n:'Оцинк. сталь 0,8 мм'},steel10:{t:.001,rho:7850,n:'Оцинк. сталь 1,0 мм'},acl2:{t:.002,rho:1800,n:'АЦЛ 2 мм (проект)'}};
+function calcAll(){
+  // доска опалубки
+  const bt=+$('#cbT').value,bw=+$('#cbW').value,bl=+$('#cbL').value;
+  $('#cbWo').textContent=bw+' мм';
+  const bv=bt/1000*bw/1000*bl,bn=Math.ceil(1.626/bv);
+  CALC.board={n:bn,v:bn*bv,spec:`${bt}×${bw}×${bl*1000}`};
+  $('#cbN').textContent=bn;$('#cbV').textContent=fmt(bn*bv,3)+' м³';
+  $('#cbF').textContent=`Vшт = ${bt}×${bw}×${bl*1000} мм = ${fmt(bv,4)} м³ → ⌈1,626 ÷ ${fmt(bv,4)}⌉ = ${bn}`;
+  // брусок
+  const [bs1,bs2]=$('#brS').value.split('x').map(Number),brl=+$('#brL').value;
+  const brv=bs1/1000*bs2/1000*brl,brn=Math.ceil(.132/brv);
+  CALC.bar={n:brn,v:brn*brv,spec:`${bs1}×${bs2}×${brl*1000}`};
+  $('#brN').textContent=brn;$('#brV').textContent=fmt(brn*brv,3)+' м³';
+  $('#brF').textContent=`Vшт = ${fmt(brv,4)} м³ → ⌈0,132 ÷ ${fmt(brv,4)}⌉ = ${brn}`;
+  // доска шва
+  const [jw,jt]=$('#jbS').value.split('x').map(Number),jl=+$('#jbL').value;
+  const jv=jw/1000*jt/1000*jl,jn=Math.ceil(1.2876/jv);
+  CALC.joint={n:jn,v:jn*jv,spec:`${jt}×${jw}×${jl*1000}`,proj:Math.ceil(148/jl)};
+  $('#jbN').textContent=jn;$('#jbV').textContent=fmt(jn*jv,3)+' м³';$('#jbProj').textContent=Math.ceil(148/jl);
+  $('#jbF').textContent=`Vшт = ${fmt(jv,4)} м³ → ⌈1,2876 ÷ ${fmt(jv,4)}⌉ = ${jn}`;
+  // лист
+  const sm=SHEETMAT[$('#shM').value],[fw,fl]=$('#shF').value.split('x').map(Number);
+  const h=+$('#shH').value,ov=+$('#shO').value,L=Math.max(1,+$('#shL').value||148);
+  $('#shHo').textContent=h+' мм';$('#shOo').textContent=ov+'%';
+  const needL=L*(1+ov/100);
+  const s1=Math.floor(fw/h),per1=s1*(fl/1000);          // полосы вдоль длины
+  const s2=Math.floor(fl/h),per2=s2*(fw/1000);          // поперек
+  const rot=per2>per1;
+  const strips=rot?s2:s1,per=rot?per2:per1;
+  const n=Math.max(1,Math.ceil(needL/Math.max(per,.001)));
+  const area=n*(fw/1000)*(fl/1000),mass=area*sm.t*sm.rho;
+  CALC.sheet={n,strips:strips*n,per:strips,mass,area,name:sm.n,format:`${fw}×${fl}`,rot,needL,h};
+  $('#shN').textContent=n;
+  $('#shMeta').innerHTML=`${sm.n} · ${fw}×${fl} мм · <b>${fmt(mass,1)} кг</b> (${fmt(area,1)} м²)`;
+  $('#shF2').textContent=`полос ${h} мм: ${strips} шт/лист × ${rot?fmt(fw/1000,1):fmt(fl/1000,1)} м = ${fmt(per,1)} п.м/лист → ⌈${fmt(needL,1)} ÷ ${fmt(per,1)}⌉ = ${n}${rot?' · раскрой поперек':''}`;
+  const note=$('#shNote'),nt=$('#shNoteT');
+  if($('#shM').value==='acl2'){note.classList.remove('warn');nt.innerHTML='Вариант <b>по проекту</b> (АЦЛ плоский 2 мм, ρ=1800). Полоса высотой '+h+' мм перекрывает толщину бетона 100–120 мм. Резка — болгаркой с пылеудалением.';}
+  else{note.classList.add('warn');nt.innerHTML='Замена проектного АЦЛ на оцинкованную сталь — <b>согласовать с ПТО и стройконтролем</b> до заказа П2. Кромки полос зачистить, сталь оцинкованная (не черная).';}
+  // итоги
+  const wv=CALC.board.v+CALC.bar.v+CALC.joint.v,wn=CALC.board.n+CALC.bar.n+CALC.joint.n;
+  $('#sumWoodV').textContent=fmt(wv,2)+' м³';$('#sumWoodN').textContent=wn+' шт';
+  $('#sumSheet').textContent=`${CALC.sheet.n} л · ${fmt(CALC.sheet.mass,1)} кг`;
+  $('#sumStrips').textContent=CALC.sheet.strips+' шт';
+  renderProc();
+}
+['cbT','cbW','cbL','brS','brL','jbS','jbL','shM','shF','shH','shO','shL'].forEach(id=>{
+  $('#'+id).addEventListener('input',calcAll);
+});
+$('#calcReset').addEventListener('click',()=>{
+  $('#cbT').value=20;$('#cbW').value=150;$('#cbL').value=6;
+  $('#brS').value='50x50';$('#brL').value=6;
+  $('#jbS').value='100x25';$('#jbL').value=6;
+  $('#shM').value='steel05';$('#shF').value='1000x2000';$('#shH').value=120;$('#shO').value=5;$('#shL').value=148;
+  calcAll();toast('Параметры сброшены к сметным значениям');
+});
+function dynQty(key){
+  if(key==='board')return `${CALC.board.n} шт ${CALC.board.spec} (${fmt(CALC.board.v,3)} м³)`;
+  if(key==='bar')return `${CALC.bar.n} шт ${CALC.bar.spec} (${fmt(CALC.bar.v,3)} м³)`;
+  if(key==='joint')return `${CALC.joint.n} шт ${CALC.joint.spec} (${fmt(CALC.joint.v,3)} м³)`;
+  if(key==='sheet')return `${CALC.sheet.n} л ${CALC.sheet.format} · ${CALC.sheet.name} (${fmt(CALC.sheet.mass,1)} кг)`;
+  return '';
+}
+
+/* ================= МАТРИЦА ================= */
+function renderMatrix(){
+  const q=$('#matSearch').value.trim().toLowerCase(),sort=$('#matSort').value;
+  let rows=MATS.filter(m=>!q||m.name.toLowerCase().includes(q));
+  const first=m=>Math.min(...Object.keys(m.use).map(Number));
+  if(sort==='cost')rows.sort((a,b)=>(b.cost||0)-(a.cost||0));
+  if(sort==='first')rows.sort((a,b)=>first(a)-first(b)||(b.cost||0)-(a.cost||0));
+  if(sort==='name')rows.sort((a,b)=>a.name.localeCompare(b.name,'ru'));
+  const head=`<thead><tr><th>Материал · закупка · стоимость ЛСР</th>${STAGES.map(s=>`<th title="${esc(s.t)}"><b>Э${s.n}</b>${PH[s.ph].n.split(' ')[0].slice(0,7)}</th>`).join('')}</tr></thead>`;
+  const body=rows.map(m=>{
+    const cells=STAGES.map(s=>{
+      const u=m.use[s.n];
+      if(!u)return '<td class="cell"></td>';
+      return `<td class="cell has" data-stage="${s.n}" title="Э${s.n} · ${esc(s.t)}: ${u[0]}"><span class="cq l${u[1]}">${u[0]}</span></td>`;
+    }).join('');
+    return `<tr data-mid="${m.id}"><td><span class="mname">${m.crit?'★ ':''}${esc(m.name)}</span><span class="mmeta"><span>${m.buy}</span>${m.cost!=null?`<span class="cost">${fmt(m.cost,2)} ₽</span>`:'<span class="off-tag">вне ЛСР / НР</span>'}</span></td>${cells}</tr>`;
+  }).join('');
+  const counts=STAGES.map(s=>MATS.filter(m=>m.use[s.n]).length);
+  const foot=`<tfoot><tr><td>Позиций на этапе →</td>${counts.map(c=>`<td>${c||'—'}</td>`).join('')}</tr></tfoot>`;
+  $('#mxTable').innerHTML=head+'<tbody>'+body+'</tbody>'+foot;
+  $('#matCount').textContent=`${rows.length} из ${MATS.length} позиций`;
+}
+$('#matSearch').addEventListener('input',renderMatrix);
+$('#matSort').addEventListener('change',renderMatrix);
+$('#mxTable').addEventListener('click',e=>{const c=e.target.closest('td.has');if(c)openStage(+c.dataset.stage);});
+function gotoMatrix(id){
+  const m=MATMAP[id];
+  $('#matSearch').value=m.name.split('(')[0].split(':')[0].trim().slice(0,28);
+  $('#matSort').value='name';renderMatrix();
+  $('#matrica').scrollIntoView({behavior:reduced?'auto':'smooth'});
+  setTimeout(()=>{const r=$(`#mxTable tr[data-mid="${id}"]`);if(r){r.classList.add('flash');setTimeout(()=>r.classList.remove('flash'),1900);}},reduced?0:450);
+}
+/* бюджет материалов */
+(function(){
+  const total=MATS.reduce((s,m)=>s+(m.cost||0),0);
+  $('#matTotal').textContent=fmt(total,2)+' ₽';
+  const groups=[
+    {n:'Бетон W4 (отмостка)',ids:['betonW4'],c:'#1D4ED8'},
+    {n:'Щебень М600',ids:['scheben'],c:'#E8A013'},
+    {n:'Шов: доска+битум+хризотил+порошок',ids:['doskaSh','bitum','hrizot','minpor'],c:'#7B5CD6'},
+    {n:'Мешки',ids:['meshki'],c:'#F4581C'},
+    {n:'Бетон W8',ids:['betonW8'],c:'#5B8DEF'},
+    {n:'Доска + бруски (опалубка)',ids:['doskaOp','brus'],c:'#A5673F'},
+    {n:'Сетка + фиксаторы',ids:['setka','fiks'],c:'#12939F'},
+    {n:'Прочее (герметик, ТПП, метизы…)',ids:['germetik','tpp','gvozdi','shurupy','cement','propan','plenka','voda','elektro'],c:'#C2418F'}
+  ];
+  $('#budgetBar').innerHTML=groups.map(g=>{
+    const v=g.ids.reduce((s,id)=>s+(MATMAP[id].cost||0),0),p=v/total*100;
+    return `<div class="b-seg" style="width:${p}%;background:${g.c}" title="${g.n}: ${fmt(v,2)} ₽ (${fmt(p,1)}%)">${p>7?fmt(p,1)+'%':''}</div>`;
+  }).join('');
+  $('#budgetLegend').innerHTML=groups.map(g=>{
+    const v=g.ids.reduce((s,id)=>s+(MATMAP[id].cost||0),0);
+    return `<span><i style="background:${g.c}"></i>${g.n} <b>${fmt(v,0)} ₽</b></span>`;
+  }).join('');
+})();
+
+/* ================= ЗАКУПКИ ================= */
+$('#batchGrid').innerHTML=BATCHES.map(b=>`<div class="batch">
+  <div class="b-id">${b.id}<span>ПАРТИЯ · ${b.stages}</span></div>
+  <h4>${esc(b.name)}</h4>
+  <div class="b-dates"><span>Заказать <b>${b.order}</b></span><span>Поставка <b>${b.deliver}</b></span><span>Плечо <b>${b.lead}</b></span></div>
+  <ul>${b.items.map(i=>`<li>${esc(i.n)} — <b>${i.dyn?dynQty(i.dyn):i.q}</b>${i.d?` <span style="color:var(--orange)">(${i.d})</span>`:''}</li>`).join('')}</ul>
+  <div class="b-foot">${b.foot}</div></div>`).join('');
+function procRows(){
+  const rows=[];
+  BATCHES.forEach(b=>b.items.forEach((i,idx)=>rows.push({b:b.id,first:idx===0,n:i.n,q:i.dyn?dynQty(i.dyn):i.q,o:b.order,d:i.d||b.deliver,st:b.stages,doc:i.doc})));
+  return rows;
+}
+function renderProc(){
+  $('#procTable').innerHTML=`<thead><tr><th>Партия</th><th>Материал / позиция</th><th>К закупке</th><th>Заказ до</th><th>Поставка</th><th>Этапы</th><th>Приемка</th></tr></thead><tbody>`+
+  procRows().map(r=>`<tr${r.first?' class="group-start"':''}><td class="p-batch">${r.first?r.b:''}</td><td>${esc(r.n)}</td><td class="p-qty">${esc(r.q)}</td><td class="p-date">${r.o}</td><td class="p-date">${r.d}</td><td class="p-st">${r.st}</td><td class="p-doc">${esc(r.doc)}</td></tr>`).join('')+'</tbody>';
+  // обновляем динамику в карточках партий
+  $$('#batchGrid .batch').forEach((card,bi)=>{
+    const b=BATCHES[bi];
+    card.querySelectorAll('li').forEach((li,ii)=>{
+      const it=b.items[ii];
+      if(it.dyn)li.innerHTML=`${esc(it.n)} — <b>${dynQty(it.dyn)}</b>${it.d?` <span style="color:var(--orange)">(${it.d})</span>`:''}`;
+    });
+  });
+}
+$('#btnCsv').addEventListener('click',()=>{
+  const rows=procRows();
+  const csv='\ufeff'+['Партия;Материал;К закупке;Заказ до;Поставка;Этапы;Приемка']
+    .concat(rows.map(r=>[r.b,r.n,r.q,r.o,r.d,r.st,r.doc].map(x=>'"'+String(x).replace(/"/g,'""')+'"').join(';'))).join('\r\n');
+  const a=document.createElement('a');
+  a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'}));
+  a.download='Закупки_Мира2_фундамент.csv';a.click();
+  setTimeout(()=>URL.revokeObjectURL(a.href),2000);
+  toast('Спецификация CSV скачана ('+rows.length+' позиций)');
+});
+
+/* ================= ДОКУМЕНТЫ ================= */
+const LSKEY='mira2_docs_v1';
+let checked=new Set();
+try{checked=new Set(JSON.parse(localStorage.getItem(LSKEY)||'[]'));}catch(e){}
+function saveDocs(){try{localStorage.setItem(LSKEY,JSON.stringify([...checked]));}catch(e){}}
+function renderDocs(){
+  let html='',total=0,done=0;
+  DOCS.forEach((g,gi)=>{
+    const gDone=g.items.filter((_,ii)=>checked.has(gi+'-'+ii)).length;
+    total+=g.items.length;done+=gDone;
+    html+=`<div class="dgroup card"><h3><svg class="ic"><use href="#${g.icon}"/></svg>${g.g}<span class="g-cnt">${gDone}/${g.items.length}</span></h3>
+    <div class="g-sub">${g.sub}</div><button class="g-all no-print" data-g="${gi}">Отметить всю группу</button><ul>`+
+    g.items.map((it,ii)=>{const id=gi+'-'+ii,on=checked.has(id);
+      return `<li><label class="ditem${on?' done':''}"><input type="checkbox" data-id="${id}" ${on?'checked':''}><span>${esc(it[0])}<span class="st-ref">${it[1]}</span></span></label></li>`;}).join('')+'</ul></div>';
+  });
+  $('#docsGroups').innerHTML=html;
+  const p=total?done/total:0;
+  $('#ringFg').style.strokeDashoffset=326.7*(1-p);
+  $('#ringPct').textContent=Math.round(p*100)+'%';
+  $('#docsCnt').textContent=`${done} / ${total} готово`;
+}
+$('#docsGroups').addEventListener('change',e=>{
+  const cb=e.target.closest('input[data-id]');if(!cb)return;
+  cb.checked?checked.add(cb.dataset.id):checked.delete(cb.dataset.id);
+  saveDocs();renderDocs();
+});
+$('#docsGroups').addEventListener('click',e=>{
+  const b=e.target.closest('.g-all');if(!b)return;
+  const gi=+b.dataset.g,all=DOCS[gi].items.map((_,ii)=>gi+'-'+ii);
+  const every=all.every(id=>checked.has(id));
+  all.forEach(id=>every?checked.delete(id):checked.add(id));
+  saveDocs();renderDocs();
+  toast(every?'Группа снята':'Группа «'+DOCS[gi].g+'» отмечена полностью');
+});
+$('#docsReset').addEventListener('click',()=>{
+  const snap=new Set(checked);checked.clear();saveDocs();renderDocs();
+  toast('Отметки чек-листа сброшены',()=>{checked=snap;saveDocs();renderDocs();toast('Отметки восстановлены');});
+});
+$('#docsPrint').addEventListener('click',doPrint);
+renderDocs();
+
+/* ================= РАСХОЖДЕНИЯ ================= */
+const DB={sogl:['b-sogl'],utoch:['b-utoch'],prin:['b-prin']};
+$('#discList').innerHTML=DISC.map((d,i)=>`<div class="disc reveal">
+  <div class="d-ic"><svg class="ic"><use href="#i-warn"/></svg></div>
+  <div><span class="lbl">№${i+1}</span><h4>${esc(d.t)}</h4><span class="badge ${DB[d.b][0]}">${d.bl}</span></div>
+  <div class="d-proj"><span class="lbl">Проект (АС)</span>${esc(d.proj)}</div>
+  <div><span class="lbl">Смета / ведомость</span>${esc(d.sm)}</div>
+  <div class="sol"><span class="lbl">Решение · действие</span>${esc(d.act)}</div></div>`).join('');
+
+/* ================= ОБЩЕЕ ================= */
+renderMatrix();calcAll();
+// counters
+function runCounter(el){
+  const target=parseFloat(el.dataset.count),dec=+el.dataset.dec||0;
+  if(reduced){el.textContent=fmt(target,dec);return;}
+  const t0=performance.now(),dur=1100;
+  (function tick(t){
+    const p=Math.min(1,(t-t0)/dur),e=1-Math.pow(1-p,3);
+    el.textContent=fmt(target*e,dec);
+    if(p<1)requestAnimationFrame(tick);
+  })(t0);
+}
+// reveal + counters + gantt anim
+if('IntersectionObserver' in window){
+  const io=new IntersectionObserver(es=>es.forEach(en=>{
+    if(!en.isIntersecting)return;
+    en.target.classList.add('in');
+    en.target.querySelectorAll('[data-count]').forEach(c=>{if(!c.dataset.done){c.dataset.done=1;runCounter(c);}});
+    if(en.target.classList.contains('gantt-card')&&!reduced)gantt.classList.add('gantt-anim');
+    io.unobserve(en.target);
+  }),{threshold:.12});
+  $$('.reveal').forEach((el,i)=>{el.style.transitionDelay=(i%6)*55+'ms';io.observe(el);});
+  // scrollspy
+  const secs=$$('main section');
+  const spy=new IntersectionObserver(es=>es.forEach(en=>{
+    if(en.isIntersecting){
+      $$('#navLinks a').forEach(a=>a.classList.toggle('act',a.getAttribute('href')==='#'+en.target.id));
+    }
+  }),{rootMargin:'-40% 0px -55% 0px'});
+  secs.forEach(s=>spy.observe(s));
+  // rail
+  const railSpy=new IntersectionObserver(es=>es.forEach(en=>{
+    if(en.isIntersecting){
+      const n=en.target.id.split('-')[1];
+      $$('#rail button').forEach(b=>b.classList.toggle('act',b.dataset.goto===n));
+    }
+  }),{rootMargin:'-35% 0px -55% 0px'});
+  $$('.stage').forEach(s=>railSpy.observe(s));
+}else{
+  $$('.reveal').forEach(el=>el.classList.add('in'));
+  $$('[data-count]').forEach(runCounter);
+}
+// scroll progress
+addEventListener('scroll',()=>{
+  const h=document.documentElement;
+  $('#scrollprog').style.width=(h.scrollTop/(h.scrollHeight-h.clientHeight)*100)+'%';
+},{passive:true});
+// print
+let printSnap=null;
+function beforePrint(){printSnap=$$('.stage.closed').map(s=>s.id);$$('.stage').forEach(s=>s.classList.remove('closed'));}
+function afterPrint(){if(printSnap)printSnap.forEach(id=>{const el=document.getElementById(id);if(el)el.classList.add('closed');});printSnap=null;}
+addEventListener('beforeprint',beforePrint);addEventListener('afterprint',afterPrint);
+function doPrint(){beforePrint();setTimeout(()=>{window.print();setTimeout(afterPrint,300);},60);}
+$('#btnPrint').addEventListener('click',doPrint);
+</script>
+</body>
+</html>
